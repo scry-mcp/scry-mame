@@ -38,16 +38,13 @@ jobs:
         timeout-minutes: 8
         run: |
           for _ in 1 2 3; do
-            sudo apt-get update -qq && sudo apt-get install -y -qq lua5.4 liblua5.4-dev luarocks lsof \
+            sudo apt-get update -qq && sudo apt-get install -y -qq lua5.4 liblua5.4-dev luarocks lsof lua-check \
               && break
             sleep 10
           done
-          command -v lua5.4 luac5.4 luarocks lsof || { echo "apt-get could not install them"; exit 1; }
+          command -v lua5.4 luac5.4 luarocks lsof luacheck || { echo "apt-get could not install them"; exit 1; }
           sudo ln -sf "$(command -v lua5.4)" /usr/local/bin/lua && lua -v
-          # luarocks looks for the headers at the default prefix and does not find Ubuntu's.
-          sudo env LUA_INCDIR=/usr/include/lua5.4 \
-            luarocks --lua-version=5.4 install luacheck 1.2.0-1
-          command -v luacheck >/dev/null || { echo "luarocks installed no luacheck"; exit 1; }
+          # `lua-check` is the distro's luacheck: no compiler, no header search to get wrong.
           luacheck --version
           curl -sSfL -o /tmp/stylua.zip \
             https://github.com/JohnnyMorganz/StyLua/releases/download/v2.6.0/stylua-linux-x86_64.zip
