@@ -479,7 +479,7 @@ Call:
 disassemble(ref="count_coin", length=12)
 ```
 
-Reply, 4 of 11 fields:
+Reply, 4 of 12 fields:
 
 ```json
 {
@@ -512,6 +512,11 @@ Five instructions from `0xb583`: the routine adds one to `$042B`, then to the de
   "flow": ["unknown", "unknown", "unknown", "unknown", "unknown"],
   "flow_source": "none",
   "note": "no mnemonic table for cpu type 'm6809' (tables: m68000, v30), so no line is classified",
+  "line_notes": [
+    {"line": 0, "note": "credits (0x42B)"},
+    {"line": 2, "note": "credits_bcd (0x42C)"},
+    {"line": 4, "note": "credits_bcd (0x42C)"}
+  ],
   "names": [
     {"field": "given.ref", "number": "0xB583", "kind": "symbol", "name": "count_coin"}
   ]
@@ -751,7 +756,7 @@ Call:
 history(limit=8)
 ```
 
-Reply, 2 of 5 fields:
+Reply, 2 of 6 fields:
 
 ```json
 {
@@ -778,7 +783,13 @@ Oldest first: the call at `B57C` into the coin routine, then the routine's own i
   "status": "ok",
   "asked": 8,
   "lines": ["B579: DEC    $0491", "B57C: JSR    $B583", "B583: INC    $042B", "B586: LDA    #$01", "B588: ADDA   $042C", "B58B: DAA", "... 2 more"],
-  "cpu": ":maincpu"
+  "cpu": ":maincpu",
+  "line_notes": [
+    {"line": 0, "note": "credits_bcd+0x65 (0x491)"},
+    {"line": 2, "note": "credits (0x42B)"},
+    {"line": 4, "note": "credits_bcd (0x42C)"},
+    {"line": 6, "note": "credits_bcd (0x42C)"}
+  ]
 }
 ```
 

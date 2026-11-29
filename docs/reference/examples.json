@@ -208,7 +208,8 @@
      "bytes": "7A042B",
      "text": "DEC    $042B",
      "symbol": "take_credit",
-     "delta": 0
+     "delta": 0,
+     "note": "credits (0x42B)"
     },
     "following": [
      "D679: 86 99    LDA    #$99",
@@ -572,6 +573,20 @@
    ],
    "flow_source": "none",
    "note": "no mnemonic table for cpu type 'm6809' (tables: m68000, v30), so no line is classified",
+   "line_notes": [
+    {
+     "line": 0,
+     "note": "credits (0x42B)"
+    },
+    {
+     "line": 2,
+     "note": "credits_bcd (0x42C)"
+    },
+    {
+     "line": 4,
+     "note": "credits_bcd (0x42C)"
+    }
+   ],
    "names": [
     {
      "field": "given.ref",
@@ -1898,7 +1913,8 @@
     "bytes": "B603BE",
     "text": "LDA    $03BE",
     "symbol": "irq",
-    "delta": 12
+    "delta": 12,
+    "note": "spriteram (0x3BE)"
    },
    "following": [
     "FD8F: 26 28    BNE    $FDB9",
@@ -1956,7 +1972,25 @@
     "B58B: DAA",
     "... 2 more"
    ],
-   "cpu": ":maincpu"
+   "cpu": ":maincpu",
+   "line_notes": [
+    {
+     "line": 0,
+     "note": "credits_bcd+0x65 (0x491)"
+    },
+    {
+     "line": 2,
+     "note": "credits (0x42B)"
+    },
+    {
+     "line": 4,
+     "note": "credits_bcd (0x42C)"
+    },
+    {
+     "line": 6,
+     "note": "credits_bcd (0x42C)"
+    }
+   ]
   }
  },
  "image_compare": {
@@ -3417,7 +3451,8 @@
      "bytes": "BB042C",
      "text": "ADDA   $042C",
      "symbol": "take_credit",
-     "delta": 5
+     "delta": 5,
+     "note": "credits_bcd (0x42C)"
     },
     "following": [
      "D67E: 19       DAA",
@@ -3668,7 +3703,8 @@
     "text": "INC    $042B",
     "symbol": "count_coin",
     "delta": 0,
-    "comment": "a coin: INC credits, then the BCD copy"
+    "comment": "a coin: INC credits, then the BCD copy",
+    "note": "credits (0x42B)"
    },
    "following": [
     "B586: 86 01    LDA    #$01",
@@ -4750,6 +4786,17 @@
     "instructions": 9398,
     "addresses": 192,
     "unplaced": 0,
+    "lines": [
+     "FD82: LDA    <$B2",
+     "FD84: ANDA   #$03",
+     "FD86: BNE    $FD8C",
+     "FD88: INC    <$B3",
+     "FD8A: INC    <$B4",
+     "FD8C: LDA    $03BE",
+     "... 18 more"
+    ],
+    "lines_total": 1033,
+    "lines_truncated": true,
     "symbols": [
      {
       "symbol": "wait_frame",
@@ -4783,6 +4830,20 @@
     "symbols_total": 4,
     "truncated": false,
     "noloop": false,
+    "line_notes": [
+     {
+      "line": 5,
+      "note": "spriteram (0x3BE)"
+     },
+     {
+      "line": 7,
+      "note": "credits_bcd+0x90D5 (0x9501)"
+     },
+     {
+      "line": 17,
+      "note": "credits_bcd+0x90D4 (0x9500)"
+     }
+    ],
     "note": "the pc :maincpu was parked on, 0x0000fd80, is counted: the window executed it first and the tracer, armed there, does not log it"
    }
   }

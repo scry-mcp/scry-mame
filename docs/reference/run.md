@@ -92,7 +92,8 @@ The run reached `count_coin`, which is what `TARGET` says. The control `wait_fra
     "text": "INC    $042B",
     "symbol": "count_coin",
     "delta": 0,
-    "comment": "a coin: INC credits, then the BCD copy"
+    "comment": "a coin: INC credits, then the BCD copy",
+    "note": "credits (0x42B)"
   },
   "following": ["B586: 86 01    LDA    #$01", "B588: BB 04 2C ADDA   $042C", "B58B: 19       DAA", "B58C: B7 04 2C STA    $042C", "B58F: 39       RTS", "B590: 96 F4    LDA    <$F4", "... 8 more"],
   "errorlog": "<volatile>"
@@ -955,6 +956,9 @@ In two frames, 628 to 630, the main cpu ran through 192 distinct addresses under
     "instructions": 9398,
     "addresses": 192,
     "unplaced": 0,
+    "lines": ["FD82: LDA    <$B2", "FD84: ANDA   #$03", "FD86: BNE    $FD8C", "FD88: INC    <$B3", "FD8A: INC    <$B4", "FD8C: LDA    $03BE", "... 18 more"],
+    "lines_total": 1033,
+    "lines_truncated": true,
     "symbols": [
       {
         "symbol": "wait_frame",
@@ -988,6 +992,11 @@ In two frames, 628 to 630, the main cpu ran through 192 distinct addresses under
     "symbols_total": 4,
     "truncated": false,
     "noloop": false,
+    "line_notes": [
+      {"line": 5, "note": "spriteram (0x3BE)"},
+      {"line": 7, "note": "credits_bcd+0x90D5 (0x9501)"},
+      {"line": 17, "note": "credits_bcd+0x90D4 (0x9500)"}
+    ],
     "note": "the pc :maincpu was parked on, 0x0000fd80, is counted: the window executed it first and the tracer, armed there, does not log it"
   }
 }

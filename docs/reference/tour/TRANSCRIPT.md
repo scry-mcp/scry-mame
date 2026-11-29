@@ -723,6 +723,11 @@ Every call of the run with its reply, in order: 77 calls. `<volatile>` stands fo
   "flow": ["unknown", "unknown", "unknown", "unknown", "unknown"],
   "flow_source": "none",
   "note": "no mnemonic table for cpu type 'm6809' (tables: m68000, v30), so no line is classified",
+  "line_notes": [
+    {"line": 0, "note": "credits (0x42B)"},
+    {"line": 2, "note": "credits_bcd (0x42C)"},
+    {"line": 4, "note": "credits_bcd (0x42C)"}
+  ],
   "names": [
     {"field": "given.ref", "number": "0xB583", "kind": "symbol", "name": "count_coin"}
   ],
@@ -2611,7 +2616,14 @@ Also attached: image/png.
     "CC": "0xf0",
     "DP": "0x00"
   },
-  "instruction": {"address": "FD8C", "bytes": "B603BE", "text": "LDA    $03BE", "symbol": "irq", "delta": 12},
+  "instruction": {
+    "address": "FD8C",
+    "bytes": "B603BE",
+    "text": "LDA    $03BE",
+    "symbol": "irq",
+    "delta": 12,
+    "note": "spriteram (0x3BE)"
+  },
   "following": ["FD8F: 26 28    BNE    $FDB9", "FD91: F6 95 01 LDB    $9501", "FD94: 1F 98    TFR    B,A", "FD96: D0 BD    SUBB   <$BD", "FD98: C4 0F    ANDB   #$0F", "FD9A: 85 10    BITA   #$10", "FD9C: 26 01    BNE    $FD9F", "FD9E: 50       NEGB", "FD9F: DB BF    ADDB   <$BF", "FDA1: D7 BF    STB    <$BF", "FDA3: 97 BD    STA    <$BD", "FDA5: F6 95 00 LDB    $9500", "FDA8: 1F 98    TFR    B,A", "FDAA: D0 BC    SUBB   <$BC"],
   "errorlog": "<volatile>",
   "watches": [
@@ -2934,7 +2946,8 @@ Also attached: image/png.
     "text": "INC    $042B",
     "symbol": "count_coin",
     "delta": 0,
-    "comment": "a coin: INC credits, then the BCD copy"
+    "comment": "a coin: INC credits, then the BCD copy",
+    "note": "credits (0x42B)"
   },
   "following": ["B586: 86 01    LDA    #$01", "B588: BB 04 2C ADDA   $042C", "B58B: 19       DAA", "B58C: B7 04 2C STA    $042C", "B58F: 39       RTS", "B590: 96 F4    LDA    <$F4", "B592: 27 21    BEQ    $B5B5", "B594: 96 B3    LDA    <$B3", "B596: 84 07    ANDA   #$07", "B598: 26 1A    BNE    $B5B4", "B59A: 8E F6 59 LDX    #$F659", "B59D: 96 F5    LDA    <$F5", "B59F: 27 03    BEQ    $B5A4", "B5A1: 8E F7 49 LDX    #$F749"],
   "errorlog": "<volatile>",
@@ -3151,6 +3164,12 @@ Also attached: image/png.
   "asked": 8,
   "lines": ["B579: DEC    $0491", "B57C: JSR    $B583", "B583: INC    $042B", "B586: LDA    #$01", "B588: ADDA   $042C", "B58B: DAA", "B58C: STA    $042C", "B58F: RTS"],
   "cpu": ":maincpu",
+  "line_notes": [
+    {"line": 0, "note": "credits_bcd+0x65 (0x491)"},
+    {"line": 2, "note": "credits (0x42B)"},
+    {"line": 4, "note": "credits_bcd (0x42C)"},
+    {"line": 6, "note": "credits_bcd (0x42C)"}
+  ],
   "session": {
     "alive": true,
     "running": false,
@@ -3306,7 +3325,14 @@ Also attached: image/png.
     "CC": "0xa8",
     "DP": "0x00"
   },
-  "instruction": {"address": "D676", "bytes": "7A042B", "text": "DEC    $042B", "symbol": "take_credit", "delta": 0},
+  "instruction": {
+    "address": "D676",
+    "bytes": "7A042B",
+    "text": "DEC    $042B",
+    "symbol": "take_credit",
+    "delta": 0,
+    "note": "credits (0x42B)"
+  },
   "following": ["D679: 86 99    LDA    #$99", "D67B: BB 04 2C ADDA   $042C", "D67E: 19       DAA", "D67F: B7 04 2C STA    $042C", "D682: 39       RTS", "D683: 8E 04 31 LDX    #$0431", "D686: C6 5F    LDB    #$5F", "D688: 6F 85    CLR    B,X", "D68A: 5A       DECB", "D68B: 2A FB    BPL    $D688", "D68D: 39       RTS", "D68E: 0F B9    CLR    <$B9", "D690: D6 9A    LDB    <$9A", "D692: 86 03    LDA    #$03", "D694: 3D       MUL", "D695: 8E AB 76 LDX    #$AB76"],
   "errorlog": "<volatile>",
   "watches": [
@@ -3406,7 +3432,14 @@ Also attached: image/png.
     "CC": "0xa8",
     "DP": "0x00"
   },
-  "instruction": {"address": "D67B", "bytes": "BB042C", "text": "ADDA   $042C", "symbol": "take_credit", "delta": 5},
+  "instruction": {
+    "address": "D67B",
+    "bytes": "BB042C",
+    "text": "ADDA   $042C",
+    "symbol": "take_credit",
+    "delta": 5,
+    "note": "credits_bcd (0x42C)"
+  },
   "following": ["D67E: 19       DAA", "D67F: B7 04 2C STA    $042C", "D682: 39       RTS", "D683: 8E 04 31 LDX    #$0431", "D686: C6 5F    LDB    #$5F", "D688: 6F 85    CLR    B,X", "D68A: 5A       DECB", "D68B: 2A FB    BPL    $D688", "D68D: 39       RTS", "D68E: 0F B9    CLR    <$B9", "D690: D6 9A    LDB    <$9A", "D692: 86 03    LDA    #$03", "D694: 3D       MUL", "D695: 8E AB 76 LDX    #$AB76", "D698: 3A       ABX", "D699: A6 80    LDA    ,X+"],
   "errorlog": "<volatile>",
   "regpoint_hit": {
@@ -4300,6 +4333,9 @@ Also attached: image/png.
     "instructions": 9398,
     "addresses": 192,
     "unplaced": 0,
+    "lines": ["FD82: LDA    <$B2", "FD84: ANDA   #$03", "FD86: BNE    $FD8C", "FD88: INC    <$B3", "FD8A: INC    <$B4", "FD8C: LDA    $03BE", "FD8F: BNE    $FDB9", "FD91: LDB    $9501", "FD94: TFR    B,A", "FD96: SUBB   <$BD", "FD98: ANDB   #$0F", "FD9A: BITA   #$10", "FD9C: BNE    $FD9F", "FD9E: NEGB", "FD9F: ADDB   <$BF", "FDA1: STB    <$BF", "FDA3: STA    <$BD", "FDA5: LDB    $9500", "FDA8: TFR    B,A", "FDAA: SUBB   <$BC", "FDAC: ANDB   #$0F", "FDAE: BITA   #$10", "FDB0: BNE    $FDB3", "FDB2: NEGB"],
+    "lines_total": 1033,
+    "lines_truncated": true,
     "symbols": [
       {
         "symbol": "wait_frame",
@@ -4333,6 +4369,11 @@ Also attached: image/png.
     "symbols_total": 4,
     "truncated": false,
     "noloop": false,
+    "line_notes": [
+      {"line": 5, "note": "spriteram (0x3BE)"},
+      {"line": 7, "note": "credits_bcd+0x90D5 (0x9501)"},
+      {"line": 17, "note": "credits_bcd+0x90D4 (0x9500)"}
+    ],
     "note": "the pc :maincpu was parked on, 0x0000fd80, is counted: the window executed it first and the tracer, armed there, does not log it"
   },
   "session": {

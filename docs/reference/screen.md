@@ -787,7 +787,14 @@ Tiles 88 to 95 of the 256 the region holds, 8 by 16 pixels at 4 bits a pixel. `r
     "CC": "0xf0",
     "DP": "0x00"
   },
-  "instruction": {"address": "FD8C", "bytes": "B603BE", "text": "LDA    $03BE", "symbol": "irq", "delta": 12},
+  "instruction": {
+    "address": "FD8C",
+    "bytes": "B603BE",
+    "text": "LDA    $03BE",
+    "symbol": "irq",
+    "delta": 12,
+    "note": "spriteram (0x3BE)"
+  },
   "following": ["FD8F: 26 28    BNE    $FDB9", "FD91: F6 95 01 LDB    $9501", "FD94: 1F 98    TFR    B,A", "FD96: D0 BD    SUBB   <$BD", "FD98: C4 0F    ANDB   #$0F", "FD9A: 85 10    BITA   #$10", "... 8 more"],
   "errorlog": "<volatile>",
   "watches": [

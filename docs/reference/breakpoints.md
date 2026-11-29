@@ -161,7 +161,14 @@ The second call's:
     "CC": "0xa8",
     "DP": "0x00"
   },
-  "instruction": {"address": "D676", "bytes": "7A042B", "text": "DEC    $042B", "symbol": "take_credit", "delta": 0},
+  "instruction": {
+    "address": "D676",
+    "bytes": "7A042B",
+    "text": "DEC    $042B",
+    "symbol": "take_credit",
+    "delta": 0,
+    "note": "credits (0x42B)"
+  },
   "following": ["D679: 86 99    LDA    #$99", "D67B: BB 04 2C ADDA   $042C", "D67E: 19       DAA", "D67F: B7 04 2C STA    $042C", "D682: 39       RTS", "D683: 8E 04 31 LDX    #$0431", "... 10 more"],
   "errorlog": "<volatile>",
   "watches": [
@@ -400,7 +407,14 @@ The second call's:
     "CC": "0xa8",
     "DP": "0x00"
   },
-  "instruction": {"address": "D67B", "bytes": "BB042C", "text": "ADDA   $042C", "symbol": "take_credit", "delta": 5},
+  "instruction": {
+    "address": "D67B",
+    "bytes": "BB042C",
+    "text": "ADDA   $042C",
+    "symbol": "take_credit",
+    "delta": 5,
+    "note": "credits_bcd (0x42C)"
+  },
   "following": ["D67E: 19       DAA", "D67F: B7 04 2C STA    $042C", "D682: 39       RTS", "D683: 8E 04 31 LDX    #$0431", "D686: C6 5F    LDB    #$5F", "D688: 6F 85    CLR    B,X", "... 10 more"],
   "errorlog": "<volatile>",
   "regpoint_hit": {

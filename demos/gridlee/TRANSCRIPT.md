@@ -1227,6 +1227,11 @@ Every call of the run with its reply, in order: 35 calls. `<volatile>` stands fo
   "flow": ["unknown", "unknown", "unknown", "unknown", "unknown"],
   "flow_source": "none",
   "note": "no mnemonic table for cpu type 'm6809' (tables: m68000, v30), so no line is classified",
+  "line_notes": [
+    {"line": 0, "note": "spriteram (0x42B)"},
+    {"line": 2, "note": "spriteram (0x42C)"},
+    {"line": 4, "note": "spriteram (0x42C)"}
+  ],
   "names": [
     {"field": "given.ref", "number": "0xb583", "kind": "memory", "name": "maincpu"},
     {"field": "addr", "number": "0x0000b583", "kind": "memory", "name": "maincpu"}
@@ -1736,6 +1741,11 @@ Every call of the run with its reply, in order: 35 calls. `<volatile>` stands fo
   "asked": 8,
   "lines": ["D68D: RTS", "C5AD: JSR    $D676", "D676: DEC    $042B", "D679: LDA    #$99", "D67B: ADDA   $042C", "D67E: DAA", "D67F: STA    $042C", "D682: RTS"],
   "cpu": ":maincpu",
+  "line_notes": [
+    {"line": 2, "note": "spriteram (0x42B)"},
+    {"line": 4, "note": "spriteram (0x42C)"},
+    {"line": 6, "note": "spriteram (0x42C)"}
+  ],
   "session": {
     "alive": true,
     "running": false,

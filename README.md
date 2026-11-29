@@ -404,7 +404,7 @@ Call:
 disassemble(ref="0xb583", length=12)
 ```
 
-Reply, 2 of 12 fields:
+Reply, 2 of 13 fields:
 
 ```json
 {
@@ -433,7 +433,7 @@ Call:
 history(limit=8)
 ```
 
-Reply, 1 of 6 fields:
+Reply, 1 of 7 fields:
 
 ```json
 {

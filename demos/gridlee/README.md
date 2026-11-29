@@ -237,7 +237,7 @@ Call:
 disassemble(ref="0xb583", length=12)
 ```
 
-Reply, 2 of 12 fields:
+Reply, 2 of 13 fields:
 
 ```json
 {
@@ -268,6 +268,11 @@ The coin routine increments `$042B`, then adds one to `$042C` in BCD (`ADDA`, `D
   "flow": ["unknown", "unknown", "unknown", "unknown", "unknown"],
   "flow_source": "none",
   "note": "no mnemonic table for cpu type 'm6809' (tables: m68000, v30), so no line is classified",
+  "line_notes": [
+    {"line": 0, "note": "spriteram (0x42B)"},
+    {"line": 2, "note": "spriteram (0x42C)"},
+    {"line": 4, "note": "spriteram (0x42C)"}
+  ],
   "names": [
     {"field": "given.ref", "number": "0xb583", "kind": "memory", "name": "maincpu"},
     {"field": "addr", "number": "0x0000b583", "kind": "memory", "name": "maincpu"}
@@ -296,7 +301,7 @@ Call:
 history(limit=8)
 ```
 
-Reply, 1 of 6 fields:
+Reply, 1 of 7 fields:
 
 ```json
 {
@@ -324,6 +329,11 @@ Reply, 1 of 6 fields:
   "asked": 8,
   "lines": ["D68D: RTS", "C5AD: JSR    $D676", "D676: DEC    $042B", "D679: LDA    #$99", "D67B: ADDA   $042C", "D67E: DAA", "D67F: STA    $042C", "D682: RTS"],
   "cpu": ":maincpu",
+  "line_notes": [
+    {"line": 2, "note": "spriteram (0x42B)"},
+    {"line": 4, "note": "spriteram (0x42C)"},
+    {"line": 6, "note": "spriteram (0x42C)"}
+  ],
   "session": {
     "alive": true,
     "running": false,
