@@ -4,6 +4,8 @@ What a client of the server notices.
 
 ## Unreleased
 
+- Pins scry-core 0.127.0 and `scry-kb-data` 1.0.0, whose base is one SQLite file built once by
+  scry-core, so an install reads the base it was tested against by its release tag.
 - Pins scry-core 0.126.0: a long value an example cuts is its head and an ellipsis, without the
   count it used to carry beside the text, so every stored example and the page built from it
   shows the value in the room the count took.
