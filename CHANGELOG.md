@@ -4,6 +4,9 @@ What a client of the server notices.
 
 ## Unreleased
 
+- Pins scry-core 0.127.1: the served base is read from the thread a client's call runs on, so
+  the first tool that reads it answers instead of failing, and the sentence about a note says
+  it names what the instruction touches.
 - Serves the published base instead of building it at import, and names a z80 `rst  $08` by its
   vector. An address the base holds nothing for is named from the machine map `start` cached.
   A trace answers its first 24 lines with their notes, `lines_total` and `lines_truncated`.
