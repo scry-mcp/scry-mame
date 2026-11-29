@@ -1,8 +1,10 @@
 # The unit tiers on GitHub's Linux runners; the live tiers need an emulator and a display, and run
-# on the maintainers' macOS and Windows hosts. Started by hand until the repositories are public.
+# on the maintainers' macOS and Windows hosts. It runs on every push to main and on demand.
 name: CI
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
