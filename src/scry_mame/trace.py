@@ -42,8 +42,8 @@ from scry_mame.state import STATE
 
 # Inline per-symbol rows; the set file holds every address.
 SYMBOLS_SHOWN = 64
-# The first executed lines the reply carries with their notes; `lines_total` says how many the
-# file holds, and `truncated` keeps meaning the symbol list alone.
+# The first instruction lines the reply carries with their notes; `lines_total` says how many
+# instruction lines ran, and `truncated` keeps meaning the symbol list alone.
 LINES_SHOWN = 24
 # The work is bounded by the file it makes, not by the wait: each cap fills a gibibyte at the
 # heaviest window measured, from bytes because bytes are the same on any host. A heavier window

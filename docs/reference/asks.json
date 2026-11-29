@@ -869,7 +869,7 @@
     "noloop": "`true` logs every instruction, so the counts are exact and the largest window is shorter. Left out, MAME condenses loops and only the list of addresses is exact."
    },
    "returns": {
-    "trace": "The result: `path` to MAME's log, `set_path`, `instructions`, `addresses`, `unplaced` and `symbols`. The first 24 the tracer wrote are `lines`, with `line_notes`; `lines_total` and `lines_truncated` say the rest.",
+    "trace": "The result: `path`, `set_path`, `instructions`, `addresses`, `unplaced`, `symbols`, and the first 24 instruction lines as `lines` with `line_notes`; `lines_total` and `lines_truncated` count them.",
     "verdict": "How the run ended, as in `run_for`: `ELAPSED`, the window ran out as asked; `TIMEOUT`, the wait gave up; `OTHER_STOP`, a breakpoint or a watch stopped it first.",
     "frame_after": "The frame counter after the run, with `frame_before`, the clock and `cycles` as `run_for` returns them."
    },

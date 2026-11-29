@@ -242,7 +242,7 @@ The program is either stopped at the debugger or running, and most tools need it
 
 `start` leaves it stopped; `run_to`, `run_for` and `step` run it and stop it again; `resume` lets it run and returns. Every reply that ends at a stop carries the same readings, listed on the Run page.
 
-**A trace's `trace` block shows the first 24 lines MAME's tracer wrote** with their `line_notes`, `lines_total` for how many the file holds, and `lines_truncated` when more ran. `truncated` keeps meaning the symbol list.
+**A trace's `trace` block shows the first 24 instruction lines MAME's tracer wrote** with their `line_notes`, `lines_total` for how many instruction lines ran, and `lines_truncated` when more did. `truncated` keeps meaning the symbol list.
 
 **While it runs, a tool that reads the machine refuses** `not_stopped`, with `last_stop` and `answers_while_running`. A value read off a moving machine belongs to no moment. These answer:
 

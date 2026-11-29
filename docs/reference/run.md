@@ -1015,7 +1015,7 @@ In two frames, 628 to 630, the main cpu ran through 192 distinct addresses under
 
 ### What comes back
 
-- `trace`: The result: `path` to MAME's log, `set_path`, `instructions`, `addresses`, `unplaced` and `symbols`. The first 24 the tracer wrote are `lines`, with `line_notes`; `lines_total` and `lines_truncated` say the rest.
+- `trace`: The result: `path`, `set_path`, `instructions`, `addresses`, `unplaced`, `symbols`, and the first 24 instruction lines as `lines` with `line_notes`; `lines_total` and `lines_truncated` count them.
 - `verdict`: How the run ended, as in `run_for`: `ELAPSED`, the window ran out as asked; `TIMEOUT`, the wait gave up; `OTHER_STOP`, a breakpoint or a watch stopped it first.
 - `frame_after`: The frame counter after the run, with `frame_before`, the clock and `cycles` as `run_for` returns them.
 
@@ -1102,7 +1102,8 @@ addresses is exact either way. Needs a stopped machine.
 
 Reply: `run_for`'s, plus `trace` (`path`, `set_path`, `instructions`, `addresses`,
 `unplaced`, `symbols` (first 64), `lines` (the first 24
-the tracer wrote) with `line_notes`, `lines_total` and `lines_truncated`); `reads` when it
+instruction lines the tracer wrote) with `line_notes`, `lines_total` and `lines_truncated`);
+`reads` when it
 ran by milliseconds, `watch_hit` when a watch cut the run and `regpoint_hit` when a
 registerpoint was the newest stop. Refused: `dest` or its set file existing, `no_channel`,
 `readback_refused`, `host_failed`.

@@ -455,7 +455,8 @@ def trace(milliseconds: int = 0, frames: int = 0, dest: str = "",
 
     Reply: `run_for`'s, plus `trace` (`path`, `set_path`, `instructions`, `addresses`,
     `unplaced`, `symbols` (first {TRACE_SYMBOLS_SHOWN}), `lines` (the first {TRACE_LINES_SHOWN}
-    the tracer wrote) with `line_notes`, `lines_total` and `lines_truncated`); `reads` when it
+    instruction lines the tracer wrote) with `line_notes`, `lines_total` and `lines_truncated`);
+    `reads` when it
     ran by milliseconds, `watch_hit` when a watch cut the run and `regpoint_hit` when a
     registerpoint was the newest stop. Refused: `dest` or its set file existing, `no_channel`,
     `readback_refused`, `host_failed`.
