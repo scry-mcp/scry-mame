@@ -1,6 +1,7 @@
 ---
 paths:
   - "demos/**"
+  - "docs/reference/tour/tour.py"
 ---
 
 # The demos are deterministic
@@ -32,4 +33,4 @@ that control instead.
   runs, the same pixels, and across hosts only what is declared. A second run that differs means
   the demo is not deterministic yet, never a flake to rerun.
 - **A demo's loop is the run's own frames, and nothing is drawn over them.** The runner still writes a timeline beside the transcript, each call with the frames it spanned and the input its step sent (`Step.events`: the keys or port fields, and on DOSBox-X the pointer and its buttons), taken from the reply and never typed by hand. A clip is cut from the pass of the run it was recorded in, so a state load that rewinds the frames cannot show a stretch from another pass.
-- **A step waits as the rule above says, so the clip repeats.** On DOSBox-X, `send_keys` and `send_mouse` to a running guest carry the frames they went in between (`frame_before`, `frame_after`), and a moment after such a step is placed by `frame_after`.
+- **A step waits as the rule above says, so the clip repeats.** On MAME, `input` lets the machine run while the field is held, so its reply carries the `frame_before` and `frame_after` the press spanned, and a step checks that the press landed by the reply's `verdict` and `released` (`demos/gridlee/demo.py`), never by a frame counted from the step before.
