@@ -2,7 +2,7 @@
 the patch this project's build carries, and whether MAME ships it.
 
 `scry_core.reference` writes the one sentence each reference entry ends with from here, and
-`tests/test_mame_standing.py` fails naming a registered tool that declares nothing, or a
+`tests/test_standing.py` fails naming a registered tool that declares nothing, or a
 declaration for no tool.
 """
 from __future__ import annotations

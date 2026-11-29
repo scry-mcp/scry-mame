@@ -43,9 +43,11 @@ On Windows the fourth command is `uv run pytest -q --no-cov`. The coverage floor
 macOS only, because Windows skips the cases that need what it lacks (a FIFO, a mode bit, a
 symlink).
 
-`.github/workflows/ci.yml` runs the same checks on GitHub's Linux runners when started by hand,
-with `--no-cov` and with `jscpd` installed for the hook. The tests need a `lua` on the `PATH`
-and, on Linux, `lsof`; the workflow installs both.
+`.github/workflows/ci.yml` runs the same checks on GitHub's Linux runners on every push to
+`main`, and when started by hand from the Actions tab. It has no `pull_request` trigger, and its
+last step is `uv run python -m scry_core.hook`. Its `pytest` step runs with `--no-cov`, and it
+installs `jscpd` for the hook. The tests need a `lua` on the `PATH` and, on Linux, `lsof`; the
+workflow installs both.
 
 ### Running part of the tests
 
@@ -172,8 +174,8 @@ file it names; never raise the limit.
 
 ## Tests against a real emulator
 
-A plain `pytest` starts no emulator. These two scripts do, and both call every tool through the
-server:
+A plain `pytest` starts no emulator. These two scripts do, starting every machine from a profile
+under `.scry/start/`, and both call every tool through the server:
 
 ```sh
 uv run python tests/live/live_check.py
@@ -200,6 +202,8 @@ What the scripts read from the environment:
 | Variable | What it sets |
 |---|---|
 | `MAME_BINARY` | the MAME the free ROMs and the V30 games run on, built with every driver |
+| `MAME_LIVE_BUNDLE` | the `.app` a session is launched as on macOS, with `MAME_BINARY` the executable inside it |
+| `MAME_DUAL_TREE` | the MAME checkout the m68k-dual build came from, printed at the head of a run |
 | `MAME_TEST_ROMS` | the directory of the free ROMs |
 | `MAME_LIVE_BENCH` | the folder of the private test games, each with its own MAME where it needs one |
 | `LINEUP_MAME_ROMS`, `SPEEDF_MAME_ROMS` | each game demo's ROM set and symbol map |

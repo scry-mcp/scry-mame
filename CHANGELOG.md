@@ -4,6 +4,9 @@ What a client of the server notices.
 
 ## Unreleased
 
+- Pins scry-core 0.126.0: a long value an example cuts is its head and an ellipsis, without the
+  count it used to carry beside the text, so every stored example and the page built from it
+  shows the value in the room the count took.
 - Pins scry-core 0.125.0: every reference entry, and its page on the site, ends with one
   generated line saying what the tool uses from MAME (the debugger, the Lua console, a writer of
   MAME's own, or the gdbstub patch our build carries) and whether MAME ships it, so a reader
