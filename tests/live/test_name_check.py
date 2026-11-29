@@ -103,11 +103,13 @@ def test_a_line_note_that_matches_its_entry_passes(tmp_path: Path) -> None:
     assert found.names == 1
 
 
-def test_a_line_note_of_another_name_fails(tmp_path: Path) -> None:
-    reply = {"status": "ok", "instruction": {"note": "bus fault (0x08)"}}
+def test_a_line_note_the_base_does_not_hold_is_the_machine_s(tmp_path: Path) -> None:
+    """A note now names an address from the machine's map or the program's symbols, which the
+    base cannot answer; only a name it does answer is held to it."""
+    reply = {"status": "ok", "instruction": {"note": "mainram (0x200010)"}}
     found = name_check.check(naming.base(), transcript(tmp_path, reply))
-    assert [finding.why for finding in found.findings] == [
-        "the base does not answer that name"]
+    assert found.findings == []
+    assert found.names == 1
 
 
 def test_a_line_notes_list_is_held_to_the_base(tmp_path: Path) -> None:

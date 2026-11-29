@@ -316,13 +316,16 @@ def test_a_device_is_asked_by_its_tag_in_either_spelling_and_answers_the_same(
     ("m68000", "trap    #$f", "TRAP #15 (0x2F)"),
     ("m68000", "chk.w   D1, D0", "CHK (0x06)"),
     ("m68000", "trapv", "TRAPV (0x07)"),
-    ("m68000", "move.l  $8.l, D0", "bus error (0x08)"),
+    # The base keys this vector by its number, and a note is shown as the base keys it.
+    ("m68000", "move.l  $8.l, D0", "bus error (2)"),
     ("m6809", "swi", "SWI (0xFFFA)"),
     ("m6809", "swi3", "SWI3 (0xFFF2)"),
     ("m6809", "ldx     $FFF8", "IRQ (0xFFF8)"),
     ("m6809", "stu     $FFFF", "reset+0x1 (0xFFFF)"),
     ("v30", "brkv", "overflow (0x04)"),
     ("v30", "chkind  bw, [ix]", "bound check (0x05)"),
+    # MAME's z80 disassembler prints the restart vector as `rst  $08`.
+    ("z80", "rst  $08", "RST 08h (0x08)"),
 ])
 @pytest.mark.usefixtures("every_entry")
 def test_what_an_instruction_states_outright_is_named(cpu: str, text: str,
@@ -354,7 +357,7 @@ def test_a_vector_the_base_holds_is_named_by_the_key_it_holds_it_under(
     ("m6809", "bvc     $FFFC"), ("m6809", "lbsr    $FFFC"), ("m6809", "lda     $FFF8,X"),
     ("m6809", "leax    $FFFE ,Y"),
     ("m68000", "move.w  $400.l, D0"), ("m68000", "move.w  D0, D1"), ("v30", "brk     21h"),
-    ("v30", "call    350BAh"), ("z80", "rst 8"), ("m68010", "trap    #$0"),
+    ("v30", "call    350BAh"), ("m68010", "trap    #$0"),
 ])
 @pytest.mark.usefixtures("every_entry")
 def test_what_a_register_or_nothing_holds_is_left_as_it_is(cpu: str, text: str) -> None:
@@ -370,11 +373,90 @@ def test_a_listing_line_carries_its_note_apart_from_a_persons_comment(
     lines = ["000560: 4E40           trap    #$0 // a person's words",
              "000562: 3039 0020 0000 move.w  $200000.l, D0"]
     from scry_mame import read
-    assert line_notes.of_listing(lines, ":maincpu") == [{"line": 0, "note": "TRAP #0 (0x20)"}]
+    assert line_notes.of_listing(lines, ":maincpu") == [
+        {"line": 0, "note": "TRAP #0 (0x20)"},
+        {"line": 1, "note": "mainram (0x200000)"}]
     row = line_notes.on_instruction(read.stop_instruction(lines[0], 0x560, ":maincpu"),
                                     ":maincpu")
     assert row["note"] == "TRAP #0 (0x20)" and row["comment"] == "a person's words"
     assert cpus.cpu_type(":maincpu") == "m68000"
+
+
+@pytest.mark.usefixtures("every_entry")
+def test_an_address_the_base_holds_nothing_for_is_named_from_the_cached_map(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    """The map `start` cached names an address the base answers nothing for, through the same
+    namer the replies use; before a session caches one, the address stays a number."""
+    board(monkeypatch)
+    assert line_notes.note("move.l  $200010.l, D0", ":maincpu") == notes.Note(
+        "mainram (0x200010)", False)
+    assert line_notes.note("move.l  $1234.l, D0", ":maincpu") == notes.Note(
+        "maincpu (0x1234)", False)
+    monkeypatch.setattr(STATE, "machine_map", None)
+    assert line_notes.note("move.l  $200010.l, D0", ":maincpu") is None
+
+
+@pytest.mark.usefixtures("every_entry")
+def test_a_call_or_a_jump_target_is_not_named_as_memory(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    """Where control goes is not memory the instruction reads, so the map does not name it."""
+    board(monkeypatch)
+    assert line_notes.note("jsr     $25dc.w", ":maincpu") is None
+    assert line_notes.note("jmp     $1f2a.l", ":maincpu") is None
+    assert line_notes._stated("m6809", "jsr     $1914") == []
+    assert line_notes._stated("m68000", "move.w  $200000.l, D0") == [0x200000]
+
+
+@pytest.mark.usefixtures("every_entry")
+def test_an_address_stated_twice_is_named_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    board(monkeypatch)
+    assert line_notes.note("move.l  $200000.l, $200000.l", ":maincpu") == notes.Note(
+        "mainram (0x200000)", False)
+
+
+@pytest.mark.usefixtures("every_entry")
+def test_a_namer_that_fails_costs_the_note_and_never_the_listing(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    board(monkeypatch)
+
+    def broken(*_: Any, **__: Any) -> Any:
+        raise ValueError("a namer that fails")
+
+    monkeypatch.setattr(naming.MAMENAMER, "address", broken)
+    assert line_notes.of_listing(["000562: 3039 0020 0000 move.w  $200000.l, D0"],
+                                 ":maincpu") == []
+
+
+@pytest.mark.usefixtures("every_entry")
+def test_history_answers_line_notes_like_a_disassembly(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """A trail's lines carry the same notes a listing's do, and `names=false` leaves them out."""
+    board(monkeypatch, guarded=False)
+
+    class Trail:
+        def monitor(self, command: str, timeout: float = 10.0) -> str:
+            assert command == "history :maincpu,0x2"
+            return ("000560: 4E40           trap    #$0\n"
+                    "000562: 3039 0020 0000 move.w  $200000.l, D0\n")
+
+    monkeypatch.setattr(s, "stopped", lambda what: (Trail(), tmp_path))
+    reply = s.history(limit=2, cpu=":maincpu")
+    assert reply["line_notes"] == [{"line": 0, "note": "TRAP #0 (0x20)"},
+                                   {"line": 1, "note": "mainram (0x200000)"}]
+    monkeypatch.setattr(STATE, "names", False)
+    assert "line_notes" not in s.history(limit=2, cpu=":maincpu")
+
+
+@pytest.mark.usefixtures("every_entry")
+def test_a_trace_line_carries_its_note_and_never_a_live_flag(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    """A trace's sampled line is named like a listing's, and no note of a trace is ever `live`:
+    the line is not the stop's instruction."""
+    board(monkeypatch)
+    heads = [("000560", "trap    #$0"), ("000562", "nop")]
+    assert line_notes.of_trace(heads, ":maincpu") == [{"line": 0, "note": "TRAP #0 (0x20)"}]
+    monkeypatch.setattr(STATE, "names", False)
+    assert line_notes.of_trace(heads, ":maincpu") == []
 
 
 @pytest.mark.usefixtures("every_entry")
@@ -400,14 +482,14 @@ def test_disassemble_answers_line_notes_only_for_the_lines_the_base_names(
     monkeypatch.setattr(read, "flows", lambda *_, **__: {"flow": ["call", "sequential"],
                                                          "flow_source": "x"})
     monkeypatch.setattr(cpus, "chosen", lambda _ses, cpu: cpu or ":maincpu")
-    reply = line_notes.on_disassembly(
+    reply = line_notes.on_listing(
         read.disassemble(Untouchable(), tmp_path, "0x560", 8))  # type: ignore[arg-type]
     assert reply["line_notes"] == [{"line": 0, "note": "TRAP #0 (0x20)"}]
     monkeypatch.setattr(read, "dasm_lines", lambda *_, **__: lines[1:])
-    assert "line_notes" not in line_notes.on_disassembly(
+    assert "line_notes" not in line_notes.on_listing(
         read.disassemble(Untouchable(), tmp_path, "0x562", 4))  # type: ignore[arg-type]
     refused = {"status": "INVALID", "code": "unexpected_answer"}
-    assert line_notes.on_disassembly(dict(refused)) == refused
+    assert line_notes.on_listing(dict(refused)) == refused
 
 
 @pytest.mark.usefixtures("every_entry")
@@ -469,7 +551,7 @@ def test_no_reply_cuts_the_bases_text(monkeypatch: pytest.MonkeyPatch) -> None:
     cut = s.knowledge_find(text="the", limit=1)
     assert cut["truncated"] is True and cut["entries_total"] > len(cut["entries"]), cut
     board(monkeypatch)
-    listing = line_notes.on_disassembly(
+    listing = line_notes.on_listing(
         {"cpu": ":maincpu", "lines": ["000560: 4E40           trap    #$0"]})
     texts = [*_strings(shown), *_strings(cut), *_strings(listing)]
     assert len(texts) > 20, "the replies carried almost no text, so this case examined nothing"

@@ -1,7 +1,7 @@
 """Holds the names a live run's replies carry to the knowledge base the server serves.
 
-Each `names` item's id and each disassembled line's note is held to the base; the program's own
-symbols and the machine's memory names are not the base's.
+Each `names` item's id and each line note the base answers is held to the base; the program's
+own symbols and the machine's memory names are not the base's, and a note carries them too.
 
     uv run python tests/live/name_check.py [DIRECTORY...]
 
@@ -154,7 +154,8 @@ def _check_note(base: Base, where: str, note: str) -> Finding | None:
     """One note against the entries its name answers.
 
     The number is not held: a note prints the instruction's address, a vector's entry is keyed
-    by its number."""
+    by its number. A name the base does not answer is the machine's or the program's own, which
+    a note carries too, and it is counted rather than held."""
     for piece in note.split("; "):
         match = NOTE.match(piece)
         if match is None:
@@ -162,7 +163,7 @@ def _check_note(base: Base, where: str, note: str) -> Finding | None:
         said = match["name"]
         entries = _entries(base, said)
         if not entries:
-            return Finding(where, repr(piece), "the base does not answer that name")
+            continue
         if not any(_answers(entry, said) for entry in entries):
             held = "; ".join(sorted({entry.name for entry in entries}))
             return Finding(where, repr(piece), f"the base calls it `{held}`")

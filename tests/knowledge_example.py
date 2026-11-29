@@ -16,8 +16,12 @@ ROOT = Path(__file__).resolve().parent.parent
 LABEL = "tests/knowledge_example.py: the pilot's dictionaries of rows, read unsealed"
 
 
+def _unsealed() -> Base:
+    return Base(support.SOURCES, None)
+
+
 def record() -> dict[str, Any]:
-    support.load = lambda fts5=None: Base(support.SOURCES, None, fts5)
+    support.load = _unsealed
     from scry_mame import server
 
     asks = json.loads((ROOT / "docs/reference/asks.json").read_text(encoding="utf-8"))

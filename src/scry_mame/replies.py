@@ -155,7 +155,7 @@ class DisassembleReply(MameEnvelope, total=False):
     flow: Required[list[Any]]
     flow_source: Required[str]
     length: int
-    line_notes: Annotated[list[Any], When("the base names an operand")]
+    line_notes: Annotated[list[Any], When("the base or the machine names an operand")]
     lines: Required[list[Any]]
     ref: Required[str]
     resolved: Annotated[list[Any], When("relocated board")]
@@ -459,6 +459,7 @@ class GfxViewReply(MameConsoleAccount, total=False):
 class HistoryReply(MameEnvelope, total=False):
     asked: Required[int]
     cpu: str | dict[str, Any]
+    line_notes: Annotated[list[Any], When("the base or the machine names an operand")]
     lines: Required[list[Any]]
 
 

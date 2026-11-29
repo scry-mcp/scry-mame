@@ -454,10 +454,11 @@ def trace(milliseconds: int = 0, frames: int = 0, dest: str = "",
     addresses is exact either way. Needs a stopped machine.
 
     Reply: `run_for`'s, plus `trace` (`path`, `set_path`, `instructions`, `addresses`,
-    `unplaced`, `symbols` (first {TRACE_SYMBOLS_SHOWN})); `reads` when it ran by milliseconds,
-    `watch_hit` when a watch cut the run and `regpoint_hit` when a registerpoint was the newest
-    stop. Refused: `dest` or its set file existing, `no_channel`, `readback_refused`,
-    `host_failed`.
+    `unplaced`, `symbols` (first {TRACE_SYMBOLS_SHOWN}), `lines` (the first {TRACE_LINES_SHOWN}
+    the tracer wrote) with `line_notes`, `lines_total` and `lines_truncated`); `reads` when it
+    ran by milliseconds, `watch_hit` when a watch cut the run and `regpoint_hit` when a
+    registerpoint was the newest stop. Refused: `dest` or its set file existing, `no_channel`,
+    `readback_refused`, `host_failed`.
 
     Reference: REFERENCE.md, Running and stopping.
     """
@@ -834,7 +835,7 @@ def disassemble(ref: str, length: Annotated[int, vocab.bounds(1, read.READ_MAX)]
     Reference: REFERENCE.md, Reading and writing.
     """
     args.check("disassemble", ref=ref, length=length)
-    shown = line_notes.on_disassembly(read.disassemble(*stopped("a disassembly"), ref, length, cpu))
+    shown = line_notes.on_listing(read.disassemble(*stopped("a disassembly"), ref, length, cpu))
     return menvelope.with_ref(shown, ref)
 
 
@@ -900,13 +901,14 @@ def history(limit: Annotated[int, vocab.bounds(1, read.HISTORY_MAX)] = 32,
     """The last `limit` (1..{HISTORY_MAX}) instructions `cpu` retired before the stop, oldest
     first.
 
-    Reply: `asked`, `lines` (`<addr>: <instruction>`), `cpu`, `note`. No disassembler:
-    `no_channel`.
+    Reply: `asked`, `lines` (`<addr>: <instruction>`), `line_notes` (`line` and `note`, where
+    the base or the machine names an operand), `cpu`, `note`. No disassembler: `no_channel`.
 
     Reference: REFERENCE.md, Reading and writing.
     """
     args.check("history", limit=limit)
-    return read.history(stopped("the instruction trail")[0], limit, cpu)
+    return line_notes.on_listing(read.history(stopped("the instruction trail")[0], limit,
+                                              cpu))
 
 
 # ------------------------------------------------------------------------------- write

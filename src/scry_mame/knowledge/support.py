@@ -89,6 +89,10 @@ def rows_index() -> quote.Quotes:
     return quote.merge(shared.rows_index(), own_index())
 
 
-def load(fts5: bool | None = None) -> Base:
-    """The base this server serves: the entries the locks seal."""
-    return Base.load(*SOURCES, lock=rows_lock(), fts5=fts5)
+def load() -> Base:
+    """The base this server serves: the published file, narrowed to this server's packages."""
+    # Inside the function, so a consumer that imports this module with no site-packages on its
+    # path (the site's page builder) still imports it and opens the file itself.
+    from scry_kb_data import DB  # type: ignore[import-untyped]
+
+    return Base.open(DB, sources=SOURCES)

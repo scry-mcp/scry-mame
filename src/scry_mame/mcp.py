@@ -12,6 +12,7 @@ from scry_core import (
     cancel,
     envelope,
     frame_window,
+    knowledge_tool,
     media_tools,
     presence,
     recording,
@@ -91,6 +92,7 @@ mcp = envelope.Envelope(
         "follow. Call it before asserting what a number is or what the hardware does. A reply "
         "carries its sources, and no text of the base is cut; a list too long is cut and says "
         "how many it holds (`entries_total`, `rows_total`).\n\n"
+        + knowledge_tool.coverage_line(mnaming.base(), mnaming.Live.kinds) + "\n\n"
         "ADDRESSES are `0x`, a condition as typed; any other ref is a symbol, bare hex "
         "naming none refused. Breakpoints are PLACES, never expressions.\n\n"
         "EVERY REPLY carries `summary`, `status` (`ok`, or `INVALID` with `code` and "

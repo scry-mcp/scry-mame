@@ -794,11 +794,13 @@ Oldest first: the call at `B57C` into the coin routine, then the routine's own i
 - `lines`: One instruction a line, `<address>: <instruction>`, oldest first. Fewer than asked means the cpu has run no more.
 - `asked`: The `limit` the call asked for.
 - `cpu`: The cpu the instructions belong to.
+- `line_notes`: Per line whose operand the base or the machine names: `line`, its index into `lines`, and `note`, what the number is called.
 
-<details><summary>All 3 reply fields</summary>
+<details><summary>All 4 reply fields</summary>
 
 - `asked` (integer)
 - `cpu` (string or object)
+- `line_notes` (array)
 - `lines` (array)
 
 </details>
@@ -826,8 +828,8 @@ A cpu that has run no instruction yet answers with no lines and a `note` saying 
 The last `limit` (1..256) instructions `cpu` retired before the stop, oldest
 first.
 
-Reply: `asked`, `lines` (`<addr>: <instruction>`), `cpu`, `note`. No disassembler:
-`no_channel`.
+Reply: `asked`, `lines` (`<addr>: <instruction>`), `line_notes` (`line` and `note`, where
+the base or the machine names an operand), `cpu`, `note`. No disassembler: `no_channel`.
 
 Reference: REFERENCE.md, Reading and writing.
 ```

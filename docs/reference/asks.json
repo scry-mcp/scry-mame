@@ -869,7 +869,7 @@
     "noloop": "`true` logs every instruction, so the counts are exact and the largest window is shorter. Left out, MAME condenses loops and only the list of addresses is exact."
    },
    "returns": {
-    "trace": "The result: `path` to MAME's log, `set_path` to the list of addresses, `instructions`, `addresses`, `unplaced` (addresses no symbol covers) and `symbols`.",
+    "trace": "The result: `path` to MAME's log, `set_path`, `instructions`, `addresses`, `unplaced` and `symbols`. The first 24 the tracer wrote are `lines`, with `line_notes`; `lines_total` and `lines_truncated` say the rest.",
     "verdict": "How the run ended, as in `run_for`: `ELAPSED`, the window ran out as asked; `TIMEOUT`, the wait gave up; `OTHER_STOP`, a breakpoint or a watch stopped it first.",
     "frame_after": "The frame counter after the run, with `frame_before`, the clock and `cycles` as `run_for` returns them."
    },
@@ -1583,7 +1583,8 @@
    "returns": {
     "lines": "One instruction a line, `<address>: <instruction>`, oldest first. Fewer than asked means the cpu has run no more.",
     "asked": "The `limit` the call asked for.",
-    "cpu": "The cpu the instructions belong to."
+    "cpu": "The cpu the instructions belong to.",
+    "line_notes": "Per line whose operand the base or the machine names: `line`, its index into `lines`, and `note`, what the number is called."
    },
    "refuses": [
     "A cpu MAME has no disassembler for (`no_channel`).",

@@ -4,6 +4,9 @@ What a client of the server notices.
 
 ## Unreleased
 
+- Serves the published base instead of building it at import, and names a z80 `rst  $08` by its
+  vector. An address the base holds nothing for is named from the machine map `start` cached.
+  A trace answers its first 24 lines with their notes, `lines_total` and `lines_truncated`.
 - Pins scry-core 0.127.0 and `scry-kb-data` 1.0.0, whose base is one SQLite file built once by
   scry-core, so an install reads the base it was tested against by its release tag.
 - Pins scry-core 0.126.0: a long value an example cuts is its head and an ellipsis, without the

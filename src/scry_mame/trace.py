@@ -34,7 +34,7 @@ from scry_core import sequence_account as account
 from scry_core import vocabulary as vocab
 from scry_core.reply_contract import or_unavailable, unavailable
 
-from scry_mame import advance, cpus, files, inputs, read, running
+from scry_mame import advance, cpus, files, inputs, line_notes, read, running
 from scry_mame import envelope as menvelope
 from scry_mame import gdb_session as gs
 from scry_mame import state as st
@@ -42,6 +42,9 @@ from scry_mame.state import STATE
 
 # Inline per-symbol rows; the set file holds every address.
 SYMBOLS_SHOWN = 64
+# The first executed lines the reply carries with their notes; `lines_total` says how many the
+# file holds, and `truncated` keeps meaning the symbol list alone.
+LINES_SHOWN = 24
 # The work is bounded by the file it makes, not by the wait: each cap fills a gibibyte at the
 # heaviest window measured, from bytes because bytes are the same on any host. A heavier window
 # can exceed it. The time cap uses the bench heaviest per emulated millisecond, which need not
@@ -94,6 +97,9 @@ class Parsed:
     loop_sum: int = 0
     counts: dict[int, int] = field(default_factory=dict)
     last_pc: int | None = None
+    #: The first `LINES_SHOWN` instruction lines, each as the file prints it: the pc field and
+    #: the instruction text the tracer wrote after it.
+    heads: list[tuple[str, str]] = field(default_factory=list)
 
 
 def parse(lines: Iterable[bytes], width: int | None, mask: int | None, cpu: str) -> Parsed:
@@ -119,6 +125,9 @@ def parse(lines: Iterable[bytes], width: int | None, mask: int | None, cpu: str)
             p.lines += 1
             p.counts[pc] = p.counts.get(pc, 0) + 1
             p.last_pc = pc
+            if len(p.heads) < LINES_SHOWN:
+                p.heads.append((digits.decode(), line[m.end():].decode("utf-8",
+                                                                       errors="replace")))
             continue
         if m := _LOOP.match(line):
             p.loop_sum += int(m.group(1))
@@ -383,7 +392,11 @@ def _account(path: Path, set_path: Path, tag: str, mask: int | None, noloop: boo
     block: dict[str, Any] = {
         "cpu": tag, "path": str(path), "bytes": size, "set_path": str(set_path),
         "instructions": executed, "addresses": len(rows), "unplaced": unplaced,
+        "lines": [f"{pc}: {text}" for pc, text in p.heads],
+        "lines_total": p.lines, "lines_truncated": p.lines > len(p.heads),
         "symbols": summary[:SYMBOLS_SHOWN], "symbols_total": len(summary),
         "truncated": len(summary) > SYMBOLS_SHOWN, "noloop": noloop,
     }
+    if named := line_notes.of_trace(p.heads, tag):
+        block["line_notes"] = named
     return st.add_note(block, *notes)

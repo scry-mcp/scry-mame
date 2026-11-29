@@ -73,6 +73,16 @@ def test_the_parser_reads_every_captured_file_as_a_known_count(name: str) -> Non
     assert p.loop_sum == loops
 
 
+def test_the_parser_keeps_the_first_lines_with_the_text_the_tracer_wrote() -> None:
+    """The sample is the first executed lines as the file prints them: the pc field and the
+    instruction after it. A loop or interrupt line is not an executed instruction line."""
+    data = fixture("circus-2f.trace")
+    written = [line for line in data.decode().splitlines() if re.match(r"^[0-9A-F]+: ", line)]
+    p = mtrace.parse(lines(data), 4, 0x7FFF, TAG)
+    assert [f"{pc}: {text}" for pc, text in p.heads] == written[:mtrace.LINES_SHOWN]
+    assert p.lines == len(written) > len(p.heads)
+
+
 @pytest.mark.parametrize("name", sorted(WIDTHS))
 def test_a_file_written_in_text_mode_on_windows_reads_as_its_lf_twin(name: str) -> None:
     data = fixture(name)
@@ -336,6 +346,26 @@ def test_a_trace_answers_the_set_and_writes_it_beside_the_file(board: Any) -> No
     assert [r["addr"] for r in rows] == sorted(r["addr"] for r in rows)
     assert ("trace", t["path"]) in mstate.STATE.captures
     assert ses.sent[-1] == "trace off,:maincpu"
+
+
+def test_the_trace_block_carries_the_first_lines_their_total_and_its_own_cut(board: Any) -> None:
+    """The block shows the first executed lines, how many the file holds and a cut of its own:
+    `truncated` keeps meaning the symbol list."""
+    t = call(board(fixture("circus-2f.trace"), mask=0x7FFF))["trace"]
+    assert t["lines"][:2] == ["12E6: bmi $12e3", "12E8: lda $0a"]
+    assert len(t["lines"]) == mtrace.LINES_SHOWN == 24
+    assert t["lines_total"] > mtrace.LINES_SHOWN
+    assert t["lines_truncated"] is True
+    assert t["truncated"] is False, "no symbol table places an address, so no symbol is cut"
+
+
+def test_a_sampled_line_carries_its_note_from_the_base(
+        board: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The block's `line_notes` names what a sampled line states, as a listing does."""
+    monkeypatch.setattr(mstate.STATE, "machine_map",
+                        {"cpus": [{"tag": TAG, "type": "m68000"}]})
+    t = call(board(b"000560: trap    #$0\n000562: nop\n"))["trace"]
+    assert t["line_notes"] == [{"line": 0, "note": "TRAP #0 (0x20)"}]
 
 
 @pytest.mark.parametrize(("given", "written"), [("Run_1.TRACE", "run-1.trace"),

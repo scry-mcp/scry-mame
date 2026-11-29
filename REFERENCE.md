@@ -199,11 +199,14 @@ A reply names a number where the server knows one: `NMI (0x66)`, with the name i
 - **Each row says where it was read.** Its `cites` give the document's title or MAME's file, and the lines. An entry no public document answers says so in `source`, and its rows are MAME's.
 - **Where the reply says it.** `names` lists each named number with its `field`, its `kind`, its `name` and, for a name from the base, the `id` of its entry; `names_cut` counts what did not fit. The one-line `summary` carries the same names, and a call's own arguments are named under `given.<argument>`.
 - **A board with several cpus** and a call that names none gets no name, because a name for the wrong cpu is worse than none.
-- **`names=false` on `start`** leaves replies bare and a disassembled line with no note. It is a profile key like any other.
+- **`names=false` on `start`** leaves replies bare, and no line of a disassembly, a `history` or a trace carries a note. It is a profile key like any other.
 - **`knowledge_find`** asks the base directly: by `id`, by `kind` and `key`, by words, or by `device`. It needs no session for what the base holds, and answers while the program runs.
 - **One row, with links.** `id=<entry id>#<n>` answers that row alone, and each cited line comes with the URL that opens it: the document, or MAME's file at the release the base was read at.
 - **A running machine adds what it says about itself.** `knowledge_find` lists its `input` fields, its `device` tags and the `memory` its map names. Ask a device by its tag, with `kind=device key=:ymsnd` or `device=:ymsnd`.
-- **A disassembled line's note** is one `{line, note}` in `line_notes` for each line whose instruction states an operand the base names. The stop's `instruction` carries `note`. Your own comments stay apart, and a register operand is never guessed.
+- **A line's note** is one `{line, note}` in `line_notes` when a disassembly, a `history` or a trace line states an operand the base or the machine names. The stop's `instruction` carries `note`. Your comments stay apart, and a register operand is never guessed.
+- **A vector is named by the key the base holds it under**: the z80's `rst  $08` by its restart number, as `RST 08h (0x08)`.
+- **An address the base holds nothing for** is named from the map `start` cached, through the same namer a reply uses; before a session caches one it stays a number.
+- **A trace's notes are never `live`**: a sampled line is not the stop's instruction, so no register named it.
 
 The tool: [Knowledge](docs/reference/knowledge.md).
 
@@ -238,6 +241,8 @@ The tools: [Breakpoints](docs/reference/breakpoints.md), and [Comments](docs/ref
 The program is either stopped at the debugger or running, and most tools need it stopped.
 
 `start` leaves it stopped; `run_to`, `run_for` and `step` run it and stop it again; `resume` lets it run and returns. Every reply that ends at a stop carries the same readings, listed on the Run page.
+
+**A trace's `trace` block shows the first 24 lines MAME's tracer wrote** with their `line_notes`, `lines_total` for how many the file holds, and `lines_truncated` when more ran. `truncated` keeps meaning the symbol list.
 
 **While it runs, a tool that reads the machine refuses** `not_stopped`, with `last_stop` and `answers_while_running`. A value read off a moving machine belongs to no moment. These answer:
 
