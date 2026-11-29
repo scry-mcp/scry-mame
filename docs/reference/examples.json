@@ -2587,7 +2587,7 @@
      "symbols"
     ]
    },
-   "note": "the address map is the map of the machine's EXECUTING devices, which is what MAME gives a debugger: a device that only exposes an address space of its own is not in it, though its shares and regions are; the map reported is the STATICALLY C ... (844 characters)",
+   "note": "the address map is the map of the machine's EXECUTING devices, which is what MAME gives a debugger: a device that only exposes an address space of its own is not in it, though its shares and regions are; the map reported is the STATICALLY C…",
    "omitted": [
     "rom_files"
    ],
@@ -4003,7 +4003,7 @@
    "dest": "./tmp/demos/tour/pixel.png"
   },
   "reply": {
-   "summary": "screen_view pixel :screen frame 545: (151, 172) is pen 0x346 #449933; no logged write to it: no manifest is loaded: `gfx_load` a gfx.yaml whose `palette_ports` names this palette, then `palette_log(palette_port=..., arm=True)` arms the log  ... (290 characters)",
+   "summary": "screen_view pixel :screen frame 545: (151, 172) is pen 0x346 #449933; no logged write to it: no manifest is loaded: `gfx_load` a gfx.yaml whose `palette_ports` names this palette, then `palette_log(palette_port=..., arm=True)` arms the log …",
    "status": "ok",
    "mode": "pixel",
    "screen": ":screen",
@@ -4306,7 +4306,7 @@
    },
    "debugger": {
     "attached": "gdbstub",
-    "note": "MAME runs with -debug under this stub. A capture taken at one of this session's stops can land a frame away from an autoboot golden taken by a frame notifier at the same count, in a scene that changes every frame: compare a live capture wit ... (255 characters)"
+    "note": "MAME runs with -debug under this stub. A capture taken at one of this session's stops can land a frame away from an autoboot golden taken by a frame notifier at the same count, in a scene that changes every frame: compare a live capture wit…"
    },
    "errorlog_path": "<volatile>",
    "stdout_path": "<volatile>",
@@ -4508,7 +4508,7 @@
    },
    "debugger": {
     "attached": "gdbstub",
-    "note": "MAME runs with -debug under this stub. A capture taken at one of this session's stops can land a frame away from an autoboot golden taken by a frame notifier at the same count, in a scene that changes every frame: compare a live capture wit ... (255 characters)"
+    "note": "MAME runs with -debug under this stub. A capture taken at one of this session's stops can land a frame away from an autoboot golden taken by a frame notifier at the same count, in a scene that changes every frame: compare a live capture wit…"
    },
    "presence": true,
    "overlay": {

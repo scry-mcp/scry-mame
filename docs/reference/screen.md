@@ -283,7 +283,7 @@ The pixel holds `pen` 838, a palette index out of 2048 entries, which shows as `
 
 ```json
 {
-  "summary": "screen_view pixel :screen frame 545: (151, 172) is pen 0x346 #449933; no logged write to it: no manifest is loaded: `gfx_load` a gfx.yaml whose `palette_ports` names this palette, then `palette_log(palette_port=..., arm=True)` arms the log  ... (290 characters)",
+  "summary": "screen_view pixel :screen frame 545: (151, 172) is pen 0x346 #449933; no logged write to it: no manifest is loaded: `gfx_load` a gfx.yaml whose `palette_ports` names this palette, then `palette_log(palette_port=..., arm=True)` arms the log …",
   "status": "ok",
   "mode": "pixel",
   "screen": ":screen",
@@ -716,7 +716,7 @@ Reply, 4 of 35 fields:
 
 ```json
 {
-  "summary": "gfx_view region :gfx1: tiles 88..95 of 256, 8x16x4, palette  ... (92 characters)",
+  "summary": "gfx_view region :gfx1: tiles 88..95 of 256, 8x16x4, palette …",
   "status": "ok",
   "tiles_available": 256,
   "real_colors": true
@@ -969,7 +969,7 @@ Reply, 5 of 40 fields:
 
 ```json
 {
-  "summary": "gfx_locate region :gfx1 for patch [148, 164, 8, 16]: 1 match ... (101 characters)",
+  "summary": "gfx_locate region :gfx1 for patch [148, 164, 8, 16]: 1 match…",
   "matched": true,
   "matches_total": 1,
   "ambiguous": false,
@@ -1248,7 +1248,7 @@ Reply, 3 of 36 fields:
 
 ```json
 {
-  "summary": "gfx_sweep region :gfx1: sweep 1, 3 candidates s1c1..s1c3, 3  ... (90 characters)",
+  "summary": "gfx_sweep region :gfx1: sweep 1, 3 candidates s1c1..s1c3, 3 …",
   "candidates": [
     {"id": "s1c1", "what": "4bpp 8x16 packed, rows", "tiles_available": 256, "shown": 16},
     {"id": "s1c2", "what": "4bpp 8x16 planar, rows", "tiles_available": 256, "shown": 16},
@@ -1501,11 +1501,11 @@ Reply, 5 of 11 fields:
 
 ```json
 {
-  "summary": "gfx_draft ./tmp/demos/tour/gridlee-gfx-draft.yaml: 1 format  ... (105 characters)",
+  "summary": "gfx_draft ./tmp/demos/tour/gridlee-gfx-draft.yaml: 1 format …",
   "formats": {"tiles_8x16x4": "human"},
   "evidence": {"locates": 1, "sweeps": 1, "choices": 1, "correlations": 0},
   "not_proved": [
-    ":gfx1: s1c1 matched only windows that prove no layout (faile ... (70 characters)",
+    ":gfx1: s1c1 matched only windows that prove no layout (faile…",
     ":gfx1: no asset for tiles_8x16x4, chosen under no palette"
   ],
   "chose": {"candidate": "s1c1", "chosen_by": "the tour"}
@@ -1667,7 +1667,7 @@ Reply, 3 of 45 fields:
 
 ```json
 {
-  "summary": "gfx_blits player frame 545: 1 of 1 blit covers [148, 164, 8, ... (115 characters)",
+  "summary": "gfx_blits player frame 545: 1 of 1 blit covers [148, 164, 8,…",
   "legend": [
     {"pc": "0x0000a81f", "symbol": "write_sprites+0x29", "color": "#ff4040", "blits": 1}
   ],
@@ -1964,7 +1964,7 @@ Reply, 4 of 41 fields:
 
 ```json
 {
-  "summary": "gfx_blit_source blit frame 6 #0 pc 0x00002738: pages tile 0  ... (93 characters)",
+  "summary": "gfx_blit_source blit frame 6 #0 pc 0x00002738: pages tile 0 …",
   "rect": {"tile": 0, "x": 22, "y": 11, "width": 2, "height": 1, "dir_x": 1, "dir_y": 1},
   "wrap": true,
   "reads_source": true

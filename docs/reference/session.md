@@ -45,7 +45,7 @@ Reply, 7 of 37 fields:
   "symbols_total": 7,
   "pc": "0x0000f000",
   "frame": 0,
-  "kept": "1 saved for `promote`; start/gridlee: nothing this session r ... (166 characters)"
+  "kept": "1 saved for `promote`; start/gridlee: nothing this session r…"
 }
 ```
 
@@ -68,7 +68,7 @@ The check passed, seven symbols are loaded and the machine is stopped at `0x0000
   "cfg": {"available": false, "why": "no cfg was given, so MAME runs on its defaults"},
   "debugger": {
     "attached": "gdbstub",
-    "note": "MAME runs with -debug under this stub. A capture taken at one of this session's stops can land a frame away from an autoboot golden taken by a frame notifier at the same count, in a scene that changes every frame: compare a live capture wit ... (255 characters)"
+    "note": "MAME runs with -debug under this stub. A capture taken at one of this session's stops can land a frame away from an autoboot golden taken by a frame notifier at the same count, in a scene that changes every frame: compare a live capture wit…"
   },
   "errorlog_path": "<volatile>",
   "stdout_path": "<volatile>",
@@ -423,7 +423,7 @@ Gridlee is up and stopped at `0x0000f000`. `in_debugger` is empty because no bre
   "cfg": {"available": false, "why": "no cfg was given, so MAME runs on its defaults"},
   "debugger": {
     "attached": "gdbstub",
-    "note": "MAME runs with -debug under this stub. A capture taken at one of this session's stops can land a frame away from an autoboot golden taken by a frame notifier at the same count, in a scene that changes every frame: compare a live capture wit ... (255 characters)"
+    "note": "MAME runs with -debug under this stub. A capture taken at one of this session's stops can land a frame away from an autoboot golden taken by a frame notifier at the same count, in a scene that changes every frame: compare a live capture wit…"
   },
   "presence": true,
   "overlay": {

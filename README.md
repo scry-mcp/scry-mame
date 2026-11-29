@@ -329,7 +329,7 @@ Reply, 2 of 19 fields:
 
 ```json
 {
-  "summary": "state_write load: four-credits, rom_check OK, verified True, ... (85 characters)",
+  "summary": "state_write load: four-credits, rom_check OK, verified True,…",
   "verified": true
 }
 ```

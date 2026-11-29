@@ -297,7 +297,7 @@ Reply, 6 of 17 fields:
 
 ```json
 {
-  "summary": "reset: softreset applied at frame 630, pc 0x0000f000 (take_c ... (87 characters)",
+  "summary": "reset: softreset applied at frame 630, pc 0x0000f000 (take_c…",
   "kind": "softreset",
   "pc": "0x0000f000",
   "boot_pc": "0x0000f000",
@@ -460,7 +460,7 @@ Reply, 4 of 6 fields:
   "summary": "debug 'map 9380'",
   "command": "map 9380",
   "mutates": false,
-  "output": "   Read: 9380 logical program == 9380 physical program -> un ... (224 characters)"
+  "output": "   Read: 9380 logical program == 9380 physical program -> un…"
 }
 ```
 

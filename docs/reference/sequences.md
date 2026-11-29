@@ -630,7 +630,7 @@ Reply, 6 of 10 fields:
   "checks": 3,
   "dropped_total": 15,
   "cut": {"available": false, "why": "the recording kept every call a replay takes"},
-  "kept": "2 saved for `promote`; perform/two-coins, start/gridlee: not ... (185 characters)"
+  "kept": "2 saved for `promote`; perform/two-coins, start/gridlee: not…"
 }
 ```
 

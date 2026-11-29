@@ -33,7 +33,7 @@ Reply, 8 of 30 fields:
 
 ```json
 {
-  "summary": "series_capture: 4 frames 557..581, 3 distinct, manifest ./tm ... (93 characters)",
+  "summary": "series_capture: 4 frames 557..581, 3 distinct, manifest ./tm…",
   "verdict": "ELAPSED",
   "frame_before": 553,
   "frame_after": 583,

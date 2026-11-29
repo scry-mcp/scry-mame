@@ -33,7 +33,7 @@ Reply, 5 of 13 fields:
 
 ```json
 {
-  "summary": "gfx_load ./docs/reference/tour/gridlee-gfx.yaml: 1 format, 1 ... (127 characters)",
+  "summary": "gfx_load ./docs/reference/tour/gridlee-gfx.yaml: 1 format, 1…",
   "draft": false,
   "formats": {"sprite": "proved"},
   "assets": {

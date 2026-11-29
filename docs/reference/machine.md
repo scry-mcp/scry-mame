@@ -312,7 +312,7 @@ Reply, 2 of 17 fields:
     "screens": ["live", "-listxml"],
     "symbol_coverage": ["symbols"]
   },
-  "note": "the address map is the map of the machine's EXECUTING devices, which is what MAME gives a debugger: a device that only exposes an address space of its own is not in it, though its shares and regions are; the map reported is the STATICALLY C ... (844 characters)",
+  "note": "the address map is the map of the machine's EXECUTING devices, which is what MAME gives a debugger: a device that only exposes an address space of its own is not in it, though its shares and regions are; the map reported is the STATICALLY C…",
   "omitted": ["rom_files"],
   "how": "sections=[...] names the sections to read; dest=<absolute path> writes every section read whole",
   "frame_symbol": "frame",
