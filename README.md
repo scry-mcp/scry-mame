@@ -438,14 +438,14 @@ Reply, 1 of 7 fields:
 ```json
 {
   "lines": [
+    "D68B: BPL    $D688",
     "D68D: RTS",
     "C5AD: JSR    $D676",
     "D676: DEC    $042B",
     "D679: LDA    #$99",
     "D67B: ADDA   $042C",
     "D67E: DAA",
-    "D67F: STA    $042C",
-    "D682: RTS"
+    "D67F: STA    $042C"
   ]
 }
 ```

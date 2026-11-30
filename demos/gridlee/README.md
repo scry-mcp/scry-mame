@@ -306,14 +306,14 @@ Reply, 1 of 7 fields:
 ```json
 {
   "lines": [
+    "D68B: BPL    $D688",
     "D68D: RTS",
     "C5AD: JSR    $D676",
     "D676: DEC    $042B",
     "D679: LDA    #$99",
     "D67B: ADDA   $042C",
     "D67E: DAA",
-    "D67F: STA    $042C",
-    "D682: RTS"
+    "D67F: STA    $042C"
   ]
 }
 ```
@@ -327,12 +327,12 @@ Reply, 1 of 7 fields:
   "summary": "history: 8 instructions of 8 asked",
   "status": "ok",
   "asked": 8,
-  "lines": ["D68D: RTS", "C5AD: JSR    $D676", "D676: DEC    $042B", "D679: LDA    #$99", "D67B: ADDA   $042C", "D67E: DAA", "D67F: STA    $042C", "D682: RTS"],
+  "lines": ["D68B: BPL    $D688", "D68D: RTS", "C5AD: JSR    $D676", "D676: DEC    $042B", "D679: LDA    #$99", "D67B: ADDA   $042C", "D67E: DAA", "D67F: STA    $042C"],
   "cpu": ":maincpu",
   "line_notes": [
-    {"line": 2, "note": "spriteram (0x42B)"},
-    {"line": 4, "note": "spriteram (0x42C)"},
-    {"line": 6, "note": "spriteram (0x42C)"}
+    {"line": 3, "note": "spriteram (0x42B)"},
+    {"line": 5, "note": "spriteram (0x42C)"},
+    {"line": 7, "note": "spriteram (0x42C)"}
   ],
   "session": {
     "alive": true,
