@@ -338,7 +338,8 @@ def trail(reply: Reply, run: Run) -> str:
     lines = gridlee.folded(reply["lines"])
     want = ["B583: INC $042B", "B586: LDA #$01", "B588: ADDA $042C", "B58B: DAA",
             "B58C: STA $042C"]
-    expect(lines[-len(want) - 1:-1] == want, f"the trail is {reply['lines']}")
+    # The trail ends at the instruction the watch named: the one after it has not run.
+    expect(lines[-len(want):] == want, f"the trail is {reply['lines']}")
     return "the trail: INC $042B, LDA #$01, ADDA $042C, DAA, STA $042C"
 
 

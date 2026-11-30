@@ -3162,13 +3162,13 @@ Also attached: image/png.
   "summary": "history: 8 instructions of 8 asked",
   "status": "ok",
   "asked": 8,
-  "lines": ["B579: DEC    $0491", "B57C: JSR    $B583", "B583: INC    $042B", "B586: LDA    #$01", "B588: ADDA   $042C", "B58B: DAA", "B58C: STA    $042C", "B58F: RTS"],
+  "lines": ["B56C: BEQ    $B579", "B579: DEC    $0491", "B57C: JSR    $B583", "B583: INC    $042B", "B586: LDA    #$01", "B588: ADDA   $042C", "B58B: DAA", "B58C: STA    $042C"],
   "cpu": ":maincpu",
   "line_notes": [
-    {"line": 0, "note": "credits_bcd+0x65 (0x491)"},
-    {"line": 2, "note": "credits (0x42B)"},
-    {"line": 4, "note": "credits_bcd (0x42C)"},
-    {"line": 6, "note": "credits_bcd (0x42C)"}
+    {"line": 1, "note": "credits_bcd+0x65 (0x491)"},
+    {"line": 3, "note": "credits (0x42B)"},
+    {"line": 5, "note": "credits_bcd (0x42C)"},
+    {"line": 7, "note": "credits_bcd (0x42C)"}
   ],
   "session": {
     "alive": true,

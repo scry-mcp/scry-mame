@@ -293,6 +293,8 @@ A watched window is the largest whole multiple of the machine's first screen tha
 - `presence` is `true` while the border is drawn. A failure drawing it never changes another reply: `presence`, here and in `status`, turns `available: false` with a `why`.
 - `overlay` is there with the border on: the `layers` drawn and, in `lacking`, why one is not. MAME has no pointer, so that layer is lacking.
 
+**Why a system is required.** MAME started with no system opens its own UI, which the debugger cannot stop in. A machine has to be named, and a default one would be wrong for every caller who did not choose it.
+
 </details>
 
 ### Related tools

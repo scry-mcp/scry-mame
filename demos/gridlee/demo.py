@@ -156,8 +156,9 @@ def taken(reply: Reply, run: Run) -> str:
     order = [lines.index(w) if w in lines else -1 for w in want]
     expect(-1 not in order and order == sorted(order), f"the trail is not {want}: "
                                                        f"{reply['lines']}")
-    expect(bool(lines) and lines[-1].startswith(f"{listing_addr(START_BCD_STOP)}:"),
-           f"the trail does not end at the stop, {START_BCD_STOP}: {reply['lines']}")
+    expect(bool(lines) and lines[-1].startswith(f"{listing_addr(START_BCD_PC)}:"),
+           f"the trail does not end at the instruction the stop names, {START_BCD_PC}: "
+           f"{reply['lines']}")
     return "the trail: DEC $042B, then LDA #$99, ADDA $042C, DAA, STA $042C"
 
 

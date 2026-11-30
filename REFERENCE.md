@@ -40,6 +40,7 @@ A session is one MAME that `start` launches and the server keeps until `close`, 
 - **One call at a time.** Calls take turns: a second one waits for the first.
 - **Which MAME runs.** `start` uses `binary`, else the `MAME_BINARY` variable, else the `mame` on your `PATH`: the first of these that is set. A value that names no executable is refused, never skipped.
 - **Paths.** A path argument is absolute or starts with `~`; a relative one is refused, because MAME runs from the session's temporary folder. So is an empty required path, or one with a NUL or an unpaired surrogate.
+- **A system is required.** MAME started with no system opens its own UI, which the debugger cannot stop in, so a machine must be named; a default machine would be wrong for every caller who did not choose it.
 - **The server's end.** However the server stops, its MAME stops too. On Windows the system ends it; elsewhere a watchdog process does, listed as `scry-mame-guardian`.
 - **An idle hour.** After an hour with no call, counted from the end of the last one, the server closes the session, a running program included. The next reply says so, in a `no_session` refusal or in `status`'s `note`.
 - **Your own kill script.** The command line of a MAME the server launched contains `mame-mcp-`: skip those. End a session with `close`, never with a signal.

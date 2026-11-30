@@ -762,12 +762,12 @@ Reply, 2 of 6 fields:
 {
   "summary": "history: 8 instructions of 8 asked",
   "lines": [
+    "B56C: BEQ    $B579",
     "B579: DEC    $0491",
     "B57C: JSR    $B583",
     "B583: INC    $042B",
     "B586: LDA    #$01",
     "B588: ADDA   $042C",
-    "B58B: DAA",
     "... 2 more"
   ]
 }
@@ -782,13 +782,13 @@ Oldest first: the call at `B57C` into the coin routine, then the routine's own i
   "summary": "history: 8 instructions of 8 asked",
   "status": "ok",
   "asked": 8,
-  "lines": ["B579: DEC    $0491", "B57C: JSR    $B583", "B583: INC    $042B", "B586: LDA    #$01", "B588: ADDA   $042C", "B58B: DAA", "... 2 more"],
+  "lines": ["B56C: BEQ    $B579", "B579: DEC    $0491", "B57C: JSR    $B583", "B583: INC    $042B", "B586: LDA    #$01", "B588: ADDA   $042C", "... 2 more"],
   "cpu": ":maincpu",
   "line_notes": [
-    {"line": 0, "note": "credits_bcd+0x65 (0x491)"},
-    {"line": 2, "note": "credits (0x42B)"},
-    {"line": 4, "note": "credits_bcd (0x42C)"},
-    {"line": 6, "note": "credits_bcd (0x42C)"}
+    {"line": 1, "note": "credits_bcd+0x65 (0x491)"},
+    {"line": 3, "note": "credits (0x42B)"},
+    {"line": 5, "note": "credits_bcd (0x42C)"},
+    {"line": 7, "note": "credits_bcd (0x42C)"}
   ]
 }
 ```
