@@ -1,6 +1,6 @@
 gdbstub-one-thread-per-cpu: the gdbstub serves one GDB thread per CPU
 version: 3
-base: b3e964c2f12e78b6ab250a69f21bca74beec4f3a
+base: a7230f9f3b6b29b491fb2d4a8e44f1452c5ecc3a
 
 This is the canonical copy of a change to MAME's gdbstub, to be proposed upstream. A MAME
 repository vendors it as patches/0004-gdbstub-one-thread-per-cpu.patch and applies it after its
@@ -26,7 +26,7 @@ thread 1 is the cpu it served before and a client that never sends `H` sees the 
   stopping the machine with a fatal error; one with no program space, to its memory packets.
 
 diff --git a/src/osd/modules/debugger/debuggdbstub.cpp b/src/osd/modules/debugger/debuggdbstub.cpp
-index 303b6928..407d2452 100644
+index 303b69280d3e2f2ea578c614463d08cf863b9d3c..407d2452df805d527e46e52a2868814a6f49e6cc 100644
 --- a/src/osd/modules/debugger/debuggdbstub.cpp
 +++ b/src/osd/modules/debugger/debuggdbstub.cpp
 @@ -787,21 +787,18 @@ public:
@@ -165,22 +165,27 @@ index 303b6928..407d2452 100644
  	{
  		if (feature_name != reg.gdb_feature_name)
  		{
-@@ -1032,7 +1043,141 @@ void debug_gdbstub::generate_target_xml()
+@@ -1032,148 +1043,172 @@ void debug_gdbstub::generate_target_xml()
  	if (!feature_name.empty())
  		target_xml += "  </feature>\n";
  	target_xml += "</target>\n";
 -	m_target_xml = escape_packet(target_xml);
 +	thread.target_xml = escape_packet(target_xml);
-+}
-+
-+//-------------------------------------------------------------------------
+ }
+ 
+ //-------------------------------------------------------------------------
+-void debug_gdbstub::wait_for_debugger(device_t &device, bool firststop)
 +// Build one thread's register list: its CPU's own map, then the visible
 +// state of every other device. A CPU with no map keeps an empty list and
 +// answers an error to the register packets of its thread, rather than
 +// stopping the machine: on a board with several CPUs, the others are
 +// still worth serving.
 +void debug_gdbstub::init_thread(gdb_thread &thread)
-+{
+ {
+-	if ( m_dettached )
+-		return;
+-
+-	if ( firststop && !m_initialized )
 +	device_state_interface *state;
 +	thread.cpu->interface(state);
 +	assert(state != nullptr);
@@ -194,12 +199,39 @@ index 303b6928..407d2452 100644
 +	auto it = gdb_register_maps.find(cpuname);
 +	thread.has_map = it != gdb_register_maps.end();
 +	if ( !thread.has_map )
-+	{
+ 	{
+-		// find the "main" CPU, which is the first CPU (gdbstub doesn't have any notion of switching CPUs)
+-		m_maincpu = device_interface_enumerator<cpu_device>(m_machine->root_device()).first();
+-		if (!m_maincpu)
+-			fatalerror("gdbstub: cannot find any CPUs\n");
+-
+-		const char *cpuname = m_maincpu->shortname();
+-		auto it = gdb_register_maps.find(cpuname);
+-		if ( it == gdb_register_maps.end() )
+-			fatalerror("gdbstub: cpuname %s not found in gdb stub descriptions\n", cpuname);
+-
+-		m_maincpu->interface(m_state);
+-		assert(m_state != nullptr);
+-		m_memory = &m_maincpu->memory();
+-		m_address_space = &m_memory->space(AS_PROGRAM);
+-		m_debugger_cpu = &m_machine->debugger().cpu();
+-		m_debugger_console = &m_machine->debugger().console();
+-
+-		m_is_be = m_address_space->endianness() == ENDIANNESS_BIG;
 +		osd_printf_info("gdbstub: cpuname %s (%s) not found in gdb stub descriptions, so its registers are not served\n", cpuname, thread.cpu->tag());
 +		return;
 +	}
-+
-+#if 0
+ 
+ #if 0
+-		for ( const auto &entry: m_state->state_entries() )
+-		{
+-			const char *symbol = entry->symbol();
+-			uint8_t datasize = entry->datasize();
+-			uint64_t datamask = entry->datamask();
+-			int index = entry->index();
+-			const std::string &format_string = entry->format_string();
+-			osd_printf_info("[%3d] datasize %d mask %016" PRIx64 " [%s] [%s]\n", index, datasize, datamask, symbol, format_string);
+-		}
 +	for ( const auto &entry: state->state_entries() )
 +	{
 +		const char *symbol = entry->symbol();
@@ -209,8 +241,13 @@ index 303b6928..407d2452 100644
 +		const std::string &format_string = entry->format_string();
 +		osd_printf_info("[%3d] datasize %d mask %016" PRIx64 " [%s] [%s]\n", index, datasize, datamask, symbol, format_string);
 +	}
-+#endif
-+
+ #endif
+ 
+-		const gdb_register_map &register_map = it->second;
+-		m_gdb_arch = register_map.arch;
+-		int cur_gdb_regnum = 0;
+-		for ( const auto &feature: register_map.features )
+-			for ( const auto &reg: feature.registers )
 +	const gdb_register_map &register_map = it->second;
 +	thread.arch = register_map.arch;
 +	int cur_gdb_regnum = 0;
@@ -219,19 +256,48 @@ index 303b6928..407d2452 100644
 +		{
 +			const device_state_entry *entry_found = nullptr;
 +			if ( reg.state_name != nullptr )
-+			{
+ 			{
+-				const device_state_entry *entry_found = nullptr;
+-				if ( reg.state_name != nullptr )
+-				{
+-					for ( const auto &entry: m_state->state_entries() )
+-						if ( entry->symbol() == reg.state_name )
+-						{
+-							entry_found = entry.get();
+-							break;
+-						}
+-					if ( entry_found == nullptr )
 +				for ( const auto &entry: state->state_entries() )
 +					if ( entry->symbol() == reg.state_name )
-+					{
+ 					{
+-						osd_printf_info("gdbstub: could not find register [%s]\n", reg.gdb_name);
+-						continue;
 +						entry_found = entry.get();
 +						break;
-+					}
+ 					}
+-				}
+-				else if ( reg.override_bitsize <= 0 || (reg.override_bitsize % 8) != 0 )
 +				if ( entry_found == nullptr )
-+				{
+ 				{
+-					fatalerror("gdbstub: placeholder register [%s] needs a bitsize that is a multiple of 8\n", reg.gdb_name);
 +					osd_printf_info("gdbstub: could not find register [%s] on %s\n", reg.gdb_name, thread.cpu->tag());
 +					continue;
-+				}
-+			}
+ 				}
+-				gdb_register new_reg;
+-				new_reg.gdb_feature_name = feature.feature_name;
+-				new_reg.gdb_name = reg.gdb_name;
+-				new_reg.gdb_regnum = cur_gdb_regnum;
+-				new_reg.gdb_type = reg.gdb_type;
+-				if ( reg.override_bitsize != -1 )
+-					new_reg.gdb_bitsize = reg.override_bitsize;
+-				else
+-					new_reg.gdb_bitsize = entry_found->datasize() * 8;
+-				new_reg.state_entry = entry_found;
+-				m_gdb_registers.push_back(std::move(new_reg));
+-				if ( reg.stop_packet )
+-					m_stop_reply_registers.insert(cur_gdb_regnum);
+-				cur_gdb_regnum++;
+ 			}
 +			else if ( reg.override_bitsize <= 0 || (reg.override_bitsize % 8) != 0 )
 +			{
 +				fatalerror("gdbstub: placeholder register [%s] needs a bitsize that is a multiple of 8\n", reg.gdb_name);
@@ -251,12 +317,23 @@ index 303b6928..407d2452 100644
 +				thread.stop_reply_registers.insert(cur_gdb_regnum);
 +			cur_gdb_regnum++;
 +		}
-+
+ 
+-		// append the visible state entries of every other device
 +	// append the visible state entries of every other device
 +	{
 +		std::set<std::string> used_names;
 +		auto sanitize = [](std::string &s, bool keep_slash)
-+		{
+ 		{
+-			std::set<std::string> used_names;
+-			auto sanitize = [](std::string &s, bool keep_slash)
+-			{
+-				for (char &c : s)
+-					if ( !isalnum(c) && c != '_' && (!keep_slash || c != '/') )
+-						c = '_';
+-			};
+-			for ( const auto &reg: m_gdb_registers )
+-				used_names.insert(reg.gdb_name);
+-			for (device_state_interface &state : device_interface_enumerator<device_state_interface>(m_machine->root_device()))
 +			for (char &c : s)
 +				if ( !isalnum(c) && c != '_' && (!keep_slash || c != '/') )
 +					c = '_';
@@ -277,136 +354,10 @@ index 303b6928..407d2452 100644
 +			tag.insert(tag.begin(), '/');
 +			std::string feature_name = "mame." + tag;
 +			for ( const auto &entry: dev_state.state_entries() )
-+			{
-+				if ( !entry->visible() || entry->divider() )
-+					continue;
-+				std::string name = entry->symbol();
-+				sanitize(name, false);
-+				if ( name.empty() )
-+					continue;
-+				if ( !isalpha(name[0]) && name[0] != '_' )
-+					name.insert(0, 1, '_');
-+				if ( used_names.count(name) != 0 )
-+				{
-+					name = tag + "_" + name;
-+					sanitize(name, false);
-+					if ( used_names.count(name) != 0 )
-+						continue;
-+				}
-+				used_names.insert(name);
-+				gdb_register new_reg;
-+				new_reg.gdb_feature_name = feature_name;
-+				new_reg.gdb_name = name;
-+				new_reg.gdb_regnum = cur_gdb_regnum++;
-+				new_reg.gdb_type = TYPE_INT;
-+				new_reg.gdb_bitsize = std::min(entry->datasize() * 8, 64);
-+				new_reg.state_entry = entry.get();
-+				thread.registers.push_back(std::move(new_reg));
-+			}
-+		}
-+	}
- }
- 
- //-------------------------------------------------------------------------
-@@ -1043,137 +1188,27 @@ void debug_gdbstub::wait_for_debugger(device_t &device, bool firststop)
- 
- 	if ( firststop && !m_initialized )
- 	{
--		// find the "main" CPU, which is the first CPU (gdbstub doesn't have any notion of switching CPUs)
--		m_maincpu = device_interface_enumerator<cpu_device>(m_machine->root_device()).first();
--		if (!m_maincpu)
-+		for (cpu_device &cpu : device_interface_enumerator<cpu_device>(m_machine->root_device()))
-+		{
-+			gdb_thread thread{};
-+			thread.cpu = &cpu;
-+			init_thread(thread);
-+			m_threads.push_back(std::move(thread));
-+		}
-+		if ( m_threads.empty() )
- 			fatalerror("gdbstub: cannot find any CPUs\n");
- 
--		const char *cpuname = m_maincpu->shortname();
--		auto it = gdb_register_maps.find(cpuname);
--		if ( it == gdb_register_maps.end() )
--			fatalerror("gdbstub: cpuname %s not found in gdb stub descriptions\n", cpuname);
--
--		m_maincpu->interface(m_state);
--		assert(m_state != nullptr);
--		m_memory = &m_maincpu->memory();
--		m_address_space = &m_memory->space(AS_PROGRAM);
- 		m_debugger_cpu = &m_machine->debugger().cpu();
- 		m_debugger_console = &m_machine->debugger().console();
--
--		m_is_be = m_address_space->endianness() == ENDIANNESS_BIG;
--
--#if 0
--		for ( const auto &entry: m_state->state_entries() )
--		{
--			const char *symbol = entry->symbol();
--			uint8_t datasize = entry->datasize();
--			uint64_t datamask = entry->datamask();
--			int index = entry->index();
--			const std::string &format_string = entry->format_string();
--			osd_printf_info("[%3d] datasize %d mask %016" PRIx64 " [%s] [%s]\n", index, datasize, datamask, symbol, format_string);
--		}
--#endif
--
--		const gdb_register_map &register_map = it->second;
--		m_gdb_arch = register_map.arch;
--		int cur_gdb_regnum = 0;
--		for ( const auto &feature: register_map.features )
--			for ( const auto &reg: feature.registers )
--			{
--				const device_state_entry *entry_found = nullptr;
--				if ( reg.state_name != nullptr )
--				{
--					for ( const auto &entry: m_state->state_entries() )
--						if ( entry->symbol() == reg.state_name )
--						{
--							entry_found = entry.get();
--							break;
--						}
--					if ( entry_found == nullptr )
--					{
--						osd_printf_info("gdbstub: could not find register [%s]\n", reg.gdb_name);
--						continue;
--					}
--				}
--				else if ( reg.override_bitsize <= 0 || (reg.override_bitsize % 8) != 0 )
--				{
--					fatalerror("gdbstub: placeholder register [%s] needs a bitsize that is a multiple of 8\n", reg.gdb_name);
--				}
--				gdb_register new_reg;
--				new_reg.gdb_feature_name = feature.feature_name;
--				new_reg.gdb_name = reg.gdb_name;
--				new_reg.gdb_regnum = cur_gdb_regnum;
--				new_reg.gdb_type = reg.gdb_type;
--				if ( reg.override_bitsize != -1 )
--					new_reg.gdb_bitsize = reg.override_bitsize;
--				else
--					new_reg.gdb_bitsize = entry_found->datasize() * 8;
--				new_reg.state_entry = entry_found;
--				m_gdb_registers.push_back(std::move(new_reg));
--				if ( reg.stop_packet )
--					m_stop_reply_registers.insert(cur_gdb_regnum);
--				cur_gdb_regnum++;
--			}
--
--		// append the visible state entries of every other device
--		{
--			std::set<std::string> used_names;
--			auto sanitize = [](std::string &s, bool keep_slash)
--			{
--				for (char &c : s)
--					if ( !isalnum(c) && c != '_' && (!keep_slash || c != '/') )
--						c = '_';
--			};
--			for ( const auto &reg: m_gdb_registers )
--				used_names.insert(reg.gdb_name);
--			for (device_state_interface &state : device_interface_enumerator<device_state_interface>(m_machine->root_device()))
--			{
+ 			{
 -				if ( &state.device() == m_maincpu )
--					continue;
++				if ( !entry->visible() || entry->divider() )
+ 					continue;
 -				// ':' -> '/' keeps the path hierarchy unambiguous: device
 -				// tags may contain '_' themselves
 -				std::string tag = state.device().tag();
@@ -417,16 +368,24 @@ index 303b6928..407d2452 100644
 -				tag.insert(tag.begin(), '/');
 -				std::string feature_name = "mame." + tag;
 -				for ( const auto &entry: state.state_entries() )
--				{
++				std::string name = entry->symbol();
++				sanitize(name, false);
++				if ( name.empty() )
++					continue;
++				if ( !isalpha(name[0]) && name[0] != '_' )
++					name.insert(0, 1, '_');
++				if ( used_names.count(name) != 0 )
+ 				{
 -					if ( !entry->visible() || entry->divider() )
 -						continue;
 -					std::string name = entry->symbol();
--					sanitize(name, false);
++					name = tag + "_" + name;
+ 					sanitize(name, false);
 -					if ( name.empty() )
 -						continue;
 -					if ( !isalpha(name[0]) && name[0] != '_' )
 -						name.insert(0, 1, '_');
--					if ( used_names.count(name) != 0 )
+ 					if ( used_names.count(name) != 0 )
 -					{
 -						name = tag + "_" + name;
 -						sanitize(name, false);
@@ -442,10 +401,42 @@ index 303b6928..407d2452 100644
 -					new_reg.gdb_bitsize = std::min(entry->datasize() * 8, 64);
 -					new_reg.state_entry = entry.get();
 -					m_gdb_registers.push_back(std::move(new_reg));
--				}
--			}
--		}
--
++						continue;
+ 				}
++				used_names.insert(name);
++				gdb_register new_reg;
++				new_reg.gdb_feature_name = feature_name;
++				new_reg.gdb_name = name;
++				new_reg.gdb_regnum = cur_gdb_regnum++;
++				new_reg.gdb_type = TYPE_INT;
++				new_reg.gdb_bitsize = std::min(entry->datasize() * 8, 64);
++				new_reg.state_entry = entry.get();
++				thread.registers.push_back(std::move(new_reg));
+ 			}
+ 		}
++	}
++}
++
++//-------------------------------------------------------------------------
++void debug_gdbstub::wait_for_debugger(device_t &device, bool firststop)
++{
++	if ( m_dettached )
++		return;
++
++	if ( firststop && !m_initialized )
++	{
++		for (cpu_device &cpu : device_interface_enumerator<cpu_device>(m_machine->root_device()))
++		{
++			gdb_thread thread{};
++			thread.cpu = &cpu;
++			init_thread(thread);
++			m_threads.push_back(std::move(thread));
++		}
++		if ( m_threads.empty() )
++			fatalerror("gdbstub: cannot find any CPUs\n");
+ 
++		m_debugger_cpu = &m_machine->debugger().cpu();
++		m_debugger_console = &m_machine->debugger().console();
 +		m_stop_thread = visible_thread_id();
  
  		m_initialized = true;
