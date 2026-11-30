@@ -4,6 +4,8 @@ What a client of the server notices.
 
 ## Unreleased
 
+- Pins scry-core 0.127.2: a start profile's null or empty value is no longer one
+  it supplies, so a server's own defaults and a profile cannot both claim one argument.
 - `history` lists only the instructions a cpu retired: after a `step`, the last line is the
   instruction it ran, and a cpu still at its first park answers no lines with a note, as its
   page already promised.

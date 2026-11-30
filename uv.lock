@@ -1426,8 +1426,8 @@ wheels = [
 
 [[package]]
 name = "scry-core"
-version = "0.127.1"
-source = { git = "https://github.com/scry-mcp/scry-core?rev=v0.127.1#5cdafa8ac2aea84d9013291f7bd8ab1fe0911d3b" }
+version = "0.127.2"
+source = { git = "https://github.com/scry-mcp/scry-core?rev=v0.127.2#03bbb64e38b808bd90090662c61381a837ea45b8" }
 dependencies = [
     { name = "mcp" },
     { name = "pydantic" },
@@ -1474,8 +1474,8 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "mcp", specifier = ">=2.1.0,<3" },
-    { name = "scry-core", git = "https://github.com/scry-mcp/scry-core?rev=v0.127.1" },
-    { name = "scry-core", extras = ["decorate"], marker = "extra == 'decorate'", git = "https://github.com/scry-mcp/scry-core?rev=v0.127.1" },
+    { name = "scry-core", git = "https://github.com/scry-mcp/scry-core?rev=v0.127.2" },
+    { name = "scry-core", extras = ["decorate"], marker = "extra == 'decorate'", git = "https://github.com/scry-mcp/scry-core?rev=v0.127.2" },
     { name = "scry-kb-data", git = "https://github.com/scry-mcp/scry-kb?rev=v1.0.0" },
 ]
 provides-extras = ["decorate"]
