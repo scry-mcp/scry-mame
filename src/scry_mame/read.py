@@ -450,7 +450,9 @@ def no_disassembler(ses: gs.Session, tag: str) -> str | None:
 def history(ses: gs.Session, limit: int, cpu: str = "") -> dict[str, Any]:
     check_history(limit)
     on = cpus.chosen(ses, cpu)
-    text = ses.monitor(f"history {on if inputs.cpu_given(cpu) else ''},{limit:#x}")
+    # One more than asked: the newest entry is dropped below.
+    asked = min(limit + 1, HISTORY_MAX)
+    text = ses.monitor(f"history {on if inputs.cpu_given(cpu) else ''},{asked:#x}")
     lines = [line for line in text.splitlines() if line.strip()]
     if len(lines) == 1 and lines[0].startswith(NO_DISASSEMBLER):
         return menvelope.invalid("no_channel", f"{on} keeps no trail MAME can list: {lines[0]}")
@@ -458,9 +460,12 @@ def history(ses: gs.Session, limit: int, cpu: str = "") -> dict[str, Any]:
         return menvelope.invalid("unexpected_answer",
                                  "the console answered something other than a trail: "
                                  f"{text.strip()!r}")
+    # MAME records a pc before executing it, so the ring's newest entry is where the cpu will go
+    # on, not where it has been: it is dropped.
+    lines = lines[:-1]
     # Fewer lines than asked is an answer, and so is none (no instruction retired yet).
     note = ({} if lines else
-            {"note": f"{on} has retired no instruction yet, so MAME keeps no trail for it"})
+            {"note": f"{on} has retired no instruction yet, so its trail is empty"})
     return menvelope.envelope({"asked": limit, "lines": lines,
                                "cpu": or_unavailable(on, st.NO_CPU_READ_WHY), **note})
 

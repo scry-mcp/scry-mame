@@ -345,13 +345,13 @@ def test_each_console_reader_names_the_cpu_in_its_own_syntax_and_says_which(
     assert [o["cpu"] for o in out] == [":subcpu"] * 4, out
     sent = [c for c in ses.commands if c.split()[0] in ("dasm", "find", "history", "save")]
     assert sent == ["dasm dasm.txt,0x542,0x8,1,:subcpu",
-                    "find 0x0::subcpu,0x10,0x00,0x00,0x04,0x00", "history :subcpu,0x4",
+                    "find 0x0::subcpu,0x10,0x00,0x00,0x04,0x00", "history :subcpu,0x5",
                     f"save {tmp_path / 'sub.bin'},0x0::subcpu,0x8"], sent
     assert "m@2" in ses.commands, "the dump is checked against the sub cpu's own memory"
     assert out[1]["hits"] == ["0x00000004"] and out[2]["lines"][0] == "000542: bra     $542"
     ses.commands.clear()
     plain = s.history(limit=4)
-    assert plain["cpu"] == ":maincpu" and "history ,0x4" in ses.commands
+    assert plain["cpu"] == ":maincpu" and "history ,0x5" in ses.commands
 
 
 def test_a_write_on_the_sub_cpu_reads_back_there_and_refreshes_only_that_cpus_watch(

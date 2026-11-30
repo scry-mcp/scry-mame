@@ -935,11 +935,12 @@ def test_history_returns_the_consoles_lines(
     ses = _ConsoleSession(replies={"history": (FIXTURES / "history.txt").read_text()})
     _console(monkeypatch, tmp_path, ses)
     out = s.history(limit=8)
-    assert len(out["lines"]) == 8 and out["asked"] == 8
+    trail = [line for line in (FIXTURES / "history.txt").read_text().splitlines() if line.strip()]
+    assert out["lines"] == trail[:-1] and out["asked"] == 8
     assert out["lines"][0] == "0025E8: lea     $201000.l, A0"
-    assert out["lines"][-1] == "0025F6: dbra    D0, $25f4"
+    assert out["lines"][-1] == "0025F4: clr.b   (A0)+"
     # `0x` here too: the console reads a bare number as hex, so `,10` would be sixteen lines.
-    assert ses.commands == ["cpulist", "history ,0x8"]
+    assert ses.commands == ["cpulist", "history ,0x9"]
     # MAME'S OWN DEPTH (`HISTORY_SIZE`), which it would clamp to in silence: at it, one past it.
     assert s.history(limit=read.HISTORY_MAX)["status"] == "ok"
     for bad in (0, read.HISTORY_MAX + 1):
@@ -956,6 +957,35 @@ def test_history_returns_the_consoles_lines(
     assert out["status"] == "ok" and out["lines"] == [] and "retired no" in out["note"]
     ses.replies["history"] = "No disassembler available for device :dsp"
     assert s.history(limit=8)["code"] == "no_channel"
+
+
+class _TrailSession(_ConsoleSession):
+    """A console that answers `history` with `trail`."""
+
+    def __init__(self, trail: str) -> None:
+        super().__init__(replies={"cpulist": captured("cpulist-main-visible.txt")})
+        self.trail = trail
+
+    def monitor(self, command: str, timeout: float = 10.0) -> str:
+        if command.startswith("history"):
+            self.commands.append(command)
+            return self.trail
+        return super().monitor(command, timeout)
+
+
+def test_history_lists_only_the_instructions_the_cpu_ran(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """A trail ends at the pc MAME is about to run, which has not retired: that entry goes."""
+    ses = _TrailSession(captured("history.txt"))
+    _console(monkeypatch, tmp_path, ses)
+    out = s.history(limit=8)
+    trail = [line for line in captured("history.txt").splitlines() if line.strip()]
+    assert out["status"] == "ok" and out["lines"] == trail[:-1], out
+    assert ses.commands[-1] == "history ,0x9", "one more asked, since one is dropped"
+    # Exactly ONE entry goes, even where the address repeats: the pass that left the loop stays.
+    ses.trail = captured("history-sub.txt")
+    assert s.history(limit=3)["lines"] == ["000542: bra     $542"] * 3
 
 
 @pytest.mark.parametrize(
@@ -1257,12 +1287,13 @@ def test_every_registered_tool_carries_a_description() -> None:
 def test_history_counts_what_came_back_and_keeps_what_was_asked_apart(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    """At the boot only one instruction has retired."""
+    """A trail holding only the pc the machine is about to run has retired nothing, and the
+    summary still counts what came back against the `limit` that was asked."""
     ses = _ConsoleSession(replies={"history": "0025E8: lea     $201000.l, A0\n"})
     _console(monkeypatch, tmp_path, ses)
     out = s.history(limit=8)
-    assert out["asked"] == 8 and len(out["lines"]) == 1, out
-    assert out["summary"] == "history: 1 instruction of 8 asked", out["summary"]
+    assert out["asked"] == 8 and out["lines"] == [] and "retired no" in out["note"], out
+    assert out["summary"] == "history: 0 instructions of 8 asked", out["summary"]
 
 
 def test_find_summary_names_the_pattern_and_where_it_looked(

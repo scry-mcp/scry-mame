@@ -435,14 +435,14 @@ def test_history_answers_line_notes_like_a_disassembly(
 
     class Trail:
         def monitor(self, command: str, timeout: float = 10.0) -> str:
-            assert command == "history :maincpu,0x2"
+            assert command == "history :maincpu,0x3"
             return ("000560: 4E40           trap    #$0\n"
                     "000562: 3039 0020 0000 move.w  $200000.l, D0\n")
 
     monkeypatch.setattr(s, "stopped", lambda what: (Trail(), tmp_path))
     reply = s.history(limit=2, cpu=":maincpu")
-    assert reply["line_notes"] == [{"line": 0, "note": "TRAP #0 (0x20)"},
-                                   {"line": 1, "note": "mainram (0x200000)"}]
+    # The newest entry is the one at the stop, so only the trap is left to note.
+    assert reply["line_notes"] == [{"line": 0, "note": "TRAP #0 (0x20)"}]
     monkeypatch.setattr(STATE, "names", False)
     assert "line_notes" not in s.history(limit=2, cpu=":maincpu")
 

@@ -4,6 +4,9 @@ What a client of the server notices.
 
 ## Unreleased
 
+- `history` lists only the instructions a cpu retired: after a `step`, the last line is the
+  instruction it ran, and a cpu still at its first park answers no lines with a note, as its
+  page already promised.
 - Pins scry-core 0.127.1: the served base is read from the thread a client's call runs on, so
   the first tool that reads it answers instead of failing, and the sentence about a note says
   it names what the instruction touches.
