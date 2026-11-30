@@ -177,6 +177,8 @@ class State:
         self.reference: tuple[Path, int, int] | None = None
         # The last stop as its survey saw it; empty before the first stop.
         self.last_stop: dict[str, Any] = {}
+        # A `set_register` wrote the pc: MAME's ring cannot say what the next run executed.
+        self.pc_written: bool = False
         self.errorlog_mark: int = 0
         # A stop reached on its own, reported once on the next contact's reply.
         self.found_stop_last: dict[str, Any] = {}

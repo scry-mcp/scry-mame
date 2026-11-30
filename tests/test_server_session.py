@@ -877,6 +877,7 @@ def test_kill_clears_every_field_of_the_session_it_ends() -> None:
         "controls": {"old": {"addr": 0x100, "temp": 0, "index": 1, "missed": 0}},
         "breakpoints": {1: {"owner": ("old", ":old"), "addr": 0x100, "cpu": ":old"}},
         "last_stop": {"seq": 9},
+        "pc_written": True,
         "console_writes": 2,
         "regpoints": {"d1==1": {"index": 1, "cpu": ":old", "condition": "d1==1"}},
         "comment_feed": {("old", ":old"): {"state": "armed"}},

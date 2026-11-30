@@ -152,6 +152,8 @@ def set_register(ses: gs.Session, name: str, value: int, cpu: str = "") -> dict[
         raise st.Invalid("bad_argument",
             f"{register} is {bits} bits on this cpu and {value:#x} does not fit it")
     ses.set_reg(name, value, thread=thread)
+    if register == lay.pc_name:
+        STATE.pc_written = True
     back = ses.reg(name, thread=thread)
     return menvelope.envelope({"register": register, "value": judges.hex_at_width(value, bits),
                                "readback": judges.hex_at_width(back, bits),

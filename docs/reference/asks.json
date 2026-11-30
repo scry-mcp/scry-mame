@@ -1594,7 +1594,9 @@
    "why": [
     "A cpu that has run no instruction yet answers with no lines and a `note` saying so."
    ],
-   "why_more": [],
+   "why_more": [
+    "**After a `set_register` of the program counter.** MAME's ring starts the next run inside the hook it had already entered. It records the pc the machine held before the write, not the one the run starts at. While the session has such a write, the reply carries a `note` saying so."
+   ],
    "related": [
     "disassemble",
     "step",

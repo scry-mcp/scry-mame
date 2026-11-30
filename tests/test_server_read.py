@@ -999,6 +999,31 @@ def test_the_console_readers_do_not_count_as_writes(command: str) -> None:
     assert not mconsole.mutates(command), f"{command!r} only reads and is marked"
 
 
+def test_set_register_of_the_pc_is_remembered_for_history(monkeypatch: pytest.MonkeyPatch,
+                                                          tmp_path: Path) -> None:
+    """MAME's ring cannot record the pc a run starts at after a write to it: say so later."""
+    ses = _RegisterSession(bits=32, values={"EAX": 0, "EIP": 0x1000})
+    _install(monkeypatch, ses, tmp_path)
+    monkeypatch.setattr(mstate.STATE, "pc_written", False)
+    s.set_register("EAX", 1)
+    assert mstate.STATE.pc_written is False
+    s.set_register("EIP", 0x2000)
+    assert mstate.STATE.pc_written is True
+
+
+def test_history_says_that_a_pc_write_leaves_the_ring_unable_to_tell(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """A `set_register` of the program counter, then a run, and the ring keeps a pc that never
+    ran and misses the one it started at: the trail carries the caveat instead of silence."""
+    ses = _ConsoleSession(replies={"history": (FIXTURES / "history.txt").read_text()})
+    _console(monkeypatch, tmp_path, ses)
+    monkeypatch.setattr(mstate.STATE, "pc_written", False)
+    assert "note" not in s.history(limit=8)
+    monkeypatch.setattr(mstate.STATE, "pc_written", True)
+    out = s.history(limit=8)
+    assert "set_register" in out["note"] and "program counter" in out["note"], out
+
+
 def test_set_register_takes_an_integer_and_answers_hex(monkeypatch: pytest.MonkeyPatch,
                                                        tmp_path: Path) -> None:
     """The value reaches the stub as the integer given."""

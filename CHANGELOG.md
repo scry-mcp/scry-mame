@@ -7,6 +7,9 @@ What a client of the server notices.
 - `history` lists only the instructions a cpu retired: after a `step`, the last line is the
   instruction it ran, and a cpu still at its first park answers no lines with a note, as its
   page already promised.
+- `history` says when a `set_register` of the program counter leaves MAME's ring unable
+  to tell: the run starts inside the hook it already entered, so the trail can name the
+  pc the machine held before the write and miss the one it started at.
 - Pins scry-core 0.127.1: the served base is read from the thread a client's call runs on, so
   the first tool that reads it answers instead of failing, and the sentence about a note says
   it names what the instruction touches.

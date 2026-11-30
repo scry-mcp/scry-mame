@@ -432,6 +432,13 @@ def find(ses: gs.Session, data_hex: str, ref: str, length: int,
 # MAME's `device_debug::HISTORY_SIZE`; the console clamps a longer request in silence.
 HISTORY_MAX = 256
 
+#: Said on a trail from a session that wrote the pc: a run then starts inside the hook the
+#: debugger had already entered, which records the pc it held before the write and not the one
+#: the run started at.
+PC_WRITTEN_NOTE = ("this session wrote the program counter with `set_register`: MAME's ring "
+                   "starts the run inside the hook it already entered, so the trail can name the "
+                   "pc the machine held before the write and miss the one it started at")
+
 
 def check_history(limit: int = 32, **_: Any) -> None:
     inputs.count("limit", limit, HISTORY_MAX,
@@ -464,8 +471,10 @@ def history(ses: gs.Session, limit: int, cpu: str = "") -> dict[str, Any]:
     # on, not where it has been: it is dropped.
     lines = lines[:-1]
     # Fewer lines than asked is an answer, and so is none (no instruction retired yet).
-    note = ({} if lines else
-            {"note": f"{on} has retired no instruction yet, so its trail is empty"})
+    notes = ([PC_WRITTEN_NOTE] if STATE.pc_written else [])
+    if not lines:
+        notes.append(f"{on} has retired no instruction yet, so its trail is empty")
+    note = {"note": st.join_notes(*notes)} if notes else {}
     return menvelope.envelope({"asked": limit, "lines": lines,
                                "cpu": or_unavailable(on, st.NO_CPU_READ_WHY), **note})
 

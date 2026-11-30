@@ -825,6 +825,12 @@ Oldest first: the call at `B57C` into the coin routine, then the routine's own i
 
 A cpu that has run no instruction yet answers with no lines and a `note` saying so.
 
+<details><summary>More on why</summary>
+
+**After a `set_register` of the program counter.** MAME's ring starts the next run inside the hook it had already entered. It records the pc the machine held before the write, not the one the run starts at. While the session has such a write, the reply carries a `note` saying so.
+
+</details>
+
 ### Related tools
 
 - [`disassemble`](#disassemble)
