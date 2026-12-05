@@ -8,6 +8,8 @@ from __future__ import annotations
 import shutil
 import sys
 import zipfile
+from collections.abc import Sequence
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -38,12 +40,24 @@ BASES = {"DATA": "0x400", "LUP_JUKEBOX": "rom"}
 SOUND = Path("win32", "music.wav") if sys.platform == "win32" else Path("music.wav")
 #: The board's pixel clock over its 512 x 312 raster.
 RATE_HZ = 8_000_000 / (512 * 312)
-#: The game's actions on the board's first player, by the arcade source's `J_*` bits: its
-#: `J_FIRE1` is bit 7, which MAME names `P1 Button 2` (the PC port swapped the two fire bits).
-INPUTS = {action: Press("input", {"port": ":P1", "field": field, "frames": 4})
-          for action, field in (("COIN", "Coin 1"), ("START", "1 Player Start"),
-                                ("RIGHT", "P1 Right"), ("FIRE1", "P1 Button 2"),
-                                ("UP", "P1 Up"))}
+#: The game's actions, by the arcade source's `J_*` bits: its `J_FIRE1` is bit 7, which MAME
+#: names `P1 Button 2` (the PC port swapped the two fire bits). Each player has its own port,
+#: and the two-player game starts on the second player's start.
+INPUTS = {action: Press("input", {"port": port, "field": field,
+                                  "frames": 3 if action[:1] == "P" else 4})
+          for action, port, field in (
+              ("COIN", ":P1", "Coin 1"),
+              ("START", ":P1", "1 Player Start"),
+              ("START2", ":P2", "2 Players Start"),
+              ("RIGHT", ":P1", "P1 Right"),
+              ("FIRE1", ":P1", "P1 Button 2"),
+              ("UP", ":P1", "P1 Up"),
+              ("P1_LEFT", ":P1", "P1 Left"), ("P1_RIGHT", ":P1", "P1 Right"),
+              ("P1_UP", ":P1", "P1 Up"), ("P1_FIRE1", ":P1", "P1 Button 2"),
+              ("P1_FIRE2", ":P1", "P1 Button 1"),
+              ("P2_LEFT", ":P2", "P2 Left"), ("P2_RIGHT", ":P2", "P2 Right"),
+              ("P2_UP", ":P2", "P2 Up"), ("P2_FIRE1", ":P2", "P2 Button 2"),
+              ("P2_FIRE2", ":P2", "P2 Button 1"))}
 
 
 def precheck(run: Run) -> str:
@@ -92,31 +106,51 @@ def started(reply: Reply, run: Run) -> str:
             f"{free_set.retried(reply)}")
 
 
+def together(actions: Sequence[str], milliseconds: int) -> list[dict[str, Any]]:
+    """Both players' keys held in the same ticks: MAME's `input` takes one field, but a Lua
+    chunk can set the two ports' fields at once, and the game repeats each key on its own."""
+    def script(clear: bool) -> str:
+        calls = ("clear_value()" if clear else "set_value(1)")
+        return " ".join(
+            f'manager.machine.ioport.ports["{INPUTS[a].args["port"]}"]'
+            f'.fields["{INPUTS[a].args["field"]}"]:{calls}' for a in actions)
+    return [{"op": "lua", "script": script(False), "seconds": 5},
+            {"op": "run_for", "milliseconds": milliseconds, "seconds": 30},
+            {"op": "lua", "script": script(True), "seconds": 5}]
+
+
 BINDING = Binding(
     platform="mame",
     boot=[Step("start", "start", boot, started,
                options=frozenset({"binary", "rompath", "display"}),
                volatile=free_set.START_VOLATILE)],
     inputs=INPUTS, rate_hz=RATE_HZ, sound=HERE / SOUND,
-    map=at)
+    map=at, step_wait_ms=80, shot_wait_ms=320, together=together)
 
 DEMO = Demo(
     name="lineup", root=ROOT, server=[sys.executable, "-m", "scry_mame.server"],
-    readme=HERE / "README.md", steps=lineup.steps(BINDING),
+    readme=HERE / "README.md",
+    steps=[*[replace(step, name=f"sound: {step.name}") for step in lineup.steps(BINDING)],
+           *lineup.play_session(BINDING, lineup.film(BINDING))],
     capture=lambda run: run.dir / "screen.png",
-    moments=lineup.filmed(BINDING),
-    alt="LineUp played on the arcade board: three shots, each from another column or colour",
-    lead=Lead(front=ROOT / "README.md", step="credits",
+    moments=lineup.film_moments(),
+    sound="film: sound",
+    alt="LineUp's two wells, both players clearing the last blocks of LEVEL 1 and then working "
+        "LEVEL 2",
+    lead=Lead(front=ROOT / "README.md", step="sound: credits",
               ask="A coin is in. Read the game's `Credits` variable by its name.",
-              caption="LineUp on its arcade board, played through this server: each shot is one "
-                      "`input` call, by the names MAME gives the controls.",
+              caption="LineUp on its arcade board: a coin counted, the credits read by name, "
+                      "and two players whose wells are played from the block table.",
               answer=("ref", "hex"), learns=True),
     offers=frozenset({"rompath", "cwd", "display"}), reads=frozenset({"cwd"}),
     precheck=precheck,
     volatile={**free_set.VOLATILE,
               "pcm_sha256": "the recording's digest, which Windows' mix changes",
+              "ran_path": "a file in the session's own temporary directory",
+              "replies_path": "a file in the session's own temporary directory",
               "b": "the platform's own reference recording"},
     host_args={**free_set.HOST_ARGS, "cwd": "the reader's copy of the game",
+               "dest": "the run's own directory",
                "b": "the platform's own reference recording", "display": free_set.DISPLAY})
 
 

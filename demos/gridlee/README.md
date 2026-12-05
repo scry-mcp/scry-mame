@@ -1,20 +1,31 @@
-# Gridlee: the game keeps its credits twice
+# Gridlee: the trackball walks the character onto the ball's shadow
 
 <!-- demo-motion:begin -->
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="screen.png"><img src="loop.webp" alt="Gridlee starting a game, then counting a coin after a saved state is loaded"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="screen.png"><img src="loop.webp" alt="Gridlee&#x27;s character walking back onto the bouncing ball&#x27;s shadow"></picture></p>
 
-1. `disassemble` reads the coin routine at `0xb583`: the binary add, then the BCD.
-2. `read_memory` reads the two credit bytes back: 4 in binary and 04 in BCD.
-3. `screen_view` captures the game in play, at twice its pixels.
-4. `state_write` loads the saved state and `input` drops a coin: CREDITS goes from 4 to 5.
-5. `input` presses START on the five credits: the game starts with four left.
+1. The trackball walks the character back across the grid.
+2. The character reaches the ball's shadow and stays on it.
+3. The character holds the shadow's column.
+4. The ball bounces above the character.
 
-<!-- moments-ms: 2534,2534,2534,2534,2534 -->
+<!-- moments-ms: 2957,2957,2957,2957 -->
 <!-- demo-motion:end -->
 
-Videa's *Gridlee* (1983) runs on a 6809. This demo drops three coins into it and looks for the
-credits with a value scan, which ends on three bytes, not one. Watches on two of them show why:
-the coin routine counts in binary in one and in BCD in the other.
+<!-- demo-lead:begin gridlee -->
+<p align="center"><a href="demos/gridlee/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/gridlee/screen.png"><img src="demos/gridlee/loop.webp" alt="Gridlee&#x27;s character walking back onto the bouncing ball&#x27;s shadow"></picture></a></p>
+
+<table align="center">
+<tr><th align="left">You ask</th><td>Walk the character onto the bouncing ball's shadow with the game's own trackball.</td></tr>
+<tr><th align="left">SCRY</th><td>It reads the ball's shadow in the sprite list the game builds, drives the trackball until the character stands on that column, and holds it there while the ball bounces.</td></tr>
+</table>
+<!-- demo-lead:end gridlee -->
+
+Videa's *Gridlee* (1983) runs on a 6809 and is played with a trackball: the character walks the
+grid, and a bouncing ball is caught by standing where its shadow falls. This demo hands the
+trackball to the MCP client. It reads the sprite list the game builds, finds the character's
+three sprites and the ball's shadow, and drives the trackball until the character stands on the
+shadow's column. The game's own list says where the character is after every move, and the clip
+is one continuous film of the walk.
 
 ## The ROM
 
@@ -54,57 +65,43 @@ That last one is a missing ROM, a relative path or a server that did not start.
 the ROM in `~/roms`. Each of these is a step of the demo, in the order the demo makes them.
 
 <!-- demo-transcript:begin -->
-### 1. Narrow a scan with each coin
+### 1. Find the character in the sprite list
 
 Ask:
 
-> Three coins are in. Keep only the bytes of the scan that hold 3 now.
+> The round is in play. Where has the game drawn its character?
 
 Call:
 
 ```text
-scan(method="filter", operator="=", value=3)
+read_memory(ref="0x1c1", length=9)
 ```
 
-Reply, 3 of 13 fields:
+Reply, 2 of 9 fields:
 
 ```json
 {
-  "summary": "scan filter: = 0x03, 3 left",
-  "hits_total": 3,
-  "hits": [
-    {"addr": "0x000003ee", "value": "0x03"},
-    {"addr": "0x0000042b", "value": "0x03"},
-    {"addr": "0x0000042c", "value": "0x03"}
-  ]
+  "summary": "read_memory 0x1c1 (spriteram): 9 bytes at 0x000001c1 (spriteram): 53be8251be7a54ae7e",
+  "hex": "53be8251be7a54ae7e"
 }
 ```
 
-Three bytes hold 3, and a scan cannot say which is the credits. "3 left" counts the bytes still in the scan; the watches of the next step tell them apart.
+The game builds each frame's sprite list three bytes a sprite: picture, Y and X. The character's three sprites are there, and the last one's X is the column its feet stand on.
 
 <details><summary>The whole reply</summary>
 
 ```json
 {
-  "summary": "scan filter: = 0x03, 3 left",
+  "summary": "read_memory 0x1c1 (spriteram): 9 bytes at 0x000001c1 (spriteram): 53be8251be7a54ae7e",
   "status": "ok",
-  "operator": "=",
-  "value": "0x03",
-  "iterations": 3,
-  "closed": false,
-  "hits": [
-    {"addr": "0x000003ee", "value": "0x03"},
-    {"addr": "0x0000042b", "value": "0x03"},
-    {"addr": "0x0000042c", "value": "0x03"}
-  ],
-  "hits_total": 3,
-  "truncated": false,
+  "ref": "0x1c1",
+  "addr": "0x000001c1",
+  "length": 9,
+  "hex": "53be8251be7a54ae7e",
   "cpu": ":maincpu",
-  "space": "program",
   "names": [
-    {"field": "hits[].addr", "number": "0x000003ee", "kind": "memory", "name": "spriteram"},
-    {"field": "hits[].addr", "number": "0x0000042b", "kind": "memory", "name": "spriteram"},
-    {"field": "hits[].addr", "number": "0x0000042c", "kind": "memory", "name": "spriteram"}
+    {"field": "given.ref", "number": "0x1c1", "kind": "memory", "name": "spriteram"},
+    {"field": "addr", "number": "0x000001c1", "kind": "memory", "name": "spriteram"}
   ],
   "session": {
     "alive": true,
@@ -118,164 +115,43 @@ Three bytes hold 3, and a scan cannot say which is the credits. "3 left" counts 
 
 </details>
 
-### 2. Let a watch name the writer
+### 2. Find the tile the ball comes down on
 
 Ask:
 
-> Change watches are on `0x42b` and `0x42c` and a fourth coin is in. Run half a second and tell me what stopped it.
+> And where is the bouncing ball, and the shadow it will land on?
 
 Call:
 
 ```text
-run_for(milliseconds=500, seconds=300)
+read_memory(ref="0x173", length=6)
 ```
 
-Reply, 3 of 23 fields:
+Reply, 2 of 9 fields:
 
 ```json
 {
-  "summary": "run_for 500 ms: OTHER_STOP, frame 672 to 673",
-  "verdict": "OTHER_STOP",
-  "cause": "watch 0x42b: 0x0000042b written by pc 0x0000b583"
+  "summary": "read_memory 0x173 (spriteram): 6 bytes at 0x00000173 (spriteram): 3e9e7dbd8d7d",
+  "hex": "3e9e7dbd8d7d"
 }
 ```
 
-`OTHER_STOP` means a watch stopped the run before its half second ended. `cause` names the byte and the instruction that wrote it.
+Two sprites: the shadow and, above it, the ball, both on the same column. The shadow's X is the tile to stand on.
 
 <details><summary>The whole reply</summary>
 
 ```json
 {
-  "summary": "run_for 500 ms: OTHER_STOP, frame 672 to 673",
+  "summary": "read_memory 0x173 (spriteram): 6 bytes at 0x00000173 (spriteram): 3e9e7dbd8d7d",
   "status": "ok",
-  "verdict": "OTHER_STOP",
-  "frame_before": 672,
-  "frame_after": 673,
-  "emulated_before_s": 11.371026,
-  "emulated_after_s": 11.372898,
-  "cycles": 2340,
-  "reads": "<volatile>",
-  "cause": "watch 0x42b: 0x0000042b written by pc 0x0000b583",
-  "stop_seq": 10,
-  "pc": "0x0000b586",
+  "ref": "0x173",
+  "addr": "0x00000173",
+  "length": 6,
+  "hex": "3e9e7dbd8d7d",
   "cpu": ":maincpu",
-  "frame": 673,
-  "regs": {
-    "A": "0x01",
-    "B": "0xcf",
-    "D": "0x01cf",
-    "X": "0xf609",
-    "Y": "0xf2e6",
-    "U": "0x7afa",
-    "PC": "0xb586",
-    "S": "0x07fc",
-    "CC": "0xa0",
-    "DP": "0x00"
-  },
-  "instruction": {
-    "address": "B586",
-    "bytes": "8601",
-    "text": "LDA    #$01",
-    "symbol": {"available": false, "why": "no symbol table places this address"},
-    "delta": {"available": false, "why": "no symbol table places this address"}
-  },
-  "following": ["B588: BB 04 2C ADDA   $042C", "B58B: 19       DAA", "B58C: B7 04 2C STA    $042C", "B58F: 39       RTS", "B590: 96 F4    LDA    <$F4", "B592: 27 21    BEQ    $B5B5", "B594: 96 B3    LDA    <$B3", "B596: 84 07    ANDA   #$07", "B598: 26 1A    BNE    $B5B4", "B59A: 8E F6 59 LDX    #$F659", "B59D: 96 F5    LDA    <$F5", "B59F: 27 03    BEQ    $B5A4", "B5A1: 8E F7 49 LDX    #$F749", "B5A4: CE 0A 85 LDU    #$0A85"],
-  "errorlog": "<volatile>",
-  "watches": [
-    {
-      "ref": "0x42b",
-      "cpu": ":maincpu",
-      "state": "armed",
-      "reading": {"available": true, "value": 4, "raw_hex": "04"}
-    },
-    {
-      "ref": "0x42c",
-      "cpu": ":maincpu",
-      "state": "armed",
-      "reading": {"available": true, "value": 3, "raw_hex": "03"}
-    }
-  ],
-  "omitted": ["addr", "by", "entry", "fmt", "length", "mode"],
-  "how": "<volatile>",
-  "watch_hit": {
-    "ref": "0x42b",
-    "addr": "0x0000042b",
-    "cpu": ":maincpu",
-    "index": 1,
-    "writes_total": 1,
-    "truncated": false,
-    "writer_pc": "0x0000b583",
-    "writes": [
-      {"wrote": "0x04", "to": "0x0000042b", "pc": "0x0000b583"}
-    ],
-    "values_from": "memory",
-    "before": 3,
-    "after": 4,
-    "lines": ["Stopped at watchpoint 1 writing 04 to 042B (PC=B583)"]
-  },
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-### 3. Read the routine it stopped in
-
-Ask:
-
-> Disassemble 12 bytes from `0xb583`, where the first watch stopped.
-
-Call:
-
-```text
-disassemble(ref="0xb583", length=12)
-```
-
-Reply, 2 of 13 fields:
-
-```json
-{
-  "summary": "disassemble 0xb583 (maincpu): 5 lines at 0x0000b583 (maincpu)",
-  "lines": [
-    "B583: 7C 04 2B INC    $042B",
-    "B586: 86 01    LDA    #$01",
-    "B588: BB 04 2C ADDA   $042C",
-    "B58B: 19       DAA",
-    "B58C: B7 04 2C STA    $042C"
-  ]
-}
-```
-
-The coin routine increments `$042B`, then adds one to `$042C` in BCD (`ADDA`, `DAA`, `STA`). The game keeps its credits twice, in binary and in BCD.
-
-<details><summary>The whole reply</summary>
-
-```json
-{
-  "summary": "disassemble 0xb583 (maincpu): 5 lines at 0x0000b583 (maincpu)",
-  "status": "ok",
-  "ref": "0xb583",
-  "addr": "0x0000b583",
-  "length": 12,
-  "lines": ["B583: 7C 04 2B INC    $042B", "B586: 86 01    LDA    #$01", "B588: BB 04 2C ADDA   $042C", "B58B: 19       DAA", "B58C: B7 04 2C STA    $042C"],
-  "cpu": ":maincpu",
-  "flow": ["unknown", "unknown", "unknown", "unknown", "unknown"],
-  "flow_source": "none",
-  "note": "no mnemonic table for cpu type 'm6809' (tables: m68000, v30), so no line is classified",
-  "line_notes": [
-    {"line": 0, "note": "spriteram (0x42B)"},
-    {"line": 2, "note": "spriteram (0x42C)"},
-    {"line": 4, "note": "spriteram (0x42C)"}
-  ],
   "names": [
-    {"field": "given.ref", "number": "0xb583", "kind": "memory", "name": "maincpu"},
-    {"field": "addr", "number": "0x0000b583", "kind": "memory", "name": "maincpu"}
+    {"field": "given.ref", "number": "0x173", "kind": "memory", "name": "spriteram"},
+    {"field": "addr", "number": "0x00000173", "kind": "memory", "name": "spriteram"}
   ],
   "session": {
     "alive": true,
@@ -289,55 +165,49 @@ The coin routine increments `$042B`, then adds one to `$042C` in BCD (`ADDA`, `D
 
 </details>
 
-### 4. See what ran before a stop
+### 3. Stand where the ball comes down
 
 Ask:
 
-> START was pressed and a watch stopped it. Show me the last eight instructions.
+> The trackball has followed the shadow. Where is the character now?
 
 Call:
 
 ```text
-history(limit=8)
+read_memory(ref="0x173", length=6)
 ```
 
-Reply, 1 of 7 fields:
+Reply, 2 of 9 fields:
 
 ```json
 {
-  "lines": [
-    "D68B: BPL    $D688",
-    "D68D: RTS",
-    "C5AD: JSR    $D676",
-    "D676: DEC    $042B",
-    "D679: LDA    #$99",
-    "D67B: ADDA   $042C",
-    "D67E: DAA",
-    "D67F: STA    $042C"
-  ]
+  "summary": "read_memory 0x173 (spriteram): 6 bytes at 0x00000173 (spriteram): 3e8588bd4188",
+  "hex": "3e8588bd4188"
 }
 ```
 
-`history` lists what the CPU ran up to the stop, oldest first. START takes a credit from both counters: `DEC $042B`, then the BCD one by adding 99.
+The character's feet and the shadow share a column: the trackball drove the game, and the game's own sprite list says the character is on the ball's tile.
 
 <details><summary>The whole reply</summary>
 
 ```json
 {
-  "summary": "history: 8 instructions of 8 asked",
+  "summary": "read_memory 0x173 (spriteram): 6 bytes at 0x00000173 (spriteram): 3e8588bd4188",
   "status": "ok",
-  "asked": 8,
-  "lines": ["D68B: BPL    $D688", "D68D: RTS", "C5AD: JSR    $D676", "D676: DEC    $042B", "D679: LDA    #$99", "D67B: ADDA   $042C", "D67E: DAA", "D67F: STA    $042C"],
+  "ref": "0x173",
+  "addr": "0x00000173",
+  "length": 6,
+  "hex": "3e8588bd4188",
   "cpu": ":maincpu",
-  "line_notes": [
-    {"line": 3, "note": "spriteram (0x42B)"},
-    {"line": 5, "note": "spriteram (0x42C)"},
-    {"line": 7, "note": "spriteram (0x42C)"}
+  "names": [
+    {"field": "given.ref", "number": "0x173", "kind": "memory", "name": "spriteram"},
+    {"field": "addr", "number": "0x00000173", "kind": "memory", "name": "spriteram"}
   ],
   "session": {
     "alive": true,
     "running": false,
-    "altered": false,
+    "altered": true,
+    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
     "omitted": ["altering_writes", "console"],
     "how": "<volatile>"
   }
@@ -351,19 +221,17 @@ Reply, 1 of 7 fields:
 
 1. Start `gridlee` with the ROMs in `~/roms`, checked against its first program ROM (CRC
    1C43539E) as the reference image at `0xa000`.
-2. Let the attract mode run for five seconds, then open a value scan over `0x0`, 2 KB.
-3. Three times: drop a coin (`:IN1`, `Coin 1`, four frames), run two seconds, and keep only
-   the bytes that equal the coins so far.
-4. Put a watch that stops on a change of `0x42b` and another on `0x42c`, and drop a fourth
-   coin.
-5. Run half a second at a time until both watches have stopped the machine and a third half
-   second runs clean; tell me which instruction writes each.
-6. Disassemble 12 bytes from `0xb583`, read both bytes and save a state.
-7. Press `1 Player Start`, run one frame on after the first stop, and show the last eight
-   instructions and the registers.
-8. Clear both watches, record 480 frames to an AVI, read both bytes and take a picture.
-9. Load the state, read both bytes, drop a fifth coin, record 120 frames, read them again
-   and close.
+2. Let the attract mode run for five seconds, drop a coin (`:IN1`, `Coin 1`, four frames), run
+   two seconds, and press `1 Player Start`.
+3. Wait 180 frames for FIRE WHEN READY, press `P1 Button 1`, and wait 150 frames for the round.
+4. Read nine bytes from `0x1c1`: the character's three sprites in the list the game builds,
+   three bytes a sprite.
+5. Read six bytes from `0x173`: the ball and the shadow it will come down on.
+6. Drive the X trackball right for 120 frames, then hand both trackballs to a controller that
+   reads the character's column and the shadow's every frame and steps them until the two
+   agree, recording 700 frames as one continuous film.
+7. Read the character and the shadow again: the character's feet share the shadow's column.
+8. Press the fire button, run 60 frames, take a picture and close.
 
 </details>
 
@@ -373,21 +241,16 @@ Reply, 1 of 7 fields:
 |---|---|
 | [Session](../../docs/reference/session.md) | `start`, `close` |
 | [Run](../../docs/reference/run.md) | `run_for` |
-| [Scan](../../docs/reference/scan.md) | `scan` |
-| [Breakpoints](../../docs/reference/breakpoints.md) | `watch_add`, `declaration_clear` |
-| [Read](../../docs/reference/read.md) | `read_memory`, `disassemble`, `history`, `registers` |
-| [Lua](../../docs/reference/lua.md) | `input` |
-| [Sequences](../../docs/reference/sequences.md) | `perform` |
-| [States](../../docs/reference/states.md) | `state_write` |
+| [Read](../../docs/reference/read.md) | `read_memory` |
+| [Lua](../../docs/reference/lua.md) | `lua`, `input` |
 | [Screen](../../docs/reference/screen.md) | `screen_view` |
 | [Captures](../../docs/reference/captures.md) | `record` |
 
-Each group is a page of the reference. Four of the names need a word:
+Each group is a page of the reference. Two of the names need a word:
 
 - Run: the tools that let the program run and stop it again.
-- Breakpoints: breakpoints and watches.
-- Sequences: the tools that run several calls as one.
-- Lua: the tools that reach MAME's own scripting, `input` among them.
+- Lua: the tools that reach MAME's own scripting, `input` among them, and the trackball the game
+  reads from its ports.
 
 ## The transcript
 

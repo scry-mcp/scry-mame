@@ -48,9 +48,80 @@ FILM_FRAMES = 90
 #: The level card's title, still while the card is up, and the level it names.
 CARD_TITLE, CARD_LEVEL = [24, 104, 208, 16], [88, 152, 72, 8]
 CAPTURE_FRAMES = 30
+#: The coin story this tour follows, in Gridlee's own addresses: the credits in binary and in
+#: BCD, the instructions that write them, and where each watch hands the machine back.
+CREDITS_BIN, CREDITS_BCD = "0x42b", "0x42c"
+COIN_BIN_PC, COIN_BCD_PC = "0x0000b583", "0x0000b58c"
+COIN_BIN_STOP, COIN_BCD_STOP = "0x0000b586", "0x0000b58f"
+START_BIN_PC = "0x0000d676"
+#: The first 2 KB of the cpu's space, where the scan finds the credits.
+RAM, RAM_BYTES = "0x0", 0x800
+#: After each coin of the scan: the game had not yet counted the third coin half a second after
+#: it dropped, and had two seconds after.
+COIN_MS = 2000
 #: Where each stop of the START hands the machine back: its first instruction, and the one after
 #: `LDA #$99`.
-TAKE_CREDIT, AFTER_LDA = gridlee.START_BIN_PC, "0x0000d67b"
+TAKE_CREDIT, AFTER_LDA = START_BIN_PC, "0x0000d67b"
+
+
+def at(addr: str) -> str:
+    return f"0x{int(addr, 16):08x}"
+
+
+def folded(lines: list[str]) -> list[str]:
+    return [" ".join(ln.upper().split()) for ln in lines]
+
+
+def coin_and_run() -> list[dict[str, Any]]:
+    return [{"op": "input", **gridlee.COIN},
+            {"op": "run_for", "milliseconds": COIN_MS, "seconds": RUN_S}]
+
+
+def coin_and_filter(coins: int) -> dict[str, Any]:
+    return {"steps": [*coin_and_run(),
+                      {"op": "scan", "method": "filter", "operator": "=", "value": coins}],
+            "settle_seconds": RUN_S}
+
+
+def filtered(coins: int) -> Check:
+    def check(reply: Reply, run: Run) -> str:
+        left = reply["ran"][-1]["reply"]["hits_total"]
+        expect(left >= 1, f"no byte holds {coins} after coin {coins}")
+        return f"{left} bytes still hold {coins}"
+    return check
+
+
+def dropped(reply: Reply, run: Run) -> str:
+    expect(reply["verdict"] == "ELAPSED" and reply["released"] is True,
+           f"verdict {reply['verdict']}, released {reply['released']}")
+    return "a coin, held four frames and released"
+
+
+def wrote(addr: str, pc: str, stop: str, value: int, what: str) -> Check:
+    def check(reply: Reply, run: Run) -> str:
+        expect(reply["verdict"] == "OTHER_STOP", f"verdict {reply['verdict']}")
+        hit = reply["watch_hit"]
+        expect((hit["addr"], hit["writer_pc"], hit["after"]) == (at(addr), pc, value),
+               f"{hit['addr']} written {hit['after']} by {hit['writer_pc']}")
+        expect(reply["pc"] == stop, f"the machine was handed back at {reply['pc']}, not {stop}")
+        return f"{what}: {hit['lines'][0]}"
+    return check
+
+
+def coin_routine(reply: Reply, run: Run) -> str:
+    lines = folded(reply["lines"])
+    want = ["B583: 7C 04 2B INC $042B", "B586: 86 01 LDA #$01", "B588: BB 04 2C ADDA $042C",
+            "B58B: 19 DAA", "B58C: B7 04 2C STA $042C"]
+    expect(all(w in lines for w in want), f"the coin routine is not {want}: {reply['lines']}")
+    return "the coin routine: INC $042B, then ADDA $042C, DAA, STA $042C"
+
+
+def credits_are(binary: int, bcd: int) -> Check:
+    def check(reply: Reply, run: Run) -> str:
+        raw = bytes.fromhex(reply["hex"])
+        expect((raw[0], raw[1]) == (binary, bcd), f"binary {raw[0]}, BCD {raw[1]:02x}")
+        return f"credits {binary} in binary, {bcd:02x} in BCD"
+    return check
 
 #: Reply keys the host decides in this run beyond the demos' own, each with its reason.
 VOLATILE = {
@@ -145,8 +216,8 @@ def rom_ok(reply: Reply, run: Run) -> str:
 
 def named(reply: Reply, run: Run) -> str:
     found = {s["name"]: s["addr"] for s in reply["symbols"]}
-    want = {"credits": gridlee.at(gridlee.CREDITS_BIN),
-            "credits_bcd": gridlee.at(gridlee.CREDITS_BCD)}
+    want = {"credits": at(CREDITS_BIN),
+            "credits_bcd": at(CREDITS_BCD)}
     expect(found == want, f"found {found}")
     return f"credits at {found['credits']}, credits_bcd at {found['credits_bcd']}"
 
@@ -165,7 +236,7 @@ def base_register(reply: Reply, run: Run) -> str:
 
 
 def one_writer(reply: Reply, run: Run) -> str:
-    expect(reply["hits"] == [gridlee.COIN_BIN_PC], f"hits {reply['hits']}")
+    expect(reply["hits"] == [COIN_BIN_PC], f"hits {reply['hits']}")
     return f"one INC $042B in the ROMs, at {reply['hits'][0]}"
 
 
@@ -309,33 +380,33 @@ def cleared(kind: str, n: int) -> Check:
 
 def film_armed(reply: Reply, run: Run) -> str:
     film = reply["film"]
-    expect(reply["armed_now"] is True and film["trigger_addr"] == gridlee.at(gridlee.CREDITS_BIN),
+    expect(reply["armed_now"] is True and film["trigger_addr"] == at(CREDITS_BIN),
            f"armed {reply['armed_now']}, film {film}")
     return (f"a film of the frames that write credits: {film['frames']} to judge, at most "
             f"{film['keep']} pictures to keep")
 
 
 def at_target(reply: Reply, run: Run) -> str:
-    expect(reply["verdict"] == "TARGET" and reply["pc"] == gridlee.COIN_BIN_PC,
+    expect(reply["verdict"] == "TARGET" and reply["pc"] == COIN_BIN_PC,
            f"verdict {reply['verdict']} at {reply['pc']}")
     expect(reply["control_hits"] > 0, "the control never ran")
     return f"reached count_coin, the control counted {reply['control_hits']}"
 
 
 def stepped(reply: Reply, run: Run) -> str:
-    expect(reply["instructions_completed"] == 1 and reply["pc"] == gridlee.COIN_BIN_STOP,
+    expect(reply["instructions_completed"] == 1 and reply["pc"] == COIN_BIN_STOP,
            f"{reply['instructions_completed']} completed, pc {reply['pc']}")
     return f"one instruction, INC $042B, and pc {reply['pc']}"
 
 
 def watching(reply: Reply, run: Run) -> str:
-    expect(reply["mode"] == "change" and reply["addr"] == gridlee.at(gridlee.CREDITS_BCD)
+    expect(reply["mode"] == "change" and reply["addr"] == at(CREDITS_BCD)
            and reply["armed"] is True, f"mode {reply['mode']} at {reply['addr']}")
     return f"a change watch on credits_bcd, {reply['addr']}"
 
 
 def trail(reply: Reply, run: Run) -> str:
-    lines = gridlee.folded(reply["lines"])
+    lines = folded(reply["lines"])
     want = ["B583: INC $042B", "B586: LDA #$01", "B588: ADDA $042C", "B58B: DAA",
             "B58C: STA $042C"]
     # The trail ends at the instruction the watch named: the one after it has not run.
@@ -345,7 +416,7 @@ def trail(reply: Reply, run: Run) -> str:
 
 def regs(reply: Reply, run: Run) -> str:
     regs = reply["regs"]
-    expect(int(regs["PC"], 16) == int(gridlee.COIN_BCD_STOP, 16) and int(regs["A"], 16) == 3,
+    expect(int(regs["PC"], 16) == int(COIN_BCD_STOP, 16) and int(regs["A"], 16) == 3,
            f"PC {regs['PC']}, A {regs['A']}")
     return f"PC {regs['PC']}, A {regs['A']}: the BCD credits just written"
 
@@ -402,7 +473,7 @@ def filmed(reply: Reply, run: Run) -> str:
     expect(reply["state"] == "finished" and (reply["met"], reply["kept"]) == (1, 1),
            f"{reply['state']}: {reply['met']} met, {reply['kept']} kept")
     cell = reply["cells"][0]
-    expect(cell["pc"] == gridlee.COIN_BIN_PC and Path(cell["path"]).is_file(), f"cell {cell}")
+    expect(cell["pc"] == COIN_BIN_PC and Path(cell["path"]).is_file(), f"cell {cell}")
     return (f"of {reply['judged']} frames one wrote credits, {cell['frame']}, from "
             f"{cell['symbol']}")
 
@@ -566,7 +637,7 @@ STEPS = [
     Step("irq vector", "read_memory", {"ref": "0xfff8", "length": 2}, vector),
     Step("base", "knowledge_find", {"kind": "register", "key": "0x08", "scope": "ay8910"},
          base_register),
-    Step("coin routine", "disassemble", {"ref": "count_coin", "length": 12}, gridlee.listed),
+    Step("coin routine", "disassemble", {"ref": "count_coin", "length": 12}, coin_routine),
     Step("find", "find", {"data_hex": INC_CREDITS, "ref": ROM_BASE, "length": ROM_BYTES},
          one_writer),
     Step("comment", "comment_write", {"method": "add", "ref": "count_coin",
@@ -579,16 +650,16 @@ STEPS = [
     Step("throttle applied", "log_wait",
          lambda run: {"pattern": run.replies["throttle"]["tag"], "channel": "emulator"}, tagged),
     Step("signature", "screen_signature", {}, signed),
-    Step("scan", "scan", {"method": "start", "ref": gridlee.RAM, "length": gridlee.RAM_BYTES},
-         free_set.scanned(gridlee.RAM, gridlee.RAM_BYTES)),
-    Step("coin 1", "drive", {"act": gridlee.coin_and_run(), "expect": "coin counter on"},
+    Step("scan", "scan", {"method": "start", "ref": RAM, "length": RAM_BYTES},
+         free_set.scanned(RAM, RAM_BYTES)),
+    Step("coin 1", "drive", {"act": coin_and_run(), "expect": "coin counter on"},
          counted_in_log),
     Step("log", "log", {"pattern": "coin counter", "channel": "emulator"}, coin_lines),
     Step("film", "gfx_film", lambda run: {"trigger": "credits", "frames": FILM_FRAMES, "keep": 2,
                                           "film_dir": new(run, "film")}, film_armed),
-    Step("coin 2", "perform", gridlee.coin_and_filter(2), gridlee.filtered(2)),
+    Step("coin 2", "perform", coin_and_filter(2), filtered(2)),
     Step("frames filmed", "gfx_film", {}, filmed),
-    Step("credits", "read_memory", {"ref": "credits", "length": 2}, gridlee.credits_are(2, 0x02)),
+    Step("credits", "read_memory", {"ref": "credits", "length": 2}, credits_are(2, 0x02)),
     Step("export", "perform_export", lambda run: {"dest": new(run, "two-coins.json")}, exported),
     Step("save", "state_write", {"method": "save", "name": "two_credits"}, free_set.saved,
          volatile=free_set.SAVE_VOLATILE),
@@ -623,13 +694,13 @@ STEPS = [
                       "area": player_box(run), "dest": new(run, "blits.png")}, boxed),
     Step("clear capture", "declaration_clear", {"kind": "watch", "all": True},
          cleared("watch", 1)),
-    Step("coin 3", "input", gridlee.COIN, gridlee.dropped),
+    Step("coin 3", "input", gridlee.COIN, dropped),
     Step("to the coin", "run_to", {"ref": "count_coin", "control": "wait_frame",
                                    "seconds": RUN_S}, at_target),
     Step("step", "step", {"count": 1}, stepped),
     Step("watch", "watch_add", {"ref": "credits_bcd", "mode": "change"}, watching),
     Step("bcd written", "run_for", {"frames": 1, "seconds": RUN_S},
-         gridlee.wrote(gridlee.CREDITS_BCD, gridlee.COIN_BCD_PC, gridlee.COIN_BCD_STOP, 3,
+         wrote(CREDITS_BCD, COIN_BCD_PC, COIN_BCD_STOP, 3,
                        "the BCD credits")),
     Step("trail", "history", {"limit": 8}, trail),
     Step("registers", "registers", {}, regs),

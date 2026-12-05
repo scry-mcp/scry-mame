@@ -4,13 +4,21 @@ prompt asks an MCP client to make, each answer checked. `--help` says how to run
 The set is one of the ROMs mamedev.org distributes for free, non-commercial use, from its own
 site only, so the demo says where to get it and never carries it. What it does: the attract
 mode running, a coin found in RAM by a value scan, the instruction that writes it caught by a
-change watch, a saved state that puts the credits back where they were, and START pressed: a
-mission, which the fuel gauge it burns confirms.
+change watch, a saved state that puts the credits back where they were, and then one continuous
+flight, filmed from a single state: two coins drop in, START begins a mission, and the fuel
+gauge burns while the ship fires. The flight's own sound is recorded from the same state and the
+same keys, so the clip carries what the board played. This build mixes Star Fire's netlist well
+below full scale, so the clip raises that recording's gain; the samples are the board's own and
+nothing is added.
 """
 
 from __future__ import annotations
 
+import array
+import math
 import sys
+import wave
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -44,15 +52,44 @@ SETTLE_MS = 500
 #: The instructions `history` is asked for: the routine that counts the coin, and the stop.
 TRAIL = 8
 START = {"port": ":SYSTEM", "field": "1 Player Start", "frames": 4, "seconds": RUN_S}
+#: The fire button the mission's laser and the enemy shots are heard on.
+FIRE = {"port": ":SYSTEM", "field": "P1 Button 1", "frames": 4, "seconds": RUN_S}
 #: The fuel gauge, four decimal digits a byte each, lowest first, and what it reads while the
 #: game waits with four coins in: taken from a run, asserted on every run since. Only a mission
 #: burns it, so it is what says START was taken.
 FUEL, FUEL_WAITING = "0x82ab", 1500
-#: The frames each moment of the loop records: a second and a half, and a second.
-COUNTED_FRAMES, BACK_FRAMES = 90, 150
-#: The frames recorded once START is pressed, and the three seconds of them the loop shows (179
-#: frames: 180 at the board's rate run past three): the mission as its first enemy closes in.
-MISSION_FRAMES, MISSION_SKIP, MISSION_SHOWN = 420, 228, 179
+#: The frames the flight records once, and the frames each of its four moments shows: about ten
+#: seconds at the board's rate, inside the loop's ceiling.
+FLIGHT_FRAMES, MOMENT_FRAMES = 600, 150
+#: The frames the mission after the flight runs, the stretch the committed demo measured the
+#: fuel gauge on before: START held four frames, then seven seconds of mission.
+MISSION_FRAMES = 420
+#: The flight's own keys: two coins, START, then fire through the mission. Two coins take the
+#: credits from four to six, so a reading of six after the flight proves both landed and the
+#: schedule ran; the fuel gauge, which only a mission burns, proves START did.
+COIN_FRAMES = (10, 30)
+START_FRAME = 50
+FIRE_FRAMES = tuple(range(90, FLIGHT_FRAMES, 30))
+#: Every key is held four frames, like the demo's `input` calls.
+HOLD_FRAMES = 4
+
+
+def _keys() -> tuple[tuple[int, str, str, int], ...]:
+    """Each press of a field and its release, in frame order: the film's script fires them by
+    frame as it counts, so the schedule must be sorted."""
+    rows: list[tuple[int, str, str, int]] = []
+    for frames, key in ((COIN_FRAMES, COIN), (FIRE_FRAMES, FIRE), ((START_FRAME,), START)):
+        for frame in frames:
+            rows.append((frame, str(key["port"]), str(key["field"]), 1))
+            rows.append((frame + HOLD_FRAMES, str(key["port"]), str(key["field"]), 0))
+    return tuple(sorted(rows))
+
+
+FLIGHT_KEYS = _keys()
+#: A `perform` that writes each step's summary also names the two files it wrote them to, and
+#: the session's temporary directory differs on every run.
+ARM_VOLATILE = {"ran_path": "a file in the session's own temporary directory",
+                "replies_path": "a file in the session's own temporary directory"}
 
 
 def attract(reply: Reply, run: Run) -> str:
@@ -115,6 +152,109 @@ def pressed(reply: Reply, run: Run) -> str:
     expect(reply["verdict"] == "ELAPSED" and reply["released"] is True,
            f"verdict {reply['verdict']}, released {reply['released']}")
     return "START, held four frames and released"
+
+
+def mission_ran(reply: Reply, run: Run) -> str:
+    expect(reply["verdict"] == "ELAPSED", f"verdict {reply['verdict']}")
+    frames = reply["frame_after"] - reply["frame_before"]
+    expect(frames == MISSION_FRAMES, f"ran {frames} frames, not {MISSION_FRAMES}")
+    return f"the mission ran {frames} frames, {reply['cycles']} cycles"
+
+
+def flight_script() -> str:
+    """The flight's keys as one Lua chunk: a frame notifier sets and clears each field on its
+    own frame, so the film runs with no call between its moments."""
+    rows = ",".join(f'{{{frame},"{port}","{field}",{value}}}'
+                    for frame, port, field, value in FLIGHT_KEYS)
+    fields = ",".join(f'{{"{port}","{field}"}}'
+                      for port, field in sorted({(p, f) for _, p, f, _ in FLIGHT_KEYS}))
+    return ("local ports=manager.machine.ioport.ports "
+            f"for _,x in ipairs({{{fields}}}) do "
+            "local p=ports[x[1]] "
+            "if p==nil or p.fields[x[2]]==nil then error('no field '..x[1]..' '..x[2]) end end "
+            f"local E={{{rows}}} local start=nil local i=1 "
+            "_G._mame_mcp_flight = emu.add_machine_frame_notifier(function() "
+            "local s=nil for _,x in pairs(manager.machine.screens) do s=x break end "
+            "local fr=s and s:frame_number() or -1 "
+            "if start==nil then start=fr end "
+            "local t=fr-start "
+            "while i<=#E and E[i][1]<=t do "
+            "local e=E[i] local f=ports[e[2]].fields[e[3]] "
+            "if f~=nil then if e[4]==1 then f:set_value(1) else f:clear_value() end end "
+            "i=i+1 end end)")
+
+
+def armed(reply: Reply, run: Run) -> str:
+    rows = list(reply.get("ran") or [])
+    expect(reply.get("steps_completed") == reply.get("steps_total"),
+           f"{reply.get('steps_completed')} of {reply.get('steps_total')} steps ran")
+    expect(bool(rows) and all((row.get("reply") or {}).get("status") == "ok"
+                              for row in rows),
+           f"the flight's keys were refused: "
+           f"{rows[-1].get('reply') if rows else 'no step ran'}")
+    return (f"the flight's keys armed as one schedule: coins at frames {COIN_FRAMES[0]} and "
+            f"{COIN_FRAMES[1]}, START at {START_FRAME}, fire every 30 frames after it")
+
+
+def flight_loaded(reply: Reply, run: Run) -> str:
+    """The state `save` wrote before the flight, loaded back at its frame and verified."""
+    expect(reply["verified"] is True, f"verified {reply['verified']}")
+    expect(reply["frame"] == run.replies["flight save"]["frame"],
+           f"loaded at frame {reply['frame']}")
+    return f"state {reply['name']} loaded and verified, frame {reply['frame']}"
+
+
+def sound_args(run: Run) -> dict[str, Any]:
+    dest = run.dir / "flight-sound.wav"
+    dest.unlink(missing_ok=True)  # the server writes no file over an existing one
+    return {"frames": FLIGHT_FRAMES, "dest": dest, "seconds": core.RECORD_SECONDS}
+
+
+def heard(reply: Reply, run: Run) -> str:
+    path = reply.get("path")
+    expect(isinstance(path, str) and Path(path).is_file(),
+           f"the flight's sound was not written: {path}")
+    expect(reply.get("verdict") == "ELAPSED",
+           f"the flight's sound ended {reply.get('verdict')!r}")
+    expect(reply.get("began") is True and reply.get("ended") is True,
+           "the flight's sound did not both begin and end")
+    samples = reply.get("samples")
+    expect(isinstance(samples, int) and samples > 0,
+           f"the flight's sound holds {samples} samples")
+    lo, hi = reply["sample_min"], reply["sample_max"]
+    expect(max(abs(lo), abs(hi)) > 0, f"the flight's sound is silent: {lo}..{hi}")
+    return (f"the flight's sound, {samples} samples at {reply['sample_rate_hz']} Hz, "
+            f"{_dbfs(max(abs(lo), abs(hi))):.1f} dBFS peak")
+
+
+def _dbfs(sample: float) -> float:
+    return 20 * math.log10(max(sample, 1) / 32768)
+
+
+def normalised_sound(run: Run) -> Path:
+    """The flight's own WAV with its gain raised, written beside it; the movie's sound.
+
+    This MAME's Star Fire driver scales its netlist well below full scale, so the board's
+    sounds are there but a person hears little. The gain is the peak to nine tenths of full
+    scale: the samples are the board's own, unchanged in content."""
+    source = Path(str(run.replies["flight sound"]["path"]))
+    dest = run.dir / "flight-audible.wav"
+    with wave.open(str(source), "rb") as src:
+        channels, width, rate = src.getnchannels(), src.getsampwidth(), src.getframerate()
+        raw = src.readframes(src.getnframes())
+    expect(width == 2, f"the flight's sound is {8 * width}-bit, not 16")
+    samples = array.array("h")
+    samples.frombytes(raw)
+    peak = max((abs(x) for x in samples), default=0)
+    expect(peak > 0, "the flight's sound is silent, so no gain makes it audible")
+    gain = 0.9 * 32767 / peak
+    scaled = array.array("h", (max(-32768, min(32767, round(x * gain))) for x in samples))
+    with wave.open(str(dest), "wb") as out:
+        out.setnchannels(channels)
+        out.setsampwidth(width)
+        out.setframerate(rate)
+        out.writeframes(scaled.tobytes())
+    return dest
 
 
 def caught(reply: Reply, run: Run) -> str:
@@ -186,8 +326,8 @@ STEPS = [
          ask="Show me the last eight instructions the CPU ran before that stop.",
          shown=("lines",),
          reads=("`history` lists what the CPU ran up to the stop, oldest first. `inc (hl)` at "
-                "`1E48` is the write the watch caught, and the line after it is where the game "
-                "stopped.")),
+                "`1E48` is the write the watch caught, and the trail ends there: it is the last "
+                "instruction the game ran before the watch stopped it.")),
     Step("registers", "registers", {}, regs),
     Step("release", "run_for", {"milliseconds": SETTLE_MS, "seconds": RUN_S}, released),
     Step("unwatch", "declaration_clear", {"kind": "watch", "ref": CREDITS}, unwatched),
@@ -195,7 +335,6 @@ STEPS = [
     Step("save", "state_write", {"method": "save", "name": "four_credits"}, free_set.saved,
          volatile=free_set.SAVE_VOLATILE),
     Step("coin 5", "input", COIN, dropped),
-    recording("fifth counted", COUNTED_FRAMES),
     Step("five", "read_memory", {"ref": CREDITS, "length": 1}, credits_are(5)),
     Step("load", "state_write", {"method": "load", "name": "four_credits"}, free_set.loaded,
          title="Go back to before the coin",
@@ -203,30 +342,53 @@ STEPS = [
          shown=("summary", "verified"),
          reads=("`verified` is true: the server read the machine back after the load, and it is "
                 "the saved one. The fifth coin is undone.")),
-    recording("four again", BACK_FRAMES),
     Step("back to four", "read_memory", {"ref": CREDITS, "length": 1}, credits_are(4)),
     Step("fuel waiting", "read_memory", {"ref": FUEL, "length": 4}, fuel_waits),
+    Step("flight save", "state_write", {"method": "save", "name": "flight"}, free_set.saved,
+         volatile=free_set.SAVE_VOLATILE),
+    Step("flight arm", "perform",
+         {"steps": [{"op": "lua", "script": flight_script(), "seconds": RUN_S}],
+          "settle_seconds": RUN_S, "summaries": True}, armed, volatile=ARM_VOLATILE),
+    recording("flight", FLIGHT_FRAMES),
+    Step("flight load", "state_write", {"method": "load", "name": "flight"}, flight_loaded,
+         volatile=free_set.SAVE_VOLATILE),
+    Step("flight arm twice", "perform",
+         {"steps": [{"op": "lua", "script": flight_script(), "seconds": RUN_S}],
+          "settle_seconds": RUN_S, "summaries": True}, armed, volatile=ARM_VOLATILE),
+    Step("flight sound", "audio_record", sound_args, heard,
+         volatile={"path": "the run's own directory"}),
+    Step("after the flight", "read_memory", {"ref": CREDITS, "length": 1}, credits_are(6)),
+    Step("flight load again", "state_write", {"method": "load", "name": "flight"},
+         flight_loaded, volatile=free_set.SAVE_VOLATILE),
     Step("press start", "input", START, pressed),
-    recording("mission", MISSION_FRAMES),
+    Step("mission", "run_for", {"frames": MISSION_FRAMES, "seconds": RUN_S}, mission_ran),
     Step("fuel burning", "read_memory", {"ref": FUEL, "length": 4}, fuel_burns),
     Step("screen", "screen_view", lambda run: {"mode": "render", "dest": run.dir / "screen.png",
                                                "scale": 2}, free_set.pictured("the screen")),
     Step("close", "close", {}, free_set.closed),
 ]
 
+#: The flight is one recording, and its moments are four consecutive windows of it, so the loop
+#: plays without a jump and its sound is the same stretch of the board.
 MOMENTS = (
-    Moment("coin 5", "fifth counted",
-           "`input` drops a fifth coin: the screen redraws and FUEL reads 1800."),
-    Moment("load", "four again",
-           "`state_write` loads the state saved at four coins, and FUEL is back at 1500."),
-    Moment("press start", "mission",
-           "`input` presses START: the mission begins and its first enemy closes in.",
-           skip=MISSION_SKIP, frames=MISSION_SHOWN),
+    Moment("flight arm", "flight",
+           "Two coins drop in and START begins the mission.", frames=MOMENT_FRAMES),
+    Moment("flight arm", "flight",
+           "The ship flies over the starfield, its fuel burning.",
+           skip=MOMENT_FRAMES, frames=MOMENT_FRAMES),
+    Moment("flight arm", "flight",
+           "Fire sends the laser out and the enemies answer.",
+           skip=2 * MOMENT_FRAMES, frames=MOMENT_FRAMES),
+    Moment("flight arm", "flight",
+           "The mission goes on, the fuel reserve falling.",
+           skip=3 * MOMENT_FRAMES, frames=MOMENT_FRAMES),
 )
 
-DEMO = free_set.demo(SYSTEM, __file__, STEPS, MOMENTS,
-                     "Star Fire counting a coin, going back to a saved state, then flying a "
-                     "mission")
+DEMO = replace(
+    free_set.demo(SYSTEM, __file__, STEPS, MOMENTS,
+                  "Star Fire taking two coins, starting a mission and firing, its fuel gauge "
+                  "burning"),
+    sound_path=normalised_sound, front=None)
 
 if __name__ == "__main__":
     sys.exit(core.main(DEMO))

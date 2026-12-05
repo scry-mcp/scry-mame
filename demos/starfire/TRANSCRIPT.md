@@ -1,4 +1,4 @@
-Every call of the run with its reply, in order: 28 calls. `<volatile>` stands for a value that changes from run to run, and `<host>` for one this host decides.
+Every call of the run with its reply, in order: 34 calls. `<volatile>` stands for a value that changes from run to run, and `<host>` for one this host decides.
 
 **1. `start`**: OK start: starfire on MAME 0.289 (unknown), rom_check OK, pc 0x00000000
 
@@ -979,7 +979,7 @@ Every call of the run with its reply, in order: 28 calls. `<volatile>` stands fo
 
 </details>
 
-**11. `history`**: OK history: 8 instructions led there, ending 1E49: ld hl,$82AF
+**11. `history`**: OK history: 8 instructions led there, ending 1E48: inc (hl)
 
 <details><summary>call and reply</summary>
 
@@ -994,7 +994,7 @@ Every call of the run with its reply, in order: 28 calls. `<volatile>` stands fo
   "summary": "history: 8 instructions of 8 asked",
   "status": "ok",
   "asked": 8,
-  "lines": ["1E3E: inc  (hl)", "1E3F: ld   a,(hl)", "1E40: cpl", "1E41: and  $03", "1E43: jr   z,$1E04", "1E45: ld   hl,$8299", "1E48: inc  (hl)", "1E49: ld   hl,$82AF"],
+  "lines": ["1E3B: ld   hl,$8298", "1E3E: inc  (hl)", "1E3F: ld   a,(hl)", "1E40: cpl", "1E41: and  $03", "1E43: jr   z,$1E04", "1E45: ld   hl,$8299", "1E48: inc  (hl)"],
   "cpu": ":maincpu",
   "session": {
     "alive": true,
@@ -1314,64 +1314,7 @@ Every call of the run with its reply, in order: 28 calls. `<volatile>` stands fo
 
 </details>
 
-**18. `record`**: OK fifth counted: recorded 90 frames in ./tmp/demos/starfire/fifth-counted.avi
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "frames": 90,
-  "dest": "./tmp/demos/starfire/fifth-counted.avi",
-  "seconds": 300
-}
-```
-
-```json
-{
-  "summary": "<volatile>",
-  "status": "ok",
-  "verdict": "ELAPSED",
-  "frame_before": "<volatile>",
-  "frame_after": "<volatile>",
-  "emulated_before_s": "<volatile>",
-  "emulated_after_s": "<volatile>",
-  "cycles": "<volatile>",
-  "polls": "<volatile>",
-  "lines_ahead": 0,
-  "thread_errors": 0,
-  "console_reruns": 0,
-  "path": "./tmp/demos/starfire/fifth-counted.avi",
-  "frames": 90,
-  "began": true,
-  "frame_begin": "<volatile>",
-  "recording_after": true,
-  "ended": true,
-  "bytes": "<volatile>",
-  "avi_frames": "<volatile>",
-  "frame_end": "<volatile>",
-  "cause": "<volatile>",
-  "stop_seq": "<volatile>",
-  "pc": "<volatile>",
-  "cpu": ":maincpu",
-  "frame": "<volatile>",
-  "regs": "<volatile>",
-  "instruction": "<volatile>",
-  "following": "<volatile>",
-  "errorlog": "<volatile>",
-  "view": "native",
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**19. `read_memory`**: OK five: credits 5
+**18. `read_memory`**: OK five: credits 5
 
 <details><summary>call and reply</summary>
 
@@ -1403,7 +1346,7 @@ Every call of the run with its reply, in order: 28 calls. `<volatile>` stands fo
 
 </details>
 
-**20. `state_write`**: OK load: state four-credits loaded and verified, frame 314
+**19. `state_write`**: OK load: state four-credits loaded and verified, frame 314
 
 <details><summary>call and reply</summary>
 
@@ -1426,7 +1369,7 @@ Every call of the run with its reply, in order: 28 calls. `<volatile>` stands fo
   "output": "State load attempted.  Please refer to window message popup for results.",
   "mark": "<volatile>",
   "cause": "stateload four-credits",
-  "stop_seq": 13,
+  "stop_seq": 12,
   "pc": "0x00002b38",
   "cpu": ":maincpu",
   "frame": 314,
@@ -1467,65 +1410,7 @@ Every call of the run with its reply, in order: 28 calls. `<volatile>` stands fo
 
 </details>
 
-**21. `record`**: OK four again: recorded 150 frames in ./tmp/demos/starfire/four-again.avi
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "frames": 150,
-  "dest": "./tmp/demos/starfire/four-again.avi",
-  "seconds": 300
-}
-```
-
-```json
-{
-  "summary": "<volatile>",
-  "status": "ok",
-  "verdict": "ELAPSED",
-  "frame_before": "<volatile>",
-  "frame_after": "<volatile>",
-  "emulated_before_s": "<volatile>",
-  "emulated_after_s": "<volatile>",
-  "cycles": "<volatile>",
-  "polls": "<volatile>",
-  "lines_ahead": 0,
-  "thread_errors": 0,
-  "console_reruns": 0,
-  "path": "./tmp/demos/starfire/four-again.avi",
-  "frames": 150,
-  "began": true,
-  "frame_begin": "<volatile>",
-  "recording_after": true,
-  "ended": true,
-  "bytes": "<volatile>",
-  "avi_frames": "<volatile>",
-  "frame_end": "<volatile>",
-  "cause": "<volatile>",
-  "stop_seq": "<volatile>",
-  "pc": "<volatile>",
-  "cpu": ":maincpu",
-  "frame": "<volatile>",
-  "regs": "<volatile>",
-  "instruction": "<volatile>",
-  "following": "<volatile>",
-  "errorlog": "<volatile>",
-  "view": "native",
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": true,
-    "note": "<volatile>",
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**22. `read_memory`**: OK back to four: credits 4
+**20. `read_memory`**: OK back to four: credits 4
 
 <details><summary>call and reply</summary>
 
@@ -1558,7 +1443,7 @@ Every call of the run with its reply, in order: 28 calls. `<volatile>` stands fo
 
 </details>
 
-**23. `read_memory`**: OK fuel waiting: FUEL 1500, and the game waiting
+**21. `read_memory`**: OK fuel waiting: FUEL 1500, and the game waiting
 
 <details><summary>call and reply</summary>
 
@@ -1591,76 +1476,26 @@ Every call of the run with its reply, in order: 28 calls. `<volatile>` stands fo
 
 </details>
 
-**24. `input`**: OK press start: START, held four frames and released
+**22. `state_write`**: OK flight save: state flight saved at frame 314
 
 <details><summary>call and reply</summary>
 
 ```json
 {
-  "port": ":SYSTEM",
-  "field": "1 Player Start",
-  "frames": 4,
-  "seconds": 300
+  "method": "save",
+  "name": "flight"
 }
 ```
 
 ```json
 {
-  "summary": "input :SYSTEM '1 Player Start': held 4 frames, active True, released at frame 471",
+  "summary": "<volatile>",
   "status": "ok",
-  "verdict": "ELAPSED",
-  "frame_before": 467,
-  "frame_after": 472,
-  "emulated_before_s": 7.822905,
-  "emulated_after_s": 7.906488,
-  "cycles": 208957,
-  "polls": 5,
-  "lines_ahead": 0,
-  "thread_errors": 0,
-  "console_reruns": 0,
-  "route": "ioport",
-  "port": ":SYSTEM",
-  "field": "1 Player Start",
-  "value": "0x00000001",
-  "frames": 4,
-  "name": "1 Player Start",
-  "player": 0,
-  "mask": "0x00000002",
-  "defvalue": "0x00000000",
-  "port_before": "0x000000f8",
-  "frame_set": 467,
-  "released": true,
-  "port_held": "0x000000fa",
-  "frame_released": 471,
-  "active": true,
-  "cause": "the `gvblank` stop of the last frame asked",
-  "stop_seq": 15,
-  "pc": "0x00000066",
-  "cpu": ":maincpu",
-  "frame": 472,
-  "regs": {
-    "AF": "0x0020",
-    "BC": "0x6d08",
-    "DE": "0xd873",
-    "HL": "0x8296",
-    "AF'": "0x0000",
-    "BC'": "0x0000",
-    "DE'": "0x0000",
-    "HL'": "0x0000",
-    "IX": "0x8145",
-    "IY": "0x82af",
-    "SP": "0x8089",
-    "PC": "0x0066",
-    "IR": "0x0069"
-  },
-  "instruction": {
-    "address": "0066",
-    "bytes": "C36900",
-    "text": "jp   $0069",
-    "symbol": {"available": false, "why": "no symbol table places this address"},
-    "delta": {"available": false, "why": "no symbol table places this address"}
-  },
-  "following": ["0069: F5       push af", "006A: E5       push hl", "006B: D5       push de", "006C: 97       sub  a", "006D: 67       ld   h,a", "006E: 6F       ld   l,a", "006F: 39       add  hl,sp", "0070: 11 15 80 ld   de,$8015", "0073: ED 52    sbc  hl,de", "0075: B4       or   h", "0076: C2 00 00 jp   nz,$0000", "0079: B5       or   l", "007A: FA 00 00 jp   m,$0000", "007D: FE 78    cp   $78", "007F: F2 00 00 jp   p,$0000", "0082: 21 67 83 ld   hl,$8367", "0085: 34       inc  (hl)"],
+  "name": "flight",
+  "path": "./tmp/demos/starfire/starfire-states/sta/starfire/flight.sta",
+  "bytes": "<volatile>",
+  "frame": 314,
+  "pc": "0x00002b38",
   "errorlog": "<volatile>",
   "session": {
     "alive": true,
@@ -1675,14 +1510,125 @@ Every call of the run with its reply, in order: 28 calls. `<volatile>` stands fo
 
 </details>
 
-**25. `record`**: OK mission: recorded 420 frames in ./tmp/demos/starfire/mission.avi
+**23. `perform`**: OK flight arm: the flight's keys armed as one schedule: coins at frames 10 and 30, START at 50, fire every 30 frames after it
 
 <details><summary>call and reply</summary>
 
 ```json
 {
-  "frames": 420,
-  "dest": "./tmp/demos/starfire/mission.avi",
+  "steps": [
+    {
+      "op": "lua",
+      "script": "local ports=manager.machine.ioport.ports for _,x in ipairs({{\":SYSTEM\",\"1 Player Start\"},{\":SYSTEM\",\"Coin 1\"},{\":SYSTEM\",\"P1 Button 1\"}}) do local p=ports[x[1]] if p==nil or p.fields[x[2]]==nil then error('no field '..x[1]..' '..x[2]) end end local E={{10,\":SYSTEM\",\"Coin 1\",1},{14,\":SYSTEM\",\"Coin 1\",0},{30,\":SYSTEM\",\"Coin 1\",1},{34,\":SYSTEM\",\"Coin 1\",0},{50,\":SYSTEM\",\"1 Player Start\",1},{54,\":SYSTEM\",\"1 Player Start\",0},{90,\":SYSTEM\",\"P1 Button 1\",1},{94,\":SYSTEM\",\"P1 Button 1\",0},{120,\":SYSTEM\",\"P1 Button 1\",1},{124,\":SYSTEM\",\"P1 Button 1\",0},{150,\":SYSTEM\",\"P1 Button 1\",1},{154,\":SYSTEM\",\"P1 Button 1\",0},{180,\":SYSTEM\",\"P1 Button 1\",1},{184,\":SYSTEM\",\"P1 Button 1\",0},{210,\":SYSTEM\",\"P1 Button 1\",1},{214,\":SYSTEM\",\"P1 Button 1\",0},{240,\":SYSTEM\",\"P1 Button 1\",1},{244,\":SYSTEM\",\"P1 Button 1\",0},{270,\":SYSTEM\",\"P1 Button 1\",1},{274,\":SYSTEM\",\"P1 Button 1\",0},{300,\":SYSTEM\",\"P1 Button 1\",1},{304,\":SYSTEM\",\"P1 Button 1\",0},{330,\":SYSTEM\",\"P1 Button 1\",1},{334,\":SYSTEM\",\"P1 Button 1\",0},{360,\":SYSTEM\",\"P1 Button 1\",1},{364,\":SYSTEM\",\"P1 Button 1\",0},{390,\":SYSTEM\",\"P1 Button 1\",1},{394,\":SYSTEM\",\"P1 Button 1\",0},{420,\":SYSTEM\",\"P1 Button 1\",1},{424,\":SYSTEM\",\"P1 Button 1\",0},{450,\":SYSTEM\",\"P1 Button 1\",1},{454,\":SYSTEM\",\"P1 Button 1\",0},{480,\":SYSTEM\",\"P1 Button 1\",1},{484,\":SYSTEM\",\"P1 Button 1\",0},{510,\":SYSTEM\",\"P1 Button 1\",1},{514,\":SYSTEM\",\"P1 Button 1\",0},{540,\":SYSTEM\",\"P1 Button 1\",1},{544,\":SYSTEM\",\"P1 Button 1\",0},{570,\":SYSTEM\",\"P1 Button 1\",1},{574,\":SYSTEM\",\"P1 Button 1\",0}} local start=nil local i=1 _G._mame_mcp_flight = emu.add_machine_frame_notifier(function() local s=nil for _,x in pairs(manager.machine.screens) do s=x break end local fr=s and s:frame_number() or -1 if start==nil then start=fr end local t=fr-start while i<=#E and E[i][1]<=t do local e=E[i] local f=ports[e[2]].fields[e[3]] if f~=nil then if e[4]==1 then f:set_value(1) else f:clear_value() end end i=i+1 end end)",
+      "seconds": 300
+    }
+  ],
+  "settle_seconds": 300,
+  "summaries": true
+}
+```
+
+```json
+{
+  "summary": "perform: 1 step completed",
+  "status": "ok",
+  "ran": [
+    {
+      "step": 0,
+      "op": "lua",
+      "cpu": ":maincpu",
+      "reply": {
+        "summary": "lua: 0 chars back, pc 0x00002b38 after one step",
+        "status": "ok",
+        "script_chars": 1924,
+        "evaluated_by": "one step",
+        "lines_ahead": 0,
+        "call": "MAME_MCP_LUA_END#6",
+        "pc_before": "0x00002b38",
+        "thread_errors": 0,
+        "console_reruns": 0,
+        "output": "",
+        "clipped": false,
+        "note": "no output: the console captures what the script `print`s, and a `return` value never reaches it; print what you want back",
+        "cause": "lua: one step",
+        "stop_seq": 13,
+        "pc": "0x00002b38",
+        "cpu": ":maincpu",
+        "frame": 314,
+        "regs": {
+          "AF": "0xb5b3",
+          "BC": "0x00c9",
+          "DE": "0xdbb5",
+          "HL": "0x0038",
+          "AF'": "0x0000",
+          "BC'": "0x0000",
+          "DE'": "0x0000",
+          "HL'": "0x0000",
+          "IX": "0x8255",
+          "IY": "0x82af",
+          "SP": "0x808d",
+          "PC": "0x2b38",
+          "IR": "0x002a"
+        },
+        "instruction": {
+          "address": "2B38",
+          "bytes": "18FE",
+          "text": "jr   $2B38",
+          "symbol": {"available": false, "why": "no symbol table places this address"},
+          "delta": {"available": false, "why": "no symbol table places this address"}
+        },
+        "following": ["2B3A: 21 CC 0C ld   hl,$0CCC", "2B3D: 2B       dec  hl", "2B3E: 7C       ld   a,h", "2B3F: B5       or   l", "2B40: 20 FB    jr   nz,$2B3D", "2B42: C9       ret", "2B43: 3E FF    ld   a,$FF", "2B45: 32 7B 83 ld   ($837B),a", "2B48: CD 45 23 call $2345", "2B4B: CD 2B 12 call $122B", "2B4E: CD 93 09 call $0993", "2B51: 97       sub  a", "2B52: 32 01 94 ld   ($9401),a", "2B55: 32 00 94 ld   ($9400),a"],
+        "errorlog": "<volatile>",
+        "session": {
+          "alive": true,
+          "running": false,
+          "altered": true,
+          "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
+          "omitted": ["altering_writes", "console"],
+          "how": "<volatile>"
+        }
+      },
+      "frame_before": 314,
+      "frame_after": 314
+    }
+  ],
+  "steps_total": 1,
+  "truncated": false,
+  "ran_path": "<volatile>",
+  "replies_path": "<volatile>",
+  "stops": {
+    "stop_seq_first": 13,
+    "stop_seq_last": 13,
+    "surveyed": 1,
+    "by_cause": {"lua: one step": 1},
+    "unaccounted": 0
+  },
+  "steps_completed": 1,
+  "failed_at": {"available": false, "why": "no step failed"},
+  "held": 0,
+  "visible_cpu": ":maincpu",
+  "visible_cpu_kept": {"before": ":maincpu", "after": ":maincpu", "restored": false},
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": true,
+    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**24. `record`**: OK flight: recorded 600 frames in ./tmp/demos/starfire/flight.avi
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "frames": 600,
+  "dest": "./tmp/demos/starfire/flight.avi",
   "seconds": 300
 }
 ```
@@ -1701,8 +1647,8 @@ Every call of the run with its reply, in order: 28 calls. `<volatile>` stands fo
   "lines_ahead": 0,
   "thread_errors": 0,
   "console_reruns": 0,
-  "path": "./tmp/demos/starfire/mission.avi",
-  "frames": 420,
+  "path": "./tmp/demos/starfire/flight.avi",
+  "frames": 600,
   "began": true,
   "frame_begin": "<volatile>",
   "recording_after": true,
@@ -1733,7 +1679,509 @@ Every call of the run with its reply, in order: 28 calls. `<volatile>` stands fo
 
 </details>
 
-**26. `read_memory`**: OK fuel burning: FUEL 1465: the mission is burning it
+**25. `state_write`**: OK flight load: state flight loaded and verified, frame 314
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "method": "load",
+  "name": "flight"
+}
+```
+
+```json
+{
+  "summary": "<volatile>",
+  "status": "ok",
+  "name": "flight",
+  "path": "./tmp/demos/starfire/starfire-states/sta/starfire/flight.sta",
+  "rom_check": "OK",
+  "verified": true,
+  "saved": {"frame": 314, "pc": "0x00002b38"},
+  "output": "State load attempted.  Please refer to window message popup for results.",
+  "mark": "<volatile>",
+  "cause": "stateload flight",
+  "stop_seq": 15,
+  "pc": "0x00002b38",
+  "cpu": ":maincpu",
+  "frame": 314,
+  "regs": {
+    "AF": "0xb5b3",
+    "BC": "0x00c9",
+    "DE": "0xdbb5",
+    "HL": "0x0038",
+    "AF'": "0x0000",
+    "BC'": "0x0000",
+    "DE'": "0x0000",
+    "HL'": "0x0000",
+    "IX": "0x8255",
+    "IY": "0x82af",
+    "SP": "0x808d",
+    "PC": "0x2b38",
+    "IR": "0x0029"
+  },
+  "instruction": {
+    "address": "2B38",
+    "bytes": "<volatile>",
+    "text": "jr   $2B38",
+    "symbol": {"available": false, "why": "no symbol table places this address"},
+    "delta": {"available": false, "why": "no symbol table places this address"}
+  },
+  "following": ["2B3A: 21 CC 0C ld   hl,$0CCC", "2B3D: 2B       dec  hl", "2B3E: 7C       ld   a,h", "2B3F: B5       or   l", "2B40: 20 FB    jr   nz,$2B3D", "2B42: C9       ret", "2B43: 3E FF    ld   a,$FF", "2B45: 32 7B 83 ld   ($837B),a", "2B48: CD 45 23 call $2345", "2B4B: CD 2B 12 call $122B", "2B4E: CD 93 09 call $0993", "2B51: 97       sub  a", "2B52: 32 01 94 ld   ($9401),a", "2B55: 32 00 94 ld   ($9400),a"],
+  "errorlog": "<volatile>",
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": true,
+    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**26. `perform`**: OK flight arm twice: the flight's keys armed as one schedule: coins at frames 10 and 30, START at 50, fire every 30 frames after it
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "steps": [
+    {
+      "op": "lua",
+      "script": "local ports=manager.machine.ioport.ports for _,x in ipairs({{\":SYSTEM\",\"1 Player Start\"},{\":SYSTEM\",\"Coin 1\"},{\":SYSTEM\",\"P1 Button 1\"}}) do local p=ports[x[1]] if p==nil or p.fields[x[2]]==nil then error('no field '..x[1]..' '..x[2]) end end local E={{10,\":SYSTEM\",\"Coin 1\",1},{14,\":SYSTEM\",\"Coin 1\",0},{30,\":SYSTEM\",\"Coin 1\",1},{34,\":SYSTEM\",\"Coin 1\",0},{50,\":SYSTEM\",\"1 Player Start\",1},{54,\":SYSTEM\",\"1 Player Start\",0},{90,\":SYSTEM\",\"P1 Button 1\",1},{94,\":SYSTEM\",\"P1 Button 1\",0},{120,\":SYSTEM\",\"P1 Button 1\",1},{124,\":SYSTEM\",\"P1 Button 1\",0},{150,\":SYSTEM\",\"P1 Button 1\",1},{154,\":SYSTEM\",\"P1 Button 1\",0},{180,\":SYSTEM\",\"P1 Button 1\",1},{184,\":SYSTEM\",\"P1 Button 1\",0},{210,\":SYSTEM\",\"P1 Button 1\",1},{214,\":SYSTEM\",\"P1 Button 1\",0},{240,\":SYSTEM\",\"P1 Button 1\",1},{244,\":SYSTEM\",\"P1 Button 1\",0},{270,\":SYSTEM\",\"P1 Button 1\",1},{274,\":SYSTEM\",\"P1 Button 1\",0},{300,\":SYSTEM\",\"P1 Button 1\",1},{304,\":SYSTEM\",\"P1 Button 1\",0},{330,\":SYSTEM\",\"P1 Button 1\",1},{334,\":SYSTEM\",\"P1 Button 1\",0},{360,\":SYSTEM\",\"P1 Button 1\",1},{364,\":SYSTEM\",\"P1 Button 1\",0},{390,\":SYSTEM\",\"P1 Button 1\",1},{394,\":SYSTEM\",\"P1 Button 1\",0},{420,\":SYSTEM\",\"P1 Button 1\",1},{424,\":SYSTEM\",\"P1 Button 1\",0},{450,\":SYSTEM\",\"P1 Button 1\",1},{454,\":SYSTEM\",\"P1 Button 1\",0},{480,\":SYSTEM\",\"P1 Button 1\",1},{484,\":SYSTEM\",\"P1 Button 1\",0},{510,\":SYSTEM\",\"P1 Button 1\",1},{514,\":SYSTEM\",\"P1 Button 1\",0},{540,\":SYSTEM\",\"P1 Button 1\",1},{544,\":SYSTEM\",\"P1 Button 1\",0},{570,\":SYSTEM\",\"P1 Button 1\",1},{574,\":SYSTEM\",\"P1 Button 1\",0}} local start=nil local i=1 _G._mame_mcp_flight = emu.add_machine_frame_notifier(function() local s=nil for _,x in pairs(manager.machine.screens) do s=x break end local fr=s and s:frame_number() or -1 if start==nil then start=fr end local t=fr-start while i<=#E and E[i][1]<=t do local e=E[i] local f=ports[e[2]].fields[e[3]] if f~=nil then if e[4]==1 then f:set_value(1) else f:clear_value() end end i=i+1 end end)",
+      "seconds": 300
+    }
+  ],
+  "settle_seconds": 300,
+  "summaries": true
+}
+```
+
+```json
+{
+  "summary": "perform: 1 step completed",
+  "status": "ok",
+  "ran": [
+    {
+      "step": 0,
+      "op": "lua",
+      "cpu": ":maincpu",
+      "reply": {
+        "summary": "lua: 0 chars back, pc 0x00002b38 after one step",
+        "status": "ok",
+        "script_chars": 1924,
+        "evaluated_by": "one step",
+        "lines_ahead": 0,
+        "call": "MAME_MCP_LUA_END#8",
+        "pc_before": "0x00002b38",
+        "thread_errors": 0,
+        "console_reruns": 0,
+        "output": "",
+        "clipped": false,
+        "note": "no output: the console captures what the script `print`s, and a `return` value never reaches it; print what you want back",
+        "cause": "lua: one step",
+        "stop_seq": 16,
+        "pc": "0x00002b38",
+        "cpu": ":maincpu",
+        "frame": 314,
+        "regs": {
+          "AF": "0xb5b3",
+          "BC": "0x00c9",
+          "DE": "0xdbb5",
+          "HL": "0x0038",
+          "AF'": "0x0000",
+          "BC'": "0x0000",
+          "DE'": "0x0000",
+          "HL'": "0x0000",
+          "IX": "0x8255",
+          "IY": "0x82af",
+          "SP": "0x808d",
+          "PC": "0x2b38",
+          "IR": "0x002a"
+        },
+        "instruction": {
+          "address": "2B38",
+          "bytes": "18FE",
+          "text": "jr   $2B38",
+          "symbol": {"available": false, "why": "no symbol table places this address"},
+          "delta": {"available": false, "why": "no symbol table places this address"}
+        },
+        "following": ["2B3A: 21 CC 0C ld   hl,$0CCC", "2B3D: 2B       dec  hl", "2B3E: 7C       ld   a,h", "2B3F: B5       or   l", "2B40: 20 FB    jr   nz,$2B3D", "2B42: C9       ret", "2B43: 3E FF    ld   a,$FF", "2B45: 32 7B 83 ld   ($837B),a", "2B48: CD 45 23 call $2345", "2B4B: CD 2B 12 call $122B", "2B4E: CD 93 09 call $0993", "2B51: 97       sub  a", "2B52: 32 01 94 ld   ($9401),a", "2B55: 32 00 94 ld   ($9400),a"],
+        "errorlog": "<volatile>",
+        "session": {
+          "alive": true,
+          "running": false,
+          "altered": true,
+          "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
+          "omitted": ["altering_writes", "console"],
+          "how": "<volatile>"
+        }
+      },
+      "frame_before": 314,
+      "frame_after": 314
+    }
+  ],
+  "steps_total": 1,
+  "truncated": false,
+  "ran_path": "<volatile>",
+  "replies_path": "<volatile>",
+  "stops": {
+    "stop_seq_first": 16,
+    "stop_seq_last": 16,
+    "surveyed": 1,
+    "by_cause": {"lua: one step": 1},
+    "unaccounted": 0
+  },
+  "steps_completed": 1,
+  "failed_at": {"available": false, "why": "no step failed"},
+  "held": 0,
+  "visible_cpu": ":maincpu",
+  "visible_cpu_kept": {"before": ":maincpu", "after": ":maincpu", "restored": false},
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": true,
+    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**27. `audio_record`**: OK flight sound: the flight's sound, 480960 samples at 48000 Hz, -20.2 dBFS peak
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "frames": 600,
+  "dest": "./tmp/demos/starfire/flight-sound.wav",
+  "seconds": 300
+}
+```
+
+```json
+{
+  "summary": "audio_record: 480960 samples at 48000 Hz x 1 at ./tmp/demos/starfire/flight-sound.wav",
+  "status": "ok",
+  "verdict": "ELAPSED",
+  "frame_before": 314,
+  "frame_after": 918,
+  "emulated_before_s": 5.265421,
+  "emulated_after_s": 15.361642,
+  "cycles": 25240552,
+  "polls": 605,
+  "lines_ahead": 0,
+  "thread_errors": 0,
+  "console_reruns": 0,
+  "path": "<volatile>",
+  "frames": 600,
+  "began": true,
+  "frame_begin": 314,
+  "recording_after": true,
+  "ended": true,
+  "bytes": 961964,
+  "channels": 1,
+  "sample_rate_hz": 48000,
+  "samples": 480960,
+  "emulated_s": 10.02936,
+  "sample_min": -3173,
+  "sample_max": 3204,
+  "frame_end": 913,
+  "cause": "the `gvblank` stop of the last frame asked",
+  "stop_seq": 17,
+  "pc": "0x00000066",
+  "cpu": ":maincpu",
+  "frame": 918,
+  "regs": {
+    "AF": "0x7620",
+    "BC": "0x0000",
+    "DE": "0x0003",
+    "HL": "0x0ddb",
+    "AF'": "0x0000",
+    "BC'": "0x0000",
+    "DE'": "0x0000",
+    "HL'": "0x0000",
+    "IX": "0x81a0",
+    "IY": "0x825b",
+    "SP": "0x8081",
+    "PC": "0x0066",
+    "IR": "0x000f"
+  },
+  "instruction": {
+    "address": "0066",
+    "bytes": "C36900",
+    "text": "jp   $0069",
+    "symbol": {"available": false, "why": "no symbol table places this address"},
+    "delta": {"available": false, "why": "no symbol table places this address"}
+  },
+  "following": ["0069: F5       push af", "006A: E5       push hl", "006B: D5       push de", "006C: 97       sub  a", "006D: 67       ld   h,a", "006E: 6F       ld   l,a", "006F: 39       add  hl,sp", "0070: 11 15 80 ld   de,$8015", "0073: ED 52    sbc  hl,de", "0075: B4       or   h", "0076: C2 00 00 jp   nz,$0000", "0079: B5       or   l", "007A: FA 00 00 jp   m,$0000", "007D: FE 78    cp   $78", "007F: F2 00 00 jp   p,$0000", "0082: 21 67 83 ld   hl,$8367", "0085: 34       inc  (hl)"],
+  "errorlog": "<volatile>",
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": true,
+    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**28. `read_memory`**: OK after the flight: credits 6
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "ref": "0x8299",
+  "length": 1
+}
+```
+
+```json
+{
+  "summary": "read_memory 0x8299: 1 byte at 0x00008299: 06",
+  "status": "ok",
+  "ref": "0x8299",
+  "addr": "0x00008299",
+  "length": 1,
+  "hex": "06",
+  "cpu": ":maincpu",
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": true,
+    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**29. `state_write`**: OK flight load again: state flight loaded and verified, frame 314
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "method": "load",
+  "name": "flight"
+}
+```
+
+```json
+{
+  "summary": "<volatile>",
+  "status": "ok",
+  "name": "flight",
+  "path": "./tmp/demos/starfire/starfire-states/sta/starfire/flight.sta",
+  "rom_check": "OK",
+  "verified": true,
+  "saved": {"frame": 314, "pc": "0x00002b38"},
+  "output": "State load attempted.  Please refer to window message popup for results.",
+  "mark": "<volatile>",
+  "cause": "stateload flight",
+  "stop_seq": 18,
+  "pc": "0x00002b38",
+  "cpu": ":maincpu",
+  "frame": 314,
+  "regs": {
+    "AF": "0xb5b3",
+    "BC": "0x00c9",
+    "DE": "0xdbb5",
+    "HL": "0x0038",
+    "AF'": "0x0000",
+    "BC'": "0x0000",
+    "DE'": "0x0000",
+    "HL'": "0x0000",
+    "IX": "0x8255",
+    "IY": "0x82af",
+    "SP": "0x808d",
+    "PC": "0x2b38",
+    "IR": "0x0029"
+  },
+  "instruction": {
+    "address": "2B38",
+    "bytes": "<volatile>",
+    "text": "jr   $2B38",
+    "symbol": {"available": false, "why": "no symbol table places this address"},
+    "delta": {"available": false, "why": "no symbol table places this address"}
+  },
+  "following": ["2B3A: 21 CC 0C ld   hl,$0CCC", "2B3D: 2B       dec  hl", "2B3E: 7C       ld   a,h", "2B3F: B5       or   l", "2B40: 20 FB    jr   nz,$2B3D", "2B42: C9       ret", "2B43: 3E FF    ld   a,$FF", "2B45: 32 7B 83 ld   ($837B),a", "2B48: CD 45 23 call $2345", "2B4B: CD 2B 12 call $122B", "2B4E: CD 93 09 call $0993", "2B51: 97       sub  a", "2B52: 32 01 94 ld   ($9401),a", "2B55: 32 00 94 ld   ($9400),a"],
+  "errorlog": "<volatile>",
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": true,
+    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**30. `input`**: OK press start: START, held four frames and released
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "port": ":SYSTEM",
+  "field": "1 Player Start",
+  "frames": 4,
+  "seconds": 300
+}
+```
+
+```json
+{
+  "summary": "input :SYSTEM '1 Player Start': held 4 frames, active True, released at frame 318",
+  "status": "ok",
+  "verdict": "ELAPSED",
+  "frame_before": 314,
+  "frame_after": 319,
+  "emulated_before_s": 5.265421,
+  "emulated_after_s": 5.349001,
+  "cycles": 208950,
+  "polls": 6,
+  "lines_ahead": 0,
+  "thread_errors": 0,
+  "console_reruns": 0,
+  "route": "ioport",
+  "port": ":SYSTEM",
+  "field": "1 Player Start",
+  "value": "0x00000001",
+  "frames": 4,
+  "name": "1 Player Start",
+  "player": 0,
+  "mask": "0x00000002",
+  "defvalue": "0x00000000",
+  "port_before": "0x000000f8",
+  "frame_set": 314,
+  "released": true,
+  "port_held": "0x000000fa",
+  "frame_released": 318,
+  "active": true,
+  "cause": "the `gvblank` stop of the last frame asked",
+  "stop_seq": 19,
+  "pc": "0x00000066",
+  "cpu": ":maincpu",
+  "frame": 319,
+  "regs": {
+    "AF": "0x5454",
+    "BC": "0x0a00",
+    "DE": "0x4001",
+    "HL": "0x8263",
+    "AF'": "0x0000",
+    "BC'": "0x0000",
+    "DE'": "0x0000",
+    "HL'": "0x0000",
+    "IX": "0x8179",
+    "IY": "0x82af",
+    "SP": "0x807d",
+    "PC": "0x0066",
+    "IR": "0x0012"
+  },
+  "instruction": {
+    "address": "0066",
+    "bytes": "C36900",
+    "text": "jp   $0069",
+    "symbol": {"available": false, "why": "no symbol table places this address"},
+    "delta": {"available": false, "why": "no symbol table places this address"}
+  },
+  "following": ["0069: F5       push af", "006A: E5       push hl", "006B: D5       push de", "006C: 97       sub  a", "006D: 67       ld   h,a", "006E: 6F       ld   l,a", "006F: 39       add  hl,sp", "0070: 11 15 80 ld   de,$8015", "0073: ED 52    sbc  hl,de", "0075: B4       or   h", "0076: C2 00 00 jp   nz,$0000", "0079: B5       or   l", "007A: FA 00 00 jp   m,$0000", "007D: FE 78    cp   $78", "007F: F2 00 00 jp   p,$0000", "0082: 21 67 83 ld   hl,$8367", "0085: 34       inc  (hl)"],
+  "errorlog": "<volatile>",
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": true,
+    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**31. `run_for`**: OK mission: the mission ran 420 frames, 17551374 cycles
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "frames": 420,
+  "seconds": 300
+}
+```
+
+```json
+{
+  "summary": "run_for 420 frames: ELAPSED, frame 319 to 739",
+  "status": "ok",
+  "verdict": "ELAPSED",
+  "frame_before": 319,
+  "frame_after": 739,
+  "emulated_before_s": 5.349001,
+  "emulated_after_s": 12.36955,
+  "cycles": 17551374,
+  "polls": 420,
+  "cause": "the `gvblank` stop of the last frame asked",
+  "stop_seq": 20,
+  "pc": "0x00000066",
+  "cpu": ":maincpu",
+  "frame": 739,
+  "regs": {
+    "AF": "0xf022",
+    "BC": "0xee71",
+    "DE": "0x0dec",
+    "HL": "0x9401",
+    "AF'": "0x0000",
+    "BC'": "0x0000",
+    "DE'": "0x0000",
+    "HL'": "0x0000",
+    "IX": "0x820d",
+    "IY": "0x825b",
+    "SP": "0x8083",
+    "PC": "0x0066",
+    "IR": "0x0066"
+  },
+  "instruction": {
+    "address": "0066",
+    "bytes": "C36900",
+    "text": "jp   $0069",
+    "symbol": {"available": false, "why": "no symbol table places this address"},
+    "delta": {"available": false, "why": "no symbol table places this address"}
+  },
+  "following": ["0069: F5       push af", "006A: E5       push hl", "006B: D5       push de", "006C: 97       sub  a", "006D: 67       ld   h,a", "006E: 6F       ld   l,a", "006F: 39       add  hl,sp", "0070: 11 15 80 ld   de,$8015", "0073: ED 52    sbc  hl,de", "0075: B4       or   h", "0076: C2 00 00 jp   nz,$0000", "0079: B5       or   l", "007A: FA 00 00 jp   m,$0000", "007D: FE 78    cp   $78", "007F: F2 00 00 jp   p,$0000", "0082: 21 67 83 ld   hl,$8367", "0085: 34       inc  (hl)"],
+  "errorlog": "<volatile>",
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": true,
+    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**32. `read_memory`**: OK fuel burning: FUEL 1465: the mission is burning it
 
 <details><summary>call and reply</summary>
 
@@ -1766,7 +2214,7 @@ Every call of the run with its reply, in order: 28 calls. `<volatile>` stands fo
 
 </details>
 
-**27. `screen_view`**: OK screen: the screen, 256x224
+**33. `screen_view`**: OK screen: the screen, 256x224
 
 <details><summary>call and reply</summary>
 
@@ -1780,13 +2228,13 @@ Every call of the run with its reply, in order: 28 calls. `<volatile>` stands fo
 
 ```json
 {
-  "summary": "screen_view render :screen frame 895 from colours; 512x448 PNG x2, inline",
+  "summary": "screen_view render :screen frame 739 from colours; 512x448 PNG x2, inline",
   "status": "ok",
   "mode": "render",
   "screen": ":screen",
   "width": 256,
   "height": 224,
-  "frame_screen": 895,
+  "frame_screen": 739,
   "palette": {"available": false, "why": "the screen is direct colour: no palette device draws it"},
   "entries": 0,
   "screen_indexed": false,
@@ -1805,27 +2253,27 @@ Every call of the run with its reply, in order: 28 calls. `<volatile>` stands fo
   "lines_ahead": 0,
   "thread_errors": 0,
   "console_reruns": 0,
-  "call": "MAME_MCP_LUA_END#10",
+  "call": "MAME_MCP_LUA_END#11",
   "pc_before": "0x00000066",
   "cause": "screen_view: one step",
-  "stop_seq": 17,
+  "stop_seq": 21,
   "pc": "0x00000069",
   "cpu": ":maincpu",
-  "frame": 895,
+  "frame": 739,
   "regs": {
-    "AF": "0x1842",
-    "BC": "0xf331",
-    "DE": "0x0dee",
-    "HL": "0xb331",
+    "AF": "0xf022",
+    "BC": "0xee71",
+    "DE": "0x0dec",
+    "HL": "0x9401",
     "AF'": "0x0000",
     "BC'": "0x0000",
     "DE'": "0x0000",
     "HL'": "0x0000",
-    "IX": "0x8237",
+    "IX": "0x820d",
     "IY": "0x825b",
-    "SP": "0x8085",
+    "SP": "0x8083",
     "PC": "0x0069",
-    "IR": "0x007c"
+    "IR": "0x0067"
   },
   "instruction": {
     "address": "0069",
@@ -1851,7 +2299,7 @@ Also attached: image/png.
 
 </details>
 
-**28. `close`**: OK close: closed: MAME quit on its own
+**34. `close`**: OK close: closed: MAME quit on its own
 
 <details><summary>call and reply</summary>
 

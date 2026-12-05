@@ -305,6 +305,8 @@ def debug(ses: gs.Session, scratch: Path, command: str) -> dict[str, Any]:
     st.add_note(reply, *notes)
     fields = {**reply, **narrowing.clip_text(output, scratch, "debug")}
     if refusal is None:
+        # MAME's console has no capture command (`wavwrite` and `aviwrite` are command-line
+        # options), so a line never names a capture file and the reply carries no `captures`.
         return menvelope.envelope(fields)
     # The console's own error refuses the argument in its words, keeping the whole answer.
     return menvelope.invalid("bad_argument", console.refusal_message(command, refusal), **fields,

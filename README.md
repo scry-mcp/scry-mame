@@ -13,14 +13,14 @@
 </p>
 
 <!-- demo-lead:begin lineup -->
-<p align="center"><a href="demos/lineup/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/lineup/screen.png"><img src="demos/lineup/loop.webp" alt="LineUp played on the arcade board: three shots, each from another column or colour"></picture></a></p>
-<p align="center"><em>LineUp on its arcade board, played through this server: each shot is one <code>input</code> call, by the names MAME gives the controls.</em></p>
+<p align="center"><a href="demos/lineup/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/lineup/screen.png"><img src="demos/lineup/loop.webp" alt="LineUp&#x27;s two wells, both players clearing the last blocks of LEVEL 1 and then working LEVEL 2"></picture></a></p>
+<p align="center"><em>On LineUp's arcade board: two players each read their own well from the block table, fire at their lowest block, and clear the first level.</em></p>
 
 <table align="center">
-<tr><th align="left">You ask</th><td>A coin is in. Read the game's <code>Credits</code> variable by its name.</td></tr>
-<tr><th align="left">Your client calls</th><td><code>read_memory(ref="Credits", length=2)</code></td></tr>
-<tr><th align="left">SCRY answers</th><td><code>{"ref": "Credits", "hex": "0300"}</code></td></tr>
-<tr><th align="left">Your client learns</th><td>Credits holds 3</td></tr>
+<tr><th align="left">You ask</th><td>Play a perfect two-player game: each reads its own well from the block table, fires at its lowest block, and the two play differently.</td></tr>
+<tr><th align="left">Your client calls</th><td><code>read_memory(ref="Player1_Blocks_Tbl", length=132)</code></td></tr>
+<tr><th align="left">SCRY answers</th><td><code>{"ref": "Player1_Blocks_Tbl", "addr": "0x00008490", "length": 132}</code></td></tr>
+<tr><th align="left">Your client learns</th><td>The well is eleven rows of six cells, 132 bytes, as the game keeps it.</td></tr>
 </table>
 <!-- demo-lead:end lineup -->
 
@@ -209,249 +209,28 @@ instruction, and `screen_view`, which returns the picture.
 ## See it run
 
 Each demo is a `demo.py` that makes the calls a model would and checks every answer. Each
-picture is the screen that run ended on, linked to its guide, where it moves.
+picture is the screen that run ended on, linked to its guide, where the demo moves and has the
+steps.
 
 <p align="center">
   <a href="demos/starfire/"><img src="demos/starfire/screen.png" alt="Star Fire flying a mission" width="171" height="150"></a>
   <a href="demos/gridlee/"><img src="demos/gridlee/screen.png" alt="Gridlee in play" width="160" height="150"></a>
-  <a href="demos/speedf/"><img src="demos/speedf/screen.png" alt="Speed Fight's arena" width="240" height="150"></a>
+  <a href="demos/speedf/"><img src="demos/speedf/screen.png" alt="Speed Fight's attract match, the alien's blue bat turned into the striker's green one" width="240" height="150"></a>
+  <a href="demos/tekken/"><img src="demos/tekken/screen.png" alt="Tekken's Kazuya landing the one jab that ends the round, the game's own REPLAY on screen" width="200" height="150"></a>
 </p>
 
 - [`demos/starfire/`](demos/starfire/): Exidy's *Star Fire*, a free ROM, from a cold start to
   the instruction that counts its coins.
-- [`demos/gridlee/`](demos/gridlee/): Videa's *Gridlee*, a free ROM, whose credits turn out to
-  live in two bytes, in binary and in BCD.
+- [`demos/gridlee/`](demos/gridlee/): Videa's *Gridlee*, a free ROM, played by the trackball the
+  server drives, walking the character onto the bouncing ball's shadow.
 - [`demos/lineup/`](demos/lineup/): the arcade *LineUp*, from the game's own ROM set, played by
-  its own routine and variable names.
+  its own routine and variable names, with two players' wells read from the block tables and
+  played to the end of the first level.
 - [`demos/speedf/`](demos/speedf/): the arcade *Speed Fight*, from a copy of the game,
-  started from a file in its `.scry/` folder.
-
-These are steps of the two demos on free ROMs, written here by the demos themselves from their
-last run. Each step follows the ones before it in its demo, whose guide has the whole prompt.
-
-### Star Fire
-
-<!-- demo-flow:begin starfire -->
-#### 1. Find a variable nobody named
-
-Ask:
-
-> Three coins are in. Keep only the bytes of the scan that hold 3 now.
-
-Call:
-
-```text
-scan(method="filter", operator="=", value=3)
-```
-
-Reply, 3 of 12 fields:
-
-```json
-{
-  "summary": "scan filter: = 0x03, 1 left",
-  "hits_total": 1,
-  "hits": [
-    {"addr": "0x00008299", "value": "0x03"}
-  ]
-}
-```
-
-One byte followed the coins from 1 to 3, so `0x8299` is the credits. "1 left" counts the bytes still in the scan.
-
-#### 2. Catch the instruction that writes it
-
-Ask:
-
-> With a change watch on `0x8299`, drop a fourth coin and tell me what wrote it.
-
-Call:
-
-```text
-input(port=":SYSTEM", field="Coin 1", frames=4, seconds=300)
-```
-
-Reply, 3 of 42 fields:
-
-```json
-{
-  "summary": "input :SYSTEM 'Coin 1': still HELD from frame 284, releases at 288",
-  "verdict": "OTHER_STOP",
-  "cause": "watch 0x8299: 0x00008299 written by pc 0x00001e48"
-}
-```
-
-`OTHER_STOP` means the watch stopped the machine while the coin was still held. `cause` names the byte and the instruction that wrote it, at `0x1e48`.
-
-#### 3. Read how the program got there
-
-Ask:
-
-> Show me the last eight instructions the CPU ran before that stop.
-
-Call:
-
-```text
-history(limit=8)
-```
-
-Reply, 1 of 6 fields:
-
-```json
-{
-  "lines": [
-    "1E3E: inc  (hl)",
-    "1E3F: ld   a,(hl)",
-    "1E40: cpl",
-    "1E41: and  $03",
-    "1E43: jr   z,$1E04",
-    "1E45: ld   hl,$8299",
-    "1E48: inc  (hl)",
-    "1E49: ld   hl,$82AF"
-  ]
-}
-```
-
-`history` lists what the CPU ran up to the stop, oldest first. `inc (hl)` at `1E48` is the write the watch caught, and the line after it is where the game stopped.
-
-#### 4. Go back to before the coin
-
-Ask:
-
-> Load the state you saved at four credits.
-
-Call:
-
-```text
-state_write(method="load", name="four_credits")
-```
-
-Reply, 2 of 19 fields:
-
-```json
-{
-  "summary": "state_write load: four-credits, rom_check OK, verified True,…",
-  "verified": true
-}
-```
-
-`verified` is true: the server read the machine back after the load, and it is the saved one. The fifth coin is undone.
-<!-- demo-flow:end starfire -->
-
-### Gridlee
-
-<!-- demo-flow:begin gridlee -->
-#### 1. Narrow a scan with each coin
-
-Ask:
-
-> Three coins are in. Keep only the bytes of the scan that hold 3 now.
-
-Call:
-
-```text
-scan(method="filter", operator="=", value=3)
-```
-
-Reply, 3 of 13 fields:
-
-```json
-{
-  "summary": "scan filter: = 0x03, 3 left",
-  "hits_total": 3,
-  "hits": [
-    {"addr": "0x000003ee", "value": "0x03"},
-    {"addr": "0x0000042b", "value": "0x03"},
-    {"addr": "0x0000042c", "value": "0x03"}
-  ]
-}
-```
-
-Three bytes hold 3, and a scan cannot say which is the credits. "3 left" counts the bytes still in the scan; the watches of the next step tell them apart.
-
-#### 2. Let a watch name the writer
-
-Ask:
-
-> Change watches are on `0x42b` and `0x42c` and a fourth coin is in. Run half a second and tell me what stopped it.
-
-Call:
-
-```text
-run_for(milliseconds=500, seconds=300)
-```
-
-Reply, 3 of 23 fields:
-
-```json
-{
-  "summary": "run_for 500 ms: OTHER_STOP, frame 672 to 673",
-  "verdict": "OTHER_STOP",
-  "cause": "watch 0x42b: 0x0000042b written by pc 0x0000b583"
-}
-```
-
-`OTHER_STOP` means a watch stopped the run before its half second ended. `cause` names the byte and the instruction that wrote it.
-
-#### 3. Read the routine it stopped in
-
-Ask:
-
-> Disassemble 12 bytes from `0xb583`, where the first watch stopped.
-
-Call:
-
-```text
-disassemble(ref="0xb583", length=12)
-```
-
-Reply, 2 of 13 fields:
-
-```json
-{
-  "summary": "disassemble 0xb583 (maincpu): 5 lines at 0x0000b583 (maincpu)",
-  "lines": [
-    "B583: 7C 04 2B INC    $042B",
-    "B586: 86 01    LDA    #$01",
-    "B588: BB 04 2C ADDA   $042C",
-    "B58B: 19       DAA",
-    "B58C: B7 04 2C STA    $042C"
-  ]
-}
-```
-
-The coin routine increments `$042B`, then adds one to `$042C` in BCD (`ADDA`, `DAA`, `STA`). The game keeps its credits twice, in binary and in BCD.
-
-#### 4. See what ran before a stop
-
-Ask:
-
-> START was pressed and a watch stopped it. Show me the last eight instructions.
-
-Call:
-
-```text
-history(limit=8)
-```
-
-Reply, 1 of 7 fields:
-
-```json
-{
-  "lines": [
-    "D68B: BPL    $D688",
-    "D68D: RTS",
-    "C5AD: JSR    $D676",
-    "D676: DEC    $042B",
-    "D679: LDA    #$99",
-    "D67B: ADDA   $042C",
-    "D67E: DAA",
-    "D67F: STA    $042C"
-  ]
-}
-```
-
-`history` lists what the CPU ran up to the stop, oldest first. START takes a credit from both counters: `DEC $042B`, then the BCD one by adding 99.
-<!-- demo-flow:end gridlee -->
+  started from a file in its `.scry/` folder, with player 1's bat sprite rewritten in the
+  game's own state while the attract match plays.
+- [`demos/tekken/`](demos/tekken/): Namco's *Tekken*, from the game's own ROM sets, with player
+  1 untouchable and one jab ending the round.
 
 ## Set up SCRY in your own project
 

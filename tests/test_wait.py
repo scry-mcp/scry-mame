@@ -9,13 +9,25 @@ from pathlib import Path
 from typing import Any, cast
 
 import pytest
+from scry_core import reply_schema
 
+import scry_mame.server  # noqa: F401  (declares each tool's reply model to `reply_schema`)
 from scry_mame import advance, wait
 from scry_mame import gdb_session as gs
 from scry_mame import state as mstate
 
 NO_SESSION = cast(gs.Session, None)
 DEADLINE_OK = {"status": "ok", "verdict": "ELAPSED", "frame_after": 1, "stop_seq": 1}
+#: What `advance.clock_before` reports at a stop the wait never moves.
+CLOCK = {"cycles": 0, "frame_before": 7, "frame_after": 7, "emulated_before_s": 1.5,
+         "emulated_after_s": 1.5}
+SESSION = {"alive": True, "running": False, "altered": False}
+
+
+@pytest.fixture(autouse=True)
+def _stopped_clocks(monkeypatch: pytest.MonkeyPatch) -> None:
+    """`advance.clock_before` as a stopped machine answers it: the same reading twice."""
+    monkeypatch.setattr(advance, "clock_before", lambda ses: lambda: dict(CLOCK))
 
 
 def _raises(code: str, call: Any) -> str:
@@ -93,6 +105,40 @@ def test_a_palette_already_black_answers_at_once_and_the_machine_is_not_stepped(
     assert r["status"] == "ok", r
 
 
+def test_the_already_true_reply_carries_the_stops_clocks_its_model_requires(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    """A wait answered before a poll has no stop reply to inherit the stop's fields from, and
+    the model requires them of every `ok` reply: they are read at the stop."""
+    _steps(monkeypatch)
+    _palette(monkeypatch, [["#000000"] * 256])
+    r = wait.screen_wait(NO_SESSION, Path("."), "", "", "black", 0, 30)
+    assert r["already"] is True and r["polls"] == 0, r
+    reply_schema.check("screen_wait", {"summary": "s", **r, "session": SESSION})
+    assert {k: r[k] for k in CLOCK} == CLOCK, r
+
+
+class NoTime:
+    """`time` whose second reading is past the bound, so no poll is ever asked for."""
+
+    def __init__(self, jump_to: float) -> None:
+        self.jump_to, self.readings = jump_to, 0
+
+    def monotonic(self) -> float:
+        self.readings += 1
+        return 0.0 if self.readings == 1 else self.jump_to
+
+
+def test_a_bound_that_runs_out_before_any_poll_still_carries_the_stops_clocks(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    _steps(monkeypatch)
+    _palette(monkeypatch, [["#101010"] * 256])
+    monkeypatch.setattr(wait, "time", NoTime(jump_to=1000.0))
+    r = wait.screen_wait(NO_SESSION, Path("."), "", "", "black", 0, 5)
+    assert (r["verdict"], r["polls"]) == ("TIMEOUT", 0), r
+    reply_schema.check("screen_wait", {"summary": "s", **r, "session": SESSION})
+    assert {k: r[k] for k in CLOCK} == CLOCK, r
+
+
 def test_one_poll_after_the_opening_read_finds_it_and_counts_its_frames(
         monkeypatch: pytest.MonkeyPatch) -> None:
     asked = _steps(monkeypatch)
@@ -164,6 +210,8 @@ def test_a_poll_the_bound_cuts_is_stopped_and_the_wait_answers_its_bound(
     assert r["verdict"] == "TIMEOUT", r
     assert asked == ["stop"], "the machine is brought to rest before the reply"
     assert "the bound cut its last poll" in r["note"], r
+    reply_schema.check("screen_wait", {"summary": "s", **r, "session": SESSION})
+    assert {k: r[k] for k in CLOCK} == CLOCK, r
 
 
 def test_a_machine_that_cannot_be_stopped_keeps_the_runs_own_refusal(

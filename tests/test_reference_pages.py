@@ -74,3 +74,26 @@ def test_words_typed_where_the_count_could_miss_them_are_counted() -> None:
     under_a_second_marker = text.replace(begin, f"{begin}typed -->\n{typed}\n{begin}", 1)
     with pytest.raises(AssertionError, match="2 lead blocks begin and 1 ends"):
         words_above_install(under_a_second_marker)
+
+
+def test_the_front_door_leaves_each_demo_s_steps_to_its_guide() -> None:
+    text = README.read_text(encoding="utf-8")
+    assert "<!-- demo-flow:" not in text, "the front door repeats the steps a guide holds"
+    for heading in ("### Star Fire", "### Gridlee", "### Tekken"):
+        assert heading not in text, f"the front door repeats the steps under {heading!r}"
+    assert "where the demo moves and has the steps" in re.sub(r"\s+", " ", text)
+
+
+def test_the_front_door_links_every_demo_and_shows_its_still() -> None:
+    text = README.read_text(encoding="utf-8")
+    lead = re.search(r"<!-- demo-lead:begin (\w+) -->", text)
+    assert lead is not None, "the front door has no generated lead block"
+    guides = sorted((ROOT / "demos").glob("*/README.md"))
+    assert guides, "no demo guide was found"
+    for guide in guides:
+        name = guide.parent.name
+        assert f"- [`demos/{name}/`](demos/{name}/)" in text, f"the list links no {name} demo"
+        if name != lead.group(1):
+            assert f'<a href="demos/{name}/"><img src="demos/{name}/screen.png"' in text, \
+                f"the grid shows no {name} still"
+    assert len(text.encode("utf-8")) < 16 * 1024, "the front door is past its 16 KB limit"

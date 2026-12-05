@@ -4,6 +4,8 @@ What a client of the server notices.
 
 ## Unreleased
 
+- `screen_wait` answers an already-true screen, or a bound that expires before its first poll,
+  with the stop's clocks, so a typed client accepts the reply.
 - Pins scry-core 0.127.2: a start profile's null or empty value is no longer one
   it supplies, so a server's own defaults and a profile cannot both claim one argument.
 - `history` lists only the instructions a cpu retired: after a `step`, the last line is the

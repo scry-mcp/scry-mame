@@ -1,18 +1,32 @@
-# Star Fire: find where the game counts its coins
+# Star Fire: flying the mission from the MCP
 
 <!-- demo-motion:begin -->
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="screen.png"><img src="loop.webp" alt="Star Fire counting a coin, going back to a saved state, then flying a mission"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="screen.png"><img src="loop.webp" alt="Star Fire taking two coins, starting a mission and firing, its fuel gauge burning"></picture></p>
 
-1. `input` drops a fifth coin: the screen redraws and FUEL reads 1800.
-2. `state_write` loads the state saved at four coins, and FUEL is back at 1500.
-3. `input` presses START: the mission begins and its first enemy closes in.
+1. Two coins drop in and START begins the mission.
+2. The ship flies over the starfield, its fuel burning.
+3. Fire sends the laser out and the enemies answer.
+4. The mission goes on, the fuel reserve falling.
 
-<!-- moments-ms: 1504,2507,2992 -->
+<!-- moments-ms: 2507,2507,2507,2507 -->
 <!-- demo-motion:end -->
+
+<!-- demo-lead:begin starfire -->
+<table align="center">
+<tr><th align="left">You ask</th><td>Drop a coin and send the ship into the mission.</td></tr>
+<tr><th align="left">SCRY</th><td>It drops a coin, starts the mission and flies the ship itself, firing at the enemies while the fuel burns.</td></tr>
+</table>
+<!-- demo-lead:end starfire -->
 
 Exidy's *Star Fire* (1979) is a space shooter on a Z80. This demo drops coins into it and finds
 the byte that counts them with a value scan. A watch then stops the game on the instruction
-that writes that byte, a saved state takes a coin back, and START begins a mission.
+that writes that byte, and a saved state takes a coin back. Its clip is one continuous flight,
+recorded from a single state with the board's own sound: two coins, START, and the mission they
+begin, the laser firing while the fuel gauge burns.
+
+Star Fire's sound is emulated from its circuit diagram, and this MAME mixes that netlist well
+below full scale. The clip raises the recording's gain to a level a person hears; the samples
+are the board's own, and the run prints the level it recorded.
 
 ## The ROM
 
@@ -40,8 +54,9 @@ does not take your keyboard; `--watch` brings it in front, for when you want to 
 - `--watch` shows the run: the window comes in front and takes your keyboard until the run ends.
 - `--transcript PATH` moves the whole transcript; the run's other files go beside it.
 - `--update-readme` rewrites this page's generated parts, `TRANSCRIPT.md`, `screen.png`,
-  `loop.webp` and the README's example calls, from a run where every step passed. It needs
-  ffmpeg and `img2webp` on your `PATH`.
+  `loop.webp`, `loop.webm` (the same cuts with the flight's sound) and the README's example
+  calls, from a run where every step passed. It needs ffmpeg with VP9 and Opus, and `img2webp`,
+  on your `PATH`.
 
 Exit codes: 0 every step passed, 1 a step failed, 2 a usage error, 3 nothing was demonstrated.
 That last one is a missing ROM, a relative path or a server that did not start.
@@ -259,19 +274,19 @@ Reply, 1 of 6 fields:
 ```json
 {
   "lines": [
+    "1E3B: ld   hl,$8298",
     "1E3E: inc  (hl)",
     "1E3F: ld   a,(hl)",
     "1E40: cpl",
     "1E41: and  $03",
     "1E43: jr   z,$1E04",
     "1E45: ld   hl,$8299",
-    "1E48: inc  (hl)",
-    "1E49: ld   hl,$82AF"
+    "1E48: inc  (hl)"
   ]
 }
 ```
 
-`history` lists what the CPU ran up to the stop, oldest first. `inc (hl)` at `1E48` is the write the watch caught, and the line after it is where the game stopped.
+`history` lists what the CPU ran up to the stop, oldest first. `inc (hl)` at `1E48` is the write the watch caught, and the trail ends there: it is the last instruction the game ran before the watch stopped it.
 
 <details><summary>The whole reply</summary>
 
@@ -280,7 +295,7 @@ Reply, 1 of 6 fields:
   "summary": "history: 8 instructions of 8 asked",
   "status": "ok",
   "asked": 8,
-  "lines": ["1E3E: inc  (hl)", "1E3F: ld   a,(hl)", "1E40: cpl", "1E41: and  $03", "1E43: jr   z,$1E04", "1E45: ld   hl,$8299", "1E48: inc  (hl)", "1E49: ld   hl,$82AF"],
+  "lines": ["1E3B: ld   hl,$8298", "1E3E: inc  (hl)", "1E3F: ld   a,(hl)", "1E40: cpl", "1E41: and  $03", "1E43: jr   z,$1E04", "1E45: ld   hl,$8299", "1E48: inc  (hl)"],
   "cpu": ":maincpu",
   "session": {
     "alive": true,
@@ -331,7 +346,7 @@ Reply, 2 of 19 fields:
   "output": "State load attempted.  Please refer to window message popup for results.",
   "mark": "<volatile>",
   "cause": "stateload four-credits",
-  "stop_seq": 13,
+  "stop_seq": 12,
   "pc": "0x00002b38",
   "cpu": ":maincpu",
   "frame": 314,
@@ -384,11 +399,14 @@ Reply, 2 of 19 fields:
 5. Tell me which instruction wrote it, disassemble 16 bytes from `0x1e40`, and show the last
    8 instructions and the registers.
 6. Run half a second so the coin releases, clear the watch, read the credits and save a state.
-7. Drop a fifth coin, record 90 frames to an AVI and read the credits.
-8. Load the state, record 60 frames and read the credits again.
-9. Read the four digits of the fuel gauge at `0x82ab`, press `1 Player Start` for four frames
-   and record 420 frames of the mission.
-10. Read the fuel again, take a picture and close.
+7. Drop a fifth coin and read the credits: 5.
+8. Load the state, read the credits again (4), and read the four digits of the fuel gauge at
+   `0x82ab`: 1500.
+9. Save the flight state, arm two coins and START as one schedule of the game's own frames,
+   and record 600 frames of one continuous flight; read the credits: 6.
+10. Load the flight state, arm the same schedule and record the same stretch's sound; load
+    the state once more, press `1 Player Start` for four frames, run 420 frames of the
+    mission, read the fuel gauge (it has burned), take a picture and close.
 
 </details>
 
@@ -401,11 +419,11 @@ Reply, 2 of 19 fields:
 | [Scan](../../docs/reference/scan.md) | `scan` |
 | [Breakpoints](../../docs/reference/breakpoints.md) | `watch_add`, `declaration_clear` |
 | [Read](../../docs/reference/read.md) | `read_memory`, `disassemble`, `history`, `registers` |
-| [Lua](../../docs/reference/lua.md) | `input` |
+| [Lua](../../docs/reference/lua.md) | `lua`, `input` |
 | [Sequences](../../docs/reference/sequences.md) | `perform` |
 | [States](../../docs/reference/states.md) | `state_write` |
 | [Screen](../../docs/reference/screen.md) | `screen_view` |
-| [Captures](../../docs/reference/captures.md) | `record` |
+| [Captures](../../docs/reference/captures.md) | `record`, `audio_record` |
 
 Each group is a page of the reference. Four of the names need a word:
 

@@ -1,0 +1,74 @@
+{
+ "format": "scry-screen-map/1",
+ "application": "tekken",
+ "mode": "verified",
+ "screens": [
+  {
+   "name": "title",
+   "kind": "pixel",
+   "size": [
+    512,
+    240
+   ],
+   "match": [
+    {
+     "crop": [
+      120,
+      168,
+      270,
+      14
+     ],
+     "signature": "08ef2f049fa202a9"
+    },
+    {
+     "crop": [
+      115,
+      135,
+      280,
+      25
+     ],
+     "signature": "7d1c7f8e0e50b46a"
+    }
+   ],
+   "controls": []
+  },
+  {
+   "name": "select",
+   "kind": "pixel",
+   "size": [
+    512,
+    240
+   ],
+   "match": [
+    {
+     "crop": [
+      55,
+      8,
+      400,
+      20
+     ],
+     "signature": "011ccdb42e55f012"
+    },
+    {
+     "crop": [
+      60,
+      172,
+      130,
+      20
+     ],
+     "signature": "1d46820702ca03fa"
+    },
+    {
+     "crop": [
+      330,
+      172,
+      160,
+      20
+     ],
+     "signature": "fbcc76c22c765513"
+    }
+   ],
+   "controls": []
+  }
+ ]
+}

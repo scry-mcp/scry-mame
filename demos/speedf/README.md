@@ -1,17 +1,33 @@
-# Speed Fight: the board starts from a file in the game's `.scry/` folder
+# Speed Fight: a new bat in the middle of a match
 
 <!-- demo-motion:begin -->
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="screen.png"><img src="loop.webp" alt="Speed Fight&#x27;s attract demo playing on the arcade board"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="screen.png"><img src="loop.webp" alt="Speed Fight&#x27;s match playing, player 1&#x27;s bat turning from the alien&#x27;s blue to the striker&#x27;s grey with its palette"></picture></p>
 
-1. `run_to` stopped where the attract demo starts, and `record` films it.
+1. The match begins on the court, the alien's bat at the bottom.
+2. SCRY gives player 1 the striker's bat and its colours mid-rally.
+3. The rally goes on over the new grey bat as the music plays.
+4. The match plays on with the striker's bat as both power bars fill.
 
-<!-- moments-ms: 2600 -->
+<!-- moments-ms: 2000,2000,2000,2000 -->
 <!-- demo-motion:end -->
 
+<!-- demo-lead:begin speedf -->
+<table align="center">
+<tr><th align="left">You ask</th><td>Give player 1 the striker's bat in the middle of a match.</td></tr>
+<tr><th align="left">SCRY</th><td>It swaps player 1's bat for the striker's in the middle of the rally, colours and all, and the match carries on without a hitch.</td></tr>
+</table>
+<!-- demo-lead:end speedf -->
+
 *Speed Fight* (Eco-Games / GAMART, 1994) ran on the same NEC V30 arcade board as *LineUp*.
-This demo starts it from a start profile, a saved set of `start` arguments kept in the
-game's `.scry/start/speedf.json`. Then it runs to the routine that begins the
-attract demo and reads two variables by name.
+This demo starts it from a start profile, a saved set of `start` arguments kept in the game's
+`.scry/start/speedf.json`. It then drops a coin and takes START through the fighter select into
+a real match, so the film plays the game's in-game music and not the attract cycle's. While the
+match runs, SCRY gives player 1 the striker's bat in the game's own state and writes the
+striker's 32 bat colours where the game keeps player 1's bat palette, so the new sprite is
+drawn in its own colours, with no stop while the match runs. The film is one continuous
+recording of the match. Its sound is the film's own 480 frames: when the film ends, the saved
+match is loaded back, the same rewrite is armed again, and the mixer records that same stretch
+of the board.
 
 ## The program
 
@@ -36,9 +52,9 @@ does not take your keyboard; `--watch` brings it in front, for when you want to 
 - `--display N` opens the window on that display. Left out, it opens on the main one.
 - `--watch` shows the run: the window comes in front and takes your keyboard until the run ends.
 - `--transcript PATH` moves the whole transcript; the run's other files go beside it.
-- `--update-readme` rewrites this page's generated parts, `TRANSCRIPT.md`, `screen.png` and
-  `loop.webp`, from a run where every step passed. It needs ffmpeg and `img2webp` on your
-  `PATH`.
+- `--update-readme` rewrites this page's generated parts, `TRANSCRIPT.md`, `screen.png`,
+  `loop.webp` and, when the demo carries sound, `loop.webm` beside it, from a run where every
+  step passed. It needs ffmpeg and `img2webp` on your `PATH`.
 
 Exit codes: 0 every step passed, 1 a step failed, 2 a usage error, 3 nothing was demonstrated.
 That last one is a copy without its start profile or its build, a relative path or a
@@ -50,158 +66,77 @@ server that did not start.
 game. Each of these is a step of the demo, in the order the demo makes them.
 
 <!-- demo-transcript:begin -->
-### 1. Start from the game's own start profile
+### 1. Start a match on the alien
 
 Ask:
 
-> Start Speed Fight from the start profile in its `.scry/start/` folder.
+> The coin is in. Press START and take it into a one-player match.
 
 Call:
 
 ```text
-start(shared=true, background=true, display="<host>", profile="<host>", inipath="<host>",
-    state_dir="<host>")
+input(port=":P1_P2", field="1 Player Start", frames=30, seconds=300)
 ```
 
-Reply, 3 of 38 fields:
+Reply, 3 of 37 fields:
 
 ```json
 {
-  "rom_check": "OK",
-  "symbols_total": 225,
-  "kept": "1 saved for `promote`"
+  "summary": "input :P1_P2 '1 Player Start': held 30 frames, active True, released at frame 1048",
+  "verdict": "ELAPSED",
+  "released": true
 }
 ```
 
-A start profile is a saved set of `start` arguments; the call adds only this run's own. `rom_check` says the ROM in memory is the build's, `symbols_total` counts its map's names, and `kept` that a candidate was saved.
+START is held for half a second: a four-frame press at the same moment was missed and this one was taken. `ELAPSED` and `released` are the press and its lift.
 
 <details><summary>The whole reply</summary>
 
 ```json
 {
-  "summary": "<volatile>",
+  "summary": "input :P1_P2 '1 Player Start': held 30 frames, active True, released at frame 1048",
   "status": "ok",
-  "system": "speedf",
-  "binary": "<volatile>",
-  "binary_origin": "<volatile>",
-  "version": "0.289 (unknown)",
-  "pid": "<volatile>",
-  "stub_port": "<volatile>",
-  "scratch_dir": "<volatile>",
-  "state_dir": "./tmp/demos/speedf/speedf-states",
-  "cfg": {"available": false, "why": "no cfg was given, so MAME runs on its defaults"},
-  "debugger": {
-    "attached": "gdbstub",
-    "note": "MAME runs with -debug under this stub. A capture taken at one of this session's stops can land a frame away from an autoboot golden taken by a frame notifier at the same count, in a scene that changes every frame: compare a live capture with a live golden"
-  },
-  "errorlog_path": "<volatile>",
-  "stdout_path": "<volatile>",
-  "rom_check": "OK",
-  "symbols_total": 225,
-  "symbols_format": "tsv",
-  "symbols_by_class": {"CODE": 167, "DATA": 58},
-  "symbols_by_cpu": {":maincpu": 225},
-  "registers": ["EAX", "ECX", "EDX", "EBX", "ESP", "EBP", "ESI", "EDI", "EIP", "EFLAGS", "CS", "SS", "DS", "ES", "FS", "GS", "ST0", "ST1", "ST2", "ST3", "ST4", "ST5", "ST6", "ST7", "FCTRL", "FSTAT", "FTAG", "FISEG", "FIOFF", "FOSEG", "FOOFF", "FOP"],
-  "pc": "0x000ffff0",
-  "frame": 0,
-  "frame_symbol": "frame",
-  "view": "native",
-  "views": ["Screen 0 Standard (4:3)", "Screen 0 Pixel Aspect (8:5)", "Cocktail"],
-  "background": true,
-  "flags": "<volatile>",
-  "boot_lua_path": "<volatile>",
-  "presence": true,
-  "overlay": {
-    "layers": ["edge", "record"],
-    "lacking": {"pointer": "MAME has no pointer to draw: its inputs are port fields, not a mouse"},
-    "notes": {
-      "record": "a stopped machine is not repainted to animate, so the mark stays lit and does not blink"
-    }
-  },
-  "machine": {"cpus": 1, "spaces": 2, "address_map": 16, "regions": 2, "shares": 0, "screens": 1, "rom_files": 3},
-  "declarations": {
-    "persistent": true,
-    "path": "./tmp/demos/speedf/speedf-states/declarations.json",
-    "key": "<volatile>",
-    "held": 0,
-    "fingerprint": "e08811564190b354",
-    "rearm": {"rearmed": [], "stale": [], "unresolved": [], "unarmable": [], "evaluated": []},
-    "comments": {"rearmed": [], "stale": [], "unresolved": [], "unarmable": []}
-  },
-  "recommended_release": "0.289",
-  "window": "<volatile>",
-  "kept": "1 saved for `promote`",
-  "profile": {
-    "name": "<volatile>",
-    "file": "<volatile>",
-    "supplied": ["bases", "binary", "boot_seconds", "reference_addr", "reference_base", "reference_rom", "rompath", "symbols", "system"]
-  },
-  "names": [
-    {"field": "pc", "number": "0x000ffff0", "kind": "symbol", "name": "<volatile>", "delta": 9887}
-  ],
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "altering_writes": 0,
-    "console": {"thread_errors": 0, "reruns": 0, "lost": 0}
-  }
-}
-```
-
-</details>
-
-### 2. Run to a routine by its name
-
-Ask:
-
-> Run the game until its attract demo starts, at `startdemo`, counting the video interrupt on the way.
-
-Call:
-
-```text
-run_to(ref="startdemo", control="new_irq_video", seconds=300)
-```
-
-Reply, 3 of 15 fields:
-
-```json
-{
-  "summary": "run_to startdemo: TARGET, control counted 920",
-  "verdict": "TARGET",
-  "control_hits": 920
-}
-```
-
-`TARGET` means the run stopped at `startdemo`. `control_hits` counts the video interrupt meanwhile, so a run that never arrived would still say the game was running.
-
-<details><summary>The whole reply</summary>
-
-```json
-{
-  "summary": "run_to startdemo: TARGET, control counted 920",
-  "status": "ok",
-  "verdict": "TARGET",
-  "control_hits": 920,
-  "controls": [
-    {"ref": "new_irq_video", "cpu": ":maincpu", "hits_in_run": 920}
-  ],
-  "cause": "target startdemo",
-  "stop_seq": 2,
-  "pc": "0x000f5e2f",
+  "verdict": "ELAPSED",
+  "frame_before": 1018,
+  "frame_after": 1049,
+  "emulated_before_s": 16.966669,
+  "emulated_after_s": 17.483336,
+  "cycles": 4133336,
+  "polls": 31,
+  "lines_ahead": 0,
+  "thread_errors": 0,
+  "console_reruns": 0,
+  "route": "ioport",
+  "port": ":P1_P2",
+  "field": "1 Player Start",
+  "value": "0x00000001",
+  "frames": 30,
+  "name": "<volatile>",
+  "player": 0,
+  "mask": "0x00000080",
+  "defvalue": "0x00000080",
+  "port_before": "0x0000ffff",
+  "frame_set": 1018,
+  "released": true,
+  "port_held": "0x0000ff7f",
+  "frame_released": 1048,
+  "active": true,
+  "cause": "the `gvblank` stop of the last frame asked",
+  "stop_seq": 5,
+  "pc": "0x000f5bc0",
   "cpu": ":maincpu",
-  "frame": 923,
+  "frame": 1049,
   "regs": {
-    "EAX": "0x0000",
+    "EAX": "0x0421",
     "ECX": "0x0000",
-    "EDX": "0x0000",
-    "EBX": "0x0421",
-    "ESP": "0xbfce",
-    "EBP": "0x0037",
-    "ESI": "0x300f",
+    "EDX": "0x0002",
+    "EBX": "0x0c63",
+    "ESP": "0xbfc8",
+    "EBP": "0x0031",
+    "ESI": "0xc910",
     "EDI": "0xb00f",
-    "EIP": "0x000f5e2f",
-    "EFLAGS": "0xf047",
+    "EIP": "0x000f5bc0",
+    "EFLAGS": "0xf046",
     "CS": "0xed00",
     "SS": "0x0040",
     "DS": "0x0040",
@@ -225,8 +160,8 @@ Reply, 3 of 15 fields:
     "FOOFF": "0x00000000",
     "FOP": "0x00000000"
   },
-  "instruction": {"address": "F5E2F", "bytes": "06", "text": "push    ds1", "symbol": "startdemo", "delta": 0},
-  "following": ["F5E30: 1E             push    ds0", "F5E31: 1E             push    ds0", "F5E32: 07             pop     ds1", "F5E33: 0E             push    ps", "F5E34: 1F             pop     ds0", "F5E35: 8B D8          mov     bw,aw", "F5E37: D1 E3          shl     bw,1", "F5E39: D1 E3          shl     bw,1", "F5E3B: 26 8B B7 45 CE mov     ix,ds1:[bw-31BBh]", "F5E40: BF 35 CA       mov     iy,0CA35h", "F5E43: 2E 8B 0C       mov     cw,ps:[ix]", "F5E46: 83 C1 04       add     cw,4h", "F5E49: F3 A4          rep     movbkb  ", "F5E4B: 26 8B B7 47 CE mov     ix,ds1:[bw-31B9h]"],
+  "instruction": {"address": "F5BC0", "bytes": "50", "text": "push    aw", "symbol": "new_irq_video", "delta": 0},
+  "following": ["F5BC1: 1E                push    ds0", "F5BC2: B8 40 00          mov     aw,40h", "F5BC5: 8E D8             mov     ds0,aw", "F5BC7: 83 3E 14 C0 01    cmp     word ptr [0C014h],1h", "F5BCC: 75 03             bne     0F5BD1h", "F5BCE: 1F                pop     ds0", "F5BCF: 58                pop     aw", "F5BD0: CF                reti    ", "F5BD1: 53                push    bw", "F5BD2: 51                push    cw", "F5BD3: 52                push    dw", "F5BD4: 56                push    ix", "F5BD5: 57                push    iy", "F5BD6: 55                push    bp", "F5BD7: 06                push    ds1", "F5BD8: C7 06 14 C0 01 00 mov     word ptr [0C014h],1h", "F5BDE: E8 27 75          call    0FD108h"],
   "errorlog": "<volatile>",
   "session": {
     "alive": true,
@@ -240,48 +175,151 @@ Reply, 3 of 15 fields:
 
 </details>
 
-### 3. Read a variable by its name
+### 2. Hear the match's own music
 
 Ask:
 
-> Read the game's `creditos` variable.
+> The match has begun: which music is the game playing?
 
 Call:
 
 ```text
-read_memory(ref="creditos", length=2)
+log(pattern="\\[SFSND\\] play phr=5B ch=0 vol=0A", channel="emulator", limit=3)
 ```
 
-Reply, 3 of 9 fields:
+Reply, 2 of 8 fields:
 
 ```json
 {
-  "summary": "read_memory creditos: 2 bytes at 0x0000c41c: 0000",
-  "addr": "0x0000c41c",
-  "hex": "0000"
+  "summary": "log emulator /\\[SFSND\\] play phr=5B ch=0 vol=0A/: 1 of 1 line",
+  "lines": ["[:] [SFSND] play phr=5B ch=0 vol=0A"]
 }
 ```
 
-`creditos` is a name from the game's symbol map. The start profile says where the game's data sits in RAM, so the name resolves to the address the program reads.
+The game's sound driver logs each phrase it arms. `phr=5B` is the gameplay song's first step, armed on the music channel at `vol=0A`, the match's own level: the attract's song runs at `vol=0C` and other phrases.
 
 <details><summary>The whole reply</summary>
 
 ```json
 {
-  "summary": "read_memory creditos: 2 bytes at 0x0000c41c: 0000",
+  "summary": "log emulator /\\[SFSND\\] play phr=5B ch=0 vol=0A/: 1 of 1 line",
   "status": "ok",
-  "ref": "creditos",
-  "addr": "0x0000c41c",
-  "length": 2,
-  "hex": "0000",
-  "cpu": ":maincpu",
-  "names": [
-    {"field": "given.ref", "number": "0xC41C", "kind": "symbol", "name": "<volatile>"}
-  ],
+  "pattern": "\\[SFSND\\] play phr=5B ch=0 vol=0A",
+  "channel": "emulator",
+  "lines_total": 1,
+  "truncated": false,
+  "lines": ["[:] [SFSND] play phr=5B ch=0 vol=0A"],
   "session": {
     "alive": true,
     "running": false,
     "altered": false,
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+### 3. Change a sprite in the game's own state
+
+Ask:
+
+> Change player 1's bat to the striker's sprite.
+
+Call:
+
+```text
+write(ref="0xec8f", data_hex="4f00")
+```
+
+Reply, 4 of 10 fields:
+
+```json
+{
+  "addr": "0x0000ec8f",
+  "bytes_written": 2,
+  "readback": "4f00",
+  "verified": true
+}
+```
+
+The word at `ply1vars+0xA` is the bat sprite the match draws each frame. `readback` is that word read back through the program's own address space.
+
+<details><summary>The whole reply</summary>
+
+```json
+{
+  "summary": "write 0xec8f (ply1vars+0xA): 2 bytes, verified True",
+  "status": "ok",
+  "ref": "0xec8f",
+  "addr": "0x0000ec8f",
+  "bytes_written": 2,
+  "readback": "4f00",
+  "verified": true,
+  "cpu": ":maincpu",
+  "names": [
+    {"field": "given.ref", "number": "0xec8f", "kind": "symbol", "name": "<volatile>", "delta": 10},
+    {"field": "addr", "number": "0x0000ec8f", "kind": "symbol", "name": "<volatile>", "delta": 10}
+  ],
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": true,
+    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+### 4. Give the new sprite the palette that goes with it
+
+Ask:
+
+> The striker's bat expects the striker's colours. Write its 32 colours where player 1's bat palette lives.
+
+Call:
+
+```text
+write(ref="0xac2f", data_hex="1f0015004208a514…e328c224a2200000")
+```
+
+Reply, 3 of 10 fields:
+
+```json
+{
+  "addr": "0x0000ac2f",
+  "bytes_written": 64,
+  "verified": true
+}
+```
+
+Those colours are the striker's own, read from the game's master palette at the index its bat table names. The interrupt drains the slot on the next frame, so the bat is drawn in them.
+
+<details><summary>The whole reply</summary>
+
+```json
+{
+  "summary": "write 0xac2f (v30_pal+0x20): 64 bytes, verified True",
+  "status": "ok",
+  "ref": "0xac2f",
+  "addr": "0x0000ac2f",
+  "bytes_written": 64,
+  "readback": "1f0015004208a51429258c311042734ef75e5a6bfa7fd87bb7777573536b1267f062cf5e8d5a6c562b52094ae845a741863d653944350431e328c224a2200000",
+  "verified": true,
+  "cpu": ":maincpu",
+  "names": [
+    {"field": "given.ref", "number": "0xac2f", "kind": "symbol", "name": "<volatile>", "delta": 32},
+    {"field": "addr", "number": "0x0000ac2f", "kind": "symbol", "name": "<volatile>", "delta": 32}
+  ],
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": true,
+    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
     "omitted": ["altering_writes", "console"],
     "how": "<volatile>"
   }
@@ -295,9 +333,14 @@ Reply, 3 of 9 fields:
 
 1. Start the board from the start profile `.scry/start/speedf.json` in the copy, with a
    window.
-2. Run to `startdemo` counting `new_irq_video`.
-3. Read `_sceneId` and `creditos`.
-4. Record 180 frames of video, take a picture of the screen and close.
+2. Run to `startdemo` counting `new_irq_video`, let the court come up, and read player 1's
+   state.
+3. Save the match, play a few frames, write the striker's bat sprite into player 1's state,
+   and load the save back.
+4. Arm a frame notifier that rewrites the sprite again three seconds into the film, record
+   480 frames of the match, and read player 1's state back.
+5. Load the save, arm the same rewrite, record the sound of the same 480 frames, let the
+   match run on for a picture of the screen, and close.
 
 </details>
 
@@ -306,10 +349,13 @@ Reply, 3 of 9 fields:
 | Group | Tools |
 |---|---|
 | [Session](../../docs/reference/session.md) | `start`, `close` |
-| [Run](../../docs/reference/run.md) | `run_to` |
+| [Run](../../docs/reference/run.md) | `run_to`, `run_for`, `resume` |
 | [Read](../../docs/reference/read.md) | `read_memory` |
-| [Captures](../../docs/reference/captures.md) | `record` |
-| [Screen](../../docs/reference/screen.md) | `screen_view` |
+| [Write](../../docs/reference/write.md) | `write` |
+| [Lua](../../docs/reference/lua.md) | `lua` |
+| [Sequences](../../docs/reference/sequences.md) | `perform` |
+| [States](../../docs/reference/states.md) | `state_write` |
+| [Captures](../../docs/reference/captures.md) | `record`, `audio_record`, `snapshot` |
 
 Each group is a page of the reference. Run holds the tools that let the program run and
 stop it again.

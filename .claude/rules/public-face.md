@@ -50,7 +50,7 @@ reader goes to for it. Words are counted in prose, outside code blocks and gener
 | front door | the opening is one bold sentence of at most 25 words |
 | front door | at most 150 words between the title and the install block, the title's words in and the generated lead block out (`tests/test_reference_pages.py` holds it, and refuses a second lead marker) |
 | front door | "What you can ask" has at most 6 bullets, each a question of at most 12 words in quotes, the tools that answer it, and one sentence of at most 20 words |
-| front door | at most 2 generated flows, each at most 5 calls, each reply at most 12 lines |
+| front door | each demo is linked to its guide, which has its steps; the steps are not repeated here |
 | front door | under 16 KB, the generated blocks included |
 | reference | a tool's one sentence is at most 25 words, and so is the line that says what a family holds |
 | reference | a tool shows at most 3 paragraphs of why; more sits in a closed `<details>` |
@@ -198,14 +198,17 @@ A demo is shown moving, never as a still alone.
   composed, and nothing is drawn over it: what the call did is the transcript, the chat and the
   page's words.
 - **Frames**: the machine's own (a capture the emulator doubled is halved back), at most 30 a
-  second. Rows and columns at the clip's edges that are one colour, the same in every frame,
+  second, and a demo whose frames cost too much may name a lower rate (`Demo.rate`). Rows and
+  columns at the clip's edges that are one colour, the same in every frame,
   are cut (`scry_core.motion.kept`), and `screen.png` is cut by the same box at its own scale
   (`motion.still`); `stale` takes a still that is a rectangle of the run's capture as that
   capture. A README cannot style an image, so the frames are then written scaled up a whole
   number of times, each pixel a sharp block, as far as 960 x 720 holds them
-  (`scry_core.motion.FIT`).
-- **Weight**: at most 400 KB a file. Lossless where it fits, else lossy; a file past the budget
-  is refused, and the demo shows less.
+  (`scry_core.motion.FIT`); a demo may instead name the canvas its frames are resampled to
+  (`Demo.canvas`), which is what a game whose frames are too heavy for the budget does. Either
+  way a frame lasts the source frames it stands for, so the clip plays at the source's speed.
+- **Weight**: at most `scry_core.motion.BUDGET_BYTES` a file. Lossless where it fits, else
+  lossy; a file past the budget is refused, and the demo shows less.
 - **Made by** `demos/<name>/demo.py --update-readme`, in the run that writes the README block and
   `screen.png`: ffmpeg decodes the recording and libwebp's `img2webp` assembles it. Without
   either program the update is refused by name. The file is committed; it is not byte-stable, so
@@ -225,7 +228,6 @@ A demo is shown moving, never as a still alone.
 | `REFERENCE.md` and `docs/reference/*.md`, the blocks between their `<!-- scry-reference:begin NAME -->` and `end` markers; `docs/reference/examples.json` | the server's own tool registry (names, descriptions, argument schemas, reply models, roster); the examples from the committed demo transcripts and, for a tool no demo calls, a live run's; each tool's sentences (`what`, `ask`, `on`, `call`, `shows`, `reads`, `arguments`, `returns`, `refuses`, `why`, `related`) and each family's one line from the hand-written `docs/reference/asks.json` | `uv run python -m scry_core.reference scry_mame.server:REFERENCE --write --examples /tmp/knowledge_example.json docs/reference/tour/TRANSCRIPT.md demos/*/TRANSCRIPT.md`, after `uv run python docs/reference/tour/tour.py` and `uv run python tests/knowledge_example.py /tmp/knowledge_example.json`. The knowledge record goes first in `--examples`, because the tour's own `knowledge_find` call would otherwise serve instead. Held by this repository's drift test |
 | `README.md`'s block between `<!-- scry-install:begin -->` and `<!-- scry-install:end -->` | scry-core's table of clients | `uv run python -m scry_core.install scry_mame --write`, held by the same drift test |
 | `README.md`'s block between `<!-- demo-lead:begin NAME -->` and `<!-- demo-lead:end NAME -->` | the lead demo's run (`Demo.lead`): its clip linked to its guide, a caption, one step as a table | `demos/lineup/demo.py --update-readme` |
-| `README.md`'s blocks between `<!-- demo-flow:begin NAME -->` and `<!-- demo-flow:end NAME -->` | the steps the demo marks `shown`, from a run of that demo (starfire and gridlee) | `demos/<name>/demo.py --update-readme` |
 | `demos/*/README.md`'s block between `<!-- demo-motion:begin -->` and `<!-- demo-motion:end -->` | the demo's `loop.webp`, `alt` and the caption of each `Moment`, timed by the frames the run cut | `demos/<name>/demo.py --update-readme` |
 | `demos/*/README.md`'s block between `<!-- demo-transcript:begin -->` and `end`, `demos/*/TRANSCRIPT.md`, `demos/*/screen.png` and `demos/*/loop.webp` | a run of the demo against the real emulator; the steps to try and their sentences are the demo's own, on the steps it marks | `demos/<name>/demo.py --update-readme` |
 
@@ -236,8 +238,8 @@ finding about it is a finding about the tool's code.
 
 - This repository generates its own: the captures and the motion a document shows are produced
   by the server itself from a script tracked here, never captured by hand.
-- Policy: the front door shows one demo moving and at least one flow end to end; each demo guide
-  shows its program moving.
+- Policy: the front door shows one demo moving and links each demo's guide, which has the
+  steps; each demo guide shows its program moving.
 - Stale: a capture is stale when the tool or the program it shows changed after it; the script
   is rerun, and a second run reproduces what is committed (the motion excepted, as above).
 

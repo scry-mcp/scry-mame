@@ -1,6 +1,6 @@
-Every call of the run with its reply, in order: 35 calls. `<volatile>` stands for a value that changes from run to run, and `<host>` for one this host decides.
+Every call of the run with its reply, in order: 21 calls. `<volatile>` stands for a value that changes from run to run, and `<host>` for one this host decides.
 
-**1. `start`**: OK start: gridlee on MAME 0.289 (unknown), rom_check OK, pc 0x0000f000
+**1. `start`**: OK boot: gridlee on MAME 0.289 (unknown), rom_check OK, pc 0x0000f000
 
 <details><summary>call and reply</summary>
 
@@ -160,771 +160,7 @@ Every call of the run with its reply, in order: 35 calls. `<volatile>` stands fo
 
 </details>
 
-**3. `scan`**: OK scan: 2048 candidate bytes in 0x0+0x800
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "method": "start",
-  "ref": "0x0",
-  "length": 2048
-}
-```
-
-```json
-{
-  "summary": "scan start: 0x0 (spriteram), 2048 1-byte candidates on :maincpu",
-  "status": "ok",
-  "ref": "0x0",
-  "addr": "0x00000000",
-  "length": 2048,
-  "cell_bytes": 1,
-  "hits_total": 2048,
-  "cpu": ":maincpu",
-  "space": "program",
-  "names": [
-    {"field": "given.ref", "number": "0x0", "kind": "memory", "name": "spriteram"},
-    {"field": "addr", "number": "0x00000000", "kind": "memory", "name": "spriteram"}
-  ],
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**4. `perform`**: OK coin 1: 22 bytes still hold 1
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "steps": [
-    {"op": "input", "port": ":IN1", "field": "Coin 1", "frames": 4, "seconds": 300},
-    {"op": "run_for", "milliseconds": 2000, "seconds": 300},
-    {"op": "scan", "method": "filter", "operator": "=", "value": 1}
-  ],
-  "settle_seconds": 300
-}
-```
-
-```json
-{
-  "summary": "perform: 3 steps completed",
-  "status": "ok",
-  "ran": [
-    {
-      "op": "input",
-      "cpu": ":maincpu",
-      "reply": {
-        "summary": "input :IN1 'Coin 1': held 4 frames, active True, released at frame 299",
-        "status": "ok",
-        "verdict": "ELAPSED",
-        "frame_before": 295,
-        "frame_after": 300,
-        "emulated_before_s": 5.001233,
-        "emulated_after_s": 5.085713,
-        "cycles": 105600,
-        "polls": 6,
-        "lines_ahead": 0,
-        "thread_errors": 0,
-        "console_reruns": 0,
-        "route": "ioport",
-        "port": ":IN1",
-        "field": "Coin 1",
-        "value": "0x00000001",
-        "frames": 4,
-        "name": "Coin 1",
-        "player": 0,
-        "mask": "0x00000001",
-        "defvalue": "0x00000001",
-        "port_before": "0x000000cf",
-        "frame_set": 295,
-        "released": true,
-        "port_held": "0x000000ce",
-        "frame_released": 299,
-        "active": true,
-        "cause": "the `gvblank` stop of the last frame asked",
-        "stop_seq": 3,
-        "pc": "0x0000fd80",
-        "cpu": ":maincpu",
-        "frame": 300,
-        "regs": {
-          "A": "0x00",
-          "B": "0xfe",
-          "D": "0x00fe",
-          "X": "0x02db",
-          "Y": "0xf2e6",
-          "U": "0xbef1",
-          "PC": "0xfd80",
-          "S": "0x07f4",
-          "CC": "0xd4",
-          "DP": "0x00"
-        },
-        "instruction": {
-          "address": "FD80",
-          "bytes": "0CB2",
-          "text": "INC    <$B2",
-          "symbol": {"available": false, "why": "no symbol table places this address"},
-          "delta": {"available": false, "why": "no symbol table places this address"}
-        },
-        "following": ["FD82: 96 B2    LDA    <$B2", "FD84: 84 03    ANDA   #$03", "FD86: 26 04    BNE    $FD8C", "FD88: 0C B3    INC    <$B3", "FD8A: 0C B4    INC    <$B4", "FD8C: B6 03 BE LDA    $03BE", "FD8F: 26 28    BNE    $FDB9", "FD91: F6 95 01 LDB    $9501", "FD94: 1F 98    TFR    B,A", "FD96: D0 BD    SUBB   <$BD", "FD98: C4 0F    ANDB   #$0F", "FD9A: 85 10    BITA   #$10", "FD9C: 26 01    BNE    $FD9F", "FD9E: 50       NEGB", "FD9F: DB BF    ADDB   <$BF"],
-        "errorlog": "<volatile>",
-        "session": {
-          "alive": true,
-          "running": false,
-          "altered": false,
-          "omitted": ["altering_writes", "console"],
-          "how": "<volatile>"
-        }
-      },
-      "frame_before": 295,
-      "frame_after": 300
-    },
-    {
-      "op": "run_for",
-      "cpu": ":maincpu",
-      "reply": {
-        "summary": "run_for 2000 ms: ELAPSED, frame 300 to 419",
-        "status": "ok",
-        "verdict": "ELAPSED",
-        "frame_before": 300,
-        "frame_after": 419,
-        "emulated_before_s": 5.085713,
-        "emulated_after_s": 7.085713,
-        "cycles": 2500000,
-        "reads": "<volatile>",
-        "cause": "the console's `gtime` stop",
-        "stop_seq": 4,
-        "pc": "0x0000a7d5",
-        "cpu": ":maincpu",
-        "frame": 419,
-        "regs": {
-          "A": "0x00",
-          "B": "0x00",
-          "D": "0x0000",
-          "X": "0x0150",
-          "Y": "0x00e1",
-          "U": "0x00e3",
-          "PC": "0xa7d5",
-          "S": "0x07fe",
-          "CC": "0x84",
-          "DP": "0x00"
-        },
-        "instruction": {
-          "address": "A7D5",
-          "bytes": "2406",
-          "text": "BCC    $A7DD",
-          "symbol": {"available": false, "why": "no symbol table places this address"},
-          "delta": {"available": false, "why": "no symbol table places this address"}
-        },
-        "following": ["A7D7: EC A4    LDD    ,Y", "A7D9: AF A4    STX    ,Y", "A7DB: ED C4    STD    ,U", "A7DD: 33 A4    LEAU   ,Y", "A7DF: 31 3E    LEAY   -$2,Y", "A7E1: 11 93 80 CMPU   <$80", "A7E4: 26 E6    BNE    $A7CC", "A7E6: DE 84    LDU    <$84", "A7E8: 31 5E    LEAY   -$2,U", "A7EA: DC 80    LDD    <$80", "A7EC: C3 00 02 ADDD   #$0002", "A7EF: DD 80    STD    <$80", "A7F1: 11 93 80 CMPU   <$80", "A7F4: 26 D6    BNE    $A7CC"],
-        "errorlog": "<volatile>",
-        "session": {
-          "alive": true,
-          "running": false,
-          "altered": false,
-          "omitted": ["altering_writes", "console"],
-          "how": "<volatile>"
-        }
-      },
-      "frame_before": 300,
-      "frame_after": 419
-    },
-    {
-      "op": "scan",
-      "cpu": ":maincpu",
-      "reply": {
-        "summary": "scan filter: = 0x01, 22 left",
-        "status": "ok",
-        "operator": "=",
-        "value": "0x01",
-        "iterations": 1,
-        "closed": false,
-        "hits": [
-          {"addr": "0x0000008c", "value": "0x01"},
-          {"addr": "0x0000008d", "value": "0x01"},
-          {"addr": "0x0000008e", "value": "0x01"},
-          {"addr": "0x000000d9", "value": "0x01"},
-          {"addr": "0x000000db", "value": "0x01"},
-          {"addr": "0x000000dd", "value": "0x01"},
-          {"addr": "0x000000df", "value": "0x01"},
-          {"addr": "0x000000e1", "value": "0x01"},
-          {"addr": "0x000000e3", "value": "0x01"},
-          {"addr": "0x000000e5", "value": "0x01"},
-          {"addr": "0x000000e7", "value": "0x01"},
-          {"addr": "0x000000e9", "value": "0x01"},
-          {"addr": "0x000000eb", "value": "0x01"},
-          {"addr": "0x00000172", "value": "0x01"},
-          {"addr": "0x00000278", "value": "0x01"},
-          {"addr": "0x00000297", "value": "0x01"},
-          {"addr": "0x00000298", "value": "0x01"},
-          {"addr": "0x000002ff", "value": "0x01"},
-          {"addr": "0x000003ee", "value": "0x01"},
-          {"addr": "0x0000042b", "value": "0x01"},
-          {"addr": "0x0000042c", "value": "0x01"},
-          {"addr": "0x000007f6", "value": "0x01"}
-        ],
-        "hits_total": 22,
-        "truncated": false,
-        "cpu": ":maincpu",
-        "space": "program",
-        "names": [
-          {"field": "hits[].addr", "number": "0x0000008c", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x0000008d", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x0000008e", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x000000d9", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x000000db", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x000000dd", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x000000df", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x000000e1", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x000000e3", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x000000e5", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x000000e7", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x000000e9", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x000000eb", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x00000172", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x00000278", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x00000297", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x00000298", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x000002ff", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x000003ee", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x0000042b", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x0000042c", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x000007f6", "kind": "memory", "name": "spriteram"}
-        ],
-        "session": {
-          "alive": true,
-          "running": false,
-          "altered": false,
-          "omitted": ["altering_writes", "console"],
-          "how": "<volatile>"
-        }
-      },
-      "frame_before": 419,
-      "frame_after": 419
-    }
-  ],
-  "steps_completed": 3,
-  "failed_at": {"available": false, "why": "no step failed"},
-  "held": 0,
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**5. `perform`**: OK coin 2: 3 bytes still hold 2
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "steps": [
-    {"op": "input", "port": ":IN1", "field": "Coin 1", "frames": 4, "seconds": 300},
-    {"op": "run_for", "milliseconds": 2000, "seconds": 300},
-    {"op": "scan", "method": "filter", "operator": "=", "value": 2}
-  ],
-  "settle_seconds": 300
-}
-```
-
-```json
-{
-  "summary": "perform: 3 steps completed",
-  "status": "ok",
-  "ran": [
-    {
-      "op": "input",
-      "cpu": ":maincpu",
-      "reply": {
-        "summary": "input :IN1 'Coin 1': held 4 frames, active True, released at frame 423",
-        "status": "ok",
-        "verdict": "ELAPSED",
-        "frame_before": 419,
-        "frame_after": 424,
-        "emulated_before_s": 7.096336,
-        "emulated_after_s": 7.180818,
-        "cycles": 105602,
-        "polls": 6,
-        "lines_ahead": 0,
-        "thread_errors": 0,
-        "console_reruns": 0,
-        "route": "ioport",
-        "port": ":IN1",
-        "field": "Coin 1",
-        "value": "0x00000001",
-        "frames": 4,
-        "name": "Coin 1",
-        "player": 0,
-        "mask": "0x00000001",
-        "defvalue": "0x00000001",
-        "port_before": "0x000000cf",
-        "frame_set": 419,
-        "released": true,
-        "port_held": "0x000000ce",
-        "frame_released": 423,
-        "active": true,
-        "cause": "the `gvblank` stop of the last frame asked",
-        "stop_seq": 5,
-        "pc": "0x0000fd80",
-        "cpu": ":maincpu",
-        "frame": 424,
-        "regs": {
-          "A": "0x00",
-          "B": "0x00",
-          "D": "0x0000",
-          "X": "0x0150",
-          "Y": "0x00e3",
-          "U": "0x00e5",
-          "PC": "0xfd80",
-          "S": "0x07f2",
-          "CC": "0x90",
-          "DP": "0x00"
-        },
-        "instruction": {
-          "address": "FD80",
-          "bytes": "0CB2",
-          "text": "INC    <$B2",
-          "symbol": {"available": false, "why": "no symbol table places this address"},
-          "delta": {"available": false, "why": "no symbol table places this address"}
-        },
-        "following": ["FD82: 96 B2    LDA    <$B2", "FD84: 84 03    ANDA   #$03", "FD86: 26 04    BNE    $FD8C", "FD88: 0C B3    INC    <$B3", "FD8A: 0C B4    INC    <$B4", "FD8C: B6 03 BE LDA    $03BE", "FD8F: 26 28    BNE    $FDB9", "FD91: F6 95 01 LDB    $9501", "FD94: 1F 98    TFR    B,A", "FD96: D0 BD    SUBB   <$BD", "FD98: C4 0F    ANDB   #$0F", "FD9A: 85 10    BITA   #$10", "FD9C: 26 01    BNE    $FD9F", "FD9E: 50       NEGB", "FD9F: DB BF    ADDB   <$BF"],
-        "errorlog": "<volatile>",
-        "session": {
-          "alive": true,
-          "running": false,
-          "altered": false,
-          "omitted": ["altering_writes", "console"],
-          "how": "<volatile>"
-        }
-      },
-      "frame_before": 419,
-      "frame_after": 424
-    },
-    {
-      "op": "run_for",
-      "cpu": ":maincpu",
-      "reply": {
-        "summary": "run_for 2000 ms: ELAPSED, frame 424 to 543",
-        "status": "ok",
-        "verdict": "ELAPSED",
-        "frame_before": 424,
-        "frame_after": 543,
-        "emulated_before_s": 7.180818,
-        "emulated_after_s": 9.180819,
-        "cycles": 2500002,
-        "reads": "<volatile>",
-        "cause": "the console's `gtime` stop",
-        "stop_seq": 6,
-        "pc": "0x0000b502",
-        "cpu": ":maincpu",
-        "frame": 543,
-        "regs": {
-          "A": "0x02",
-          "B": "0x70",
-          "D": "0x0270",
-          "X": "0xda5c",
-          "Y": "0x0101",
-          "U": "0xab79",
-          "PC": "0xb502",
-          "S": "0x07fc",
-          "CC": "0xa9",
-          "DP": "0x00"
-        },
-        "instruction": {
-          "address": "B502",
-          "bytes": "26F4",
-          "text": "BNE    $B4F8",
-          "symbol": {"available": false, "why": "no symbol table places this address"},
-          "delta": {"available": false, "why": "no symbol table places this address"}
-        },
-        "following": ["B504: DC 86    LDD    <$86", "B506: 8E DA 62 LDX    #$DA62", "B509: 10 A3 81 CMPD   ,X++", "B50C: 23 07    BLS    $B515", "B50E: 0C 81    INC    <$81", "B510: 8C DA 6A CMPX   #$DA6A", "B513: 26 F4    BNE    $B509", "B515: 96 81    LDA    <$81", "B517: C6 05    LDB    #$05", "B519: 3D       MUL", "B51A: DB 80    ADDB   <$80", "B51C: D7 80    STB    <$80", "B51E: 86 07    LDA    #$07", "B520: 3D       MUL", "B521: D7 88    STB    <$88"],
-        "errorlog": "<volatile>",
-        "session": {
-          "alive": true,
-          "running": false,
-          "altered": false,
-          "omitted": ["altering_writes", "console"],
-          "how": "<volatile>"
-        }
-      },
-      "frame_before": 424,
-      "frame_after": 543
-    },
-    {
-      "op": "scan",
-      "cpu": ":maincpu",
-      "reply": {
-        "summary": "scan filter: = 0x02, 3 left",
-        "status": "ok",
-        "operator": "=",
-        "value": "0x02",
-        "iterations": 2,
-        "closed": false,
-        "hits": [
-          {"addr": "0x000003ee", "value": "0x02"},
-          {"addr": "0x0000042b", "value": "0x02"},
-          {"addr": "0x0000042c", "value": "0x02"}
-        ],
-        "hits_total": 3,
-        "truncated": false,
-        "cpu": ":maincpu",
-        "space": "program",
-        "names": [
-          {"field": "hits[].addr", "number": "0x000003ee", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x0000042b", "kind": "memory", "name": "spriteram"},
-          {"field": "hits[].addr", "number": "0x0000042c", "kind": "memory", "name": "spriteram"}
-        ],
-        "session": {
-          "alive": true,
-          "running": false,
-          "altered": false,
-          "omitted": ["altering_writes", "console"],
-          "how": "<volatile>"
-        }
-      },
-      "frame_before": 543,
-      "frame_after": 543
-    }
-  ],
-  "steps_completed": 3,
-  "failed_at": {"available": false, "why": "no step failed"},
-  "held": 0,
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**6. `perform`**: OK coin 3: a third coin, and two seconds for the game to count it
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "steps": [
-    {"op": "input", "port": ":IN1", "field": "Coin 1", "frames": 4, "seconds": 300},
-    {"op": "run_for", "milliseconds": 2000, "seconds": 300}
-  ],
-  "settle_seconds": 300
-}
-```
-
-```json
-{
-  "summary": "perform: 2 steps completed",
-  "status": "ok",
-  "ran": [
-    {
-      "op": "input",
-      "cpu": ":maincpu",
-      "reply": {
-        "summary": "input :IN1 'Coin 1': held 4 frames, active True, released at frame 547",
-        "status": "ok",
-        "verdict": "ELAPSED",
-        "frame_before": 543,
-        "frame_after": 548,
-        "emulated_before_s": 9.19144,
-        "emulated_after_s": 9.275921,
-        "cycles": 105601,
-        "polls": 6,
-        "lines_ahead": 0,
-        "thread_errors": 0,
-        "console_reruns": 0,
-        "route": "ioport",
-        "port": ":IN1",
-        "field": "Coin 1",
-        "value": "0x00000001",
-        "frames": 4,
-        "name": "Coin 1",
-        "player": 0,
-        "mask": "0x00000001",
-        "defvalue": "0x00000001",
-        "port_before": "0x000000cf",
-        "frame_set": 543,
-        "released": true,
-        "port_held": "0x000000ce",
-        "frame_released": 547,
-        "active": true,
-        "cause": "the `gvblank` stop of the last frame asked",
-        "stop_seq": 7,
-        "pc": "0x0000fd80",
-        "cpu": ":maincpu",
-        "frame": 548,
-        "regs": {
-          "A": "0xff",
-          "B": "0x6f",
-          "D": "0xff6f",
-          "X": "0x0100",
-          "Y": "0x00f1",
-          "U": "0xc66d",
-          "PC": "0xfd80",
-          "S": "0x07f4",
-          "CC": "0xf4",
-          "DP": "0x00"
-        },
-        "instruction": {
-          "address": "FD80",
-          "bytes": "0CB2",
-          "text": "INC    <$B2",
-          "symbol": {"available": false, "why": "no symbol table places this address"},
-          "delta": {"available": false, "why": "no symbol table places this address"}
-        },
-        "following": ["FD82: 96 B2    LDA    <$B2", "FD84: 84 03    ANDA   #$03", "FD86: 26 04    BNE    $FD8C", "FD88: 0C B3    INC    <$B3", "FD8A: 0C B4    INC    <$B4", "FD8C: B6 03 BE LDA    $03BE", "FD8F: 26 28    BNE    $FDB9", "FD91: F6 95 01 LDB    $9501", "FD94: 1F 98    TFR    B,A", "FD96: D0 BD    SUBB   <$BD", "FD98: C4 0F    ANDB   #$0F", "FD9A: 85 10    BITA   #$10", "FD9C: 26 01    BNE    $FD9F", "FD9E: 50       NEGB", "FD9F: DB BF    ADDB   <$BF"],
-        "errorlog": "<volatile>",
-        "session": {
-          "alive": true,
-          "running": false,
-          "altered": false,
-          "omitted": ["altering_writes", "console"],
-          "how": "<volatile>"
-        }
-      },
-      "frame_before": 543,
-      "frame_after": 548
-    },
-    {
-      "op": "run_for",
-      "cpu": ":maincpu",
-      "reply": {
-        "summary": "run_for 2000 ms: ELAPSED, frame 548 to 667",
-        "status": "ok",
-        "verdict": "ELAPSED",
-        "frame_before": 548,
-        "frame_after": 667,
-        "emulated_before_s": 9.275921,
-        "emulated_after_s": 11.275922,
-        "cycles": 2500001,
-        "reads": "<volatile>",
-        "cause": "the console's `gtime` stop",
-        "stop_seq": 8,
-        "pc": "0x0000a7d5",
-        "cpu": ":maincpu",
-        "frame": 667,
-        "regs": {
-          "A": "0x00",
-          "B": "0x00",
-          "D": "0x0000",
-          "X": "0x0136",
-          "Y": "0x00df",
-          "U": "0x00e1",
-          "PC": "0xa7d5",
-          "S": "0x07fe",
-          "CC": "0xa4",
-          "DP": "0x00"
-        },
-        "instruction": {
-          "address": "A7D5",
-          "bytes": "2406",
-          "text": "BCC    $A7DD",
-          "symbol": {"available": false, "why": "no symbol table places this address"},
-          "delta": {"available": false, "why": "no symbol table places this address"}
-        },
-        "following": ["A7D7: EC A4    LDD    ,Y", "A7D9: AF A4    STX    ,Y", "A7DB: ED C4    STD    ,U", "A7DD: 33 A4    LEAU   ,Y", "A7DF: 31 3E    LEAY   -$2,Y", "A7E1: 11 93 80 CMPU   <$80", "A7E4: 26 E6    BNE    $A7CC", "A7E6: DE 84    LDU    <$84", "A7E8: 31 5E    LEAY   -$2,U", "A7EA: DC 80    LDD    <$80", "A7EC: C3 00 02 ADDD   #$0002", "A7EF: DD 80    STD    <$80", "A7F1: 11 93 80 CMPU   <$80", "A7F4: 26 D6    BNE    $A7CC"],
-        "errorlog": "<volatile>",
-        "session": {
-          "alive": true,
-          "running": false,
-          "altered": false,
-          "omitted": ["altering_writes", "console"],
-          "how": "<volatile>"
-        }
-      },
-      "frame_before": 548,
-      "frame_after": 667
-    }
-  ],
-  "steps_completed": 2,
-  "failed_at": {"available": false, "why": "no step failed"},
-  "held": 0,
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**7. `scan`**: OK holds 3: three bytes hold 3, among them 0x42b and 0x42c
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "method": "filter",
-  "operator": "=",
-  "value": 3
-}
-```
-
-```json
-{
-  "summary": "scan filter: = 0x03, 3 left",
-  "status": "ok",
-  "operator": "=",
-  "value": "0x03",
-  "iterations": 3,
-  "closed": false,
-  "hits": [
-    {"addr": "0x000003ee", "value": "0x03"},
-    {"addr": "0x0000042b", "value": "0x03"},
-    {"addr": "0x0000042c", "value": "0x03"}
-  ],
-  "hits_total": 3,
-  "truncated": false,
-  "cpu": ":maincpu",
-  "space": "program",
-  "names": [
-    {"field": "hits[].addr", "number": "0x000003ee", "kind": "memory", "name": "spriteram"},
-    {"field": "hits[].addr", "number": "0x0000042b", "kind": "memory", "name": "spriteram"},
-    {"field": "hits[].addr", "number": "0x0000042c", "kind": "memory", "name": "spriteram"}
-  ],
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**8. `perform`**: OK watch: change watches armed on 0x42b and 0x42c
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "steps": [
-    {"op": "watch_add", "ref": "0x42b", "mode": "change", "fmt": "u8"},
-    {"op": "watch_add", "ref": "0x42c", "mode": "change", "fmt": "u8"}
-  ]
-}
-```
-
-```json
-{
-  "summary": "perform: 2 steps completed",
-  "status": "ok",
-  "ran": [
-    {
-      "op": "watch_add",
-      "cpu": ":maincpu",
-      "reply": {
-        "summary": "watch_add 0x42b (spriteram): change watch armed at 0x0000042b (spriteram), 1 byte",
-        "status": "ok",
-        "ref": "0x42b",
-        "by": "address",
-        "mode": "change",
-        "length": 1,
-        "fmt": "u8",
-        "cpu": ":maincpu",
-        "while_running": false,
-        "addr": "0x0000042b",
-        "reading": {"available": true, "value": 3, "raw_hex": "03"},
-        "stored": true,
-        "armed": true,
-        "state": "armed",
-        "index": 1,
-        "entry": "1 @ 042B-042B write",
-        "write_maps_to": "memory@0",
-        "read_maps_to": "memory@0",
-        "values_from": "memory",
-        "names": [
-          {"field": "given.ref", "number": "0x42b", "kind": "memory", "name": "spriteram"},
-          {"field": "addr", "number": "0x0000042b", "kind": "memory", "name": "spriteram"}
-        ],
-        "session": {
-          "alive": true,
-          "running": false,
-          "altered": false,
-          "omitted": ["altering_writes", "console"],
-          "how": "<volatile>"
-        }
-      },
-      "frame_before": 667,
-      "frame_after": 667
-    },
-    {
-      "op": "watch_add",
-      "cpu": ":maincpu",
-      "reply": {
-        "summary": "watch_add 0x42c (spriteram): change watch armed at 0x0000042c (spriteram), 1 byte",
-        "status": "ok",
-        "ref": "0x42c",
-        "by": "address",
-        "mode": "change",
-        "length": 1,
-        "fmt": "u8",
-        "cpu": ":maincpu",
-        "while_running": false,
-        "addr": "0x0000042c",
-        "reading": {"available": true, "value": 3, "raw_hex": "03"},
-        "stored": true,
-        "armed": true,
-        "state": "armed",
-        "index": 2,
-        "entry": "2 @ 042C-042C write",
-        "write_maps_to": "memory@0",
-        "read_maps_to": "memory@0",
-        "values_from": "memory",
-        "names": [
-          {"field": "given.ref", "number": "0x42c", "kind": "memory", "name": "spriteram"},
-          {"field": "addr", "number": "0x0000042c", "kind": "memory", "name": "spriteram"}
-        ],
-        "session": {
-          "alive": true,
-          "running": false,
-          "altered": false,
-          "omitted": ["altering_writes", "console"],
-          "how": "<volatile>"
-        }
-      },
-      "frame_before": 667,
-      "frame_after": 667
-    }
-  ],
-  "steps_completed": 2,
-  "failed_at": {"available": false, "why": "no step failed"},
-  "held": 0,
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**9. `input`**: OK coin 4: a coin, held four frames and released
+**3. `input`**: OK coin: a coin in
 
 <details><summary>call and reply</summary>
 
@@ -932,21 +168,20 @@ Every call of the run with its reply, in order: 35 calls. `<volatile>` stands fo
 {
   "port": ":IN1",
   "field": "Coin 1",
-  "frames": 4,
-  "seconds": 300
+  "frames": 4
 }
 ```
 
 ```json
 {
-  "summary": "input :IN1 'Coin 1': held 4 frames, active True, released at frame 671",
+  "summary": "input :IN1 'Coin 1': held 4 frames, active True, released at frame 299",
   "status": "ok",
   "verdict": "ELAPSED",
-  "frame_before": 667,
-  "frame_after": 672,
-  "emulated_before_s": 11.286546,
-  "emulated_after_s": 11.371026,
-  "cycles": 105601,
+  "frame_before": 295,
+  "frame_after": 300,
+  "emulated_before_s": 5.001233,
+  "emulated_after_s": 5.085713,
+  "cycles": 105600,
   "polls": 6,
   "lines_ahead": 0,
   "thread_errors": 0,
@@ -961,26 +196,26 @@ Every call of the run with its reply, in order: 35 calls. `<volatile>` stands fo
   "mask": "0x00000001",
   "defvalue": "0x00000001",
   "port_before": "0x000000cf",
-  "frame_set": 667,
+  "frame_set": 295,
   "released": true,
   "port_held": "0x000000ce",
-  "frame_released": 671,
+  "frame_released": 299,
   "active": true,
   "cause": "the `gvblank` stop of the last frame asked",
-  "stop_seq": 9,
+  "stop_seq": 3,
   "pc": "0x0000fd80",
   "cpu": ":maincpu",
-  "frame": 672,
+  "frame": 300,
   "regs": {
-    "A": "0xfe",
-    "B": "0xf3",
-    "D": "0xfef3",
-    "X": "0x0100",
-    "Y": "0x00f1",
-    "U": "0xc66d",
+    "A": "0x00",
+    "B": "0xfe",
+    "D": "0x00fe",
+    "X": "0x02db",
+    "Y": "0xf2e6",
+    "U": "0xbef1",
     "PC": "0xfd80",
     "S": "0x07f4",
-    "CC": "0xf4",
+    "CC": "0xd4",
     "DP": "0x00"
   },
   "instruction": {
@@ -992,22 +227,6 @@ Every call of the run with its reply, in order: 35 calls. `<volatile>` stands fo
   },
   "following": ["FD82: 96 B2    LDA    <$B2", "FD84: 84 03    ANDA   #$03", "FD86: 26 04    BNE    $FD8C", "FD88: 0C B3    INC    <$B3", "FD8A: 0C B4    INC    <$B4", "FD8C: B6 03 BE LDA    $03BE", "FD8F: 26 28    BNE    $FDB9", "FD91: F6 95 01 LDB    $9501", "FD94: 1F 98    TFR    B,A", "FD96: D0 BD    SUBB   <$BD", "FD98: C4 0F    ANDB   #$0F", "FD9A: 85 10    BITA   #$10", "FD9C: 26 01    BNE    $FD9F", "FD9E: 50       NEGB", "FD9F: DB BF    ADDB   <$BF"],
   "errorlog": "<volatile>",
-  "watches": [
-    {
-      "ref": "0x42b",
-      "cpu": ":maincpu",
-      "state": "armed",
-      "reading": {"available": true, "value": 3, "raw_hex": "03"}
-    },
-    {
-      "ref": "0x42c",
-      "cpu": ":maincpu",
-      "state": "armed",
-      "reading": {"available": true, "value": 3, "raw_hex": "03"}
-    }
-  ],
-  "omitted": ["addr", "by", "entry", "fmt", "length", "mode"],
-  "how": "<volatile>",
   "session": {
     "alive": true,
     "running": false,
@@ -1020,486 +239,53 @@ Every call of the run with its reply, in order: 35 calls. `<volatile>` stands fo
 
 </details>
 
-**10. `run_for`**: OK binary: the binary credits: Stopped at watchpoint 1 writing 04 to 042B (PC=B583)
+**4. `run_for`**: OK after coin: ran to frame 419, 2500000 cycles
 
 <details><summary>call and reply</summary>
 
 ```json
 {
-  "milliseconds": 500,
+  "milliseconds": 2000,
   "seconds": 300
 }
 ```
 
 ```json
 {
-  "summary": "run_for 500 ms: OTHER_STOP, frame 672 to 673",
-  "status": "ok",
-  "verdict": "OTHER_STOP",
-  "frame_before": 672,
-  "frame_after": 673,
-  "emulated_before_s": 11.371026,
-  "emulated_after_s": 11.372898,
-  "cycles": 2340,
-  "reads": "<volatile>",
-  "cause": "watch 0x42b: 0x0000042b written by pc 0x0000b583",
-  "stop_seq": 10,
-  "pc": "0x0000b586",
-  "cpu": ":maincpu",
-  "frame": 673,
-  "regs": {
-    "A": "0x01",
-    "B": "0xcf",
-    "D": "0x01cf",
-    "X": "0xf609",
-    "Y": "0xf2e6",
-    "U": "0x7afa",
-    "PC": "0xb586",
-    "S": "0x07fc",
-    "CC": "0xa0",
-    "DP": "0x00"
-  },
-  "instruction": {
-    "address": "B586",
-    "bytes": "8601",
-    "text": "LDA    #$01",
-    "symbol": {"available": false, "why": "no symbol table places this address"},
-    "delta": {"available": false, "why": "no symbol table places this address"}
-  },
-  "following": ["B588: BB 04 2C ADDA   $042C", "B58B: 19       DAA", "B58C: B7 04 2C STA    $042C", "B58F: 39       RTS", "B590: 96 F4    LDA    <$F4", "B592: 27 21    BEQ    $B5B5", "B594: 96 B3    LDA    <$B3", "B596: 84 07    ANDA   #$07", "B598: 26 1A    BNE    $B5B4", "B59A: 8E F6 59 LDX    #$F659", "B59D: 96 F5    LDA    <$F5", "B59F: 27 03    BEQ    $B5A4", "B5A1: 8E F7 49 LDX    #$F749", "B5A4: CE 0A 85 LDU    #$0A85"],
-  "errorlog": "<volatile>",
-  "watches": [
-    {
-      "ref": "0x42b",
-      "cpu": ":maincpu",
-      "state": "armed",
-      "reading": {"available": true, "value": 4, "raw_hex": "04"}
-    },
-    {
-      "ref": "0x42c",
-      "cpu": ":maincpu",
-      "state": "armed",
-      "reading": {"available": true, "value": 3, "raw_hex": "03"}
-    }
-  ],
-  "omitted": ["addr", "by", "entry", "fmt", "length", "mode"],
-  "how": "<volatile>",
-  "watch_hit": {
-    "ref": "0x42b",
-    "addr": "0x0000042b",
-    "cpu": ":maincpu",
-    "index": 1,
-    "writes_total": 1,
-    "truncated": false,
-    "writer_pc": "0x0000b583",
-    "writes": [
-      {"wrote": "0x04", "to": "0x0000042b", "pc": "0x0000b583"}
-    ],
-    "values_from": "memory",
-    "before": 3,
-    "after": 4,
-    "lines": ["Stopped at watchpoint 1 writing 04 to 042B (PC=B583)"]
-  },
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**11. `run_for`**: OK bcd: the BCD credits: Stopped at watchpoint 2 writing 04 to 042C (PC=B58C)
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "milliseconds": 500,
-  "seconds": 300
-}
-```
-
-```json
-{
-  "summary": "run_for 500 ms: OTHER_STOP, frame 673 to 673",
-  "status": "ok",
-  "verdict": "OTHER_STOP",
-  "frame_before": 673,
-  "frame_after": 673,
-  "emulated_before_s": 11.372898,
-  "emulated_after_s": 11.37291,
-  "cycles": 14,
-  "reads": "<volatile>",
-  "cause": "watch 0x42c: 0x0000042c written by pc 0x0000b58c",
-  "stop_seq": 11,
-  "pc": "0x0000b58f",
-  "cpu": ":maincpu",
-  "frame": 673,
-  "regs": {
-    "A": "0x04",
-    "B": "0xcf",
-    "D": "0x04cf",
-    "X": "0xf609",
-    "Y": "0xf2e6",
-    "U": "0x7afa",
-    "PC": "0xb58f",
-    "S": "0x07fc",
-    "CC": "0x80",
-    "DP": "0x00"
-  },
-  "instruction": {
-    "address": "B58F",
-    "bytes": "39",
-    "text": "RTS",
-    "symbol": {"available": false, "why": "no symbol table places this address"},
-    "delta": {"available": false, "why": "no symbol table places this address"}
-  },
-  "following": ["B590: 96 F4    LDA    <$F4", "B592: 27 21    BEQ    $B5B5", "B594: 96 B3    LDA    <$B3", "B596: 84 07    ANDA   #$07", "B598: 26 1A    BNE    $B5B4", "B59A: 8E F6 59 LDX    #$F659", "B59D: 96 F5    LDA    <$F5", "B59F: 27 03    BEQ    $B5A4", "B5A1: 8E F7 49 LDX    #$F749", "B5A4: CE 0A 85 LDU    #$0A85", "B5A7: B6 04 32 LDA    $0432", "B5AA: 27 03    BEQ    $B5AF", "B5AC: CE 0A C3 LDU    #$0AC3"],
-  "errorlog": "<volatile>",
-  "watches": [
-    {
-      "ref": "0x42b",
-      "cpu": ":maincpu",
-      "state": "armed",
-      "reading": {"available": true, "value": 4, "raw_hex": "04"}
-    },
-    {
-      "ref": "0x42c",
-      "cpu": ":maincpu",
-      "state": "armed",
-      "reading": {"available": true, "value": 4, "raw_hex": "04"}
-    }
-  ],
-  "omitted": ["addr", "by", "entry", "fmt", "length", "mode"],
-  "how": "<volatile>",
-  "watch_hit": {
-    "ref": "0x42c",
-    "addr": "0x0000042c",
-    "cpu": ":maincpu",
-    "index": 2,
-    "writes_total": 1,
-    "truncated": false,
-    "writer_pc": "0x0000b58c",
-    "writes": [
-      {"wrote": "0x04", "to": "0x0000042c", "pc": "0x0000b58c"}
-    ],
-    "values_from": "memory",
-    "before": 3,
-    "after": 4,
-    "lines": ["Stopped at watchpoint 2 writing 04 to 042C (PC=B58C)"]
-  },
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**12. `disassemble`**: OK writer: the coin routine: INC $042B, then ADDA $042C, DAA, STA $042C
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "ref": "0xb583",
-  "length": 12
-}
-```
-
-```json
-{
-  "summary": "disassemble 0xb583 (maincpu): 5 lines at 0x0000b583 (maincpu)",
-  "status": "ok",
-  "ref": "0xb583",
-  "addr": "0x0000b583",
-  "length": 12,
-  "lines": ["B583: 7C 04 2B INC    $042B", "B586: 86 01    LDA    #$01", "B588: BB 04 2C ADDA   $042C", "B58B: 19       DAA", "B58C: B7 04 2C STA    $042C"],
-  "cpu": ":maincpu",
-  "flow": ["unknown", "unknown", "unknown", "unknown", "unknown"],
-  "flow_source": "none",
-  "note": "no mnemonic table for cpu type 'm6809' (tables: m68000, v30), so no line is classified",
-  "line_notes": [
-    {"line": 0, "note": "spriteram (0x42B)"},
-    {"line": 2, "note": "spriteram (0x42C)"},
-    {"line": 4, "note": "spriteram (0x42C)"}
-  ],
-  "names": [
-    {"field": "given.ref", "number": "0xb583", "kind": "memory", "name": "maincpu"},
-    {"field": "addr", "number": "0x0000b583", "kind": "memory", "name": "maincpu"}
-  ],
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**13. `record`**: OK routine: recorded 150 frames in ./tmp/demos/gridlee/routine.avi
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "frames": 150,
-  "dest": "./tmp/demos/gridlee/routine.avi",
-  "seconds": 300
-}
-```
-
-```json
-{
-  "summary": "<volatile>",
+  "summary": "run_for 2000 ms: ELAPSED, frame 300 to 419",
   "status": "ok",
   "verdict": "ELAPSED",
-  "frame_before": "<volatile>",
-  "frame_after": "<volatile>",
-  "emulated_before_s": "<volatile>",
-  "emulated_after_s": "<volatile>",
-  "cycles": "<volatile>",
-  "polls": "<volatile>",
-  "lines_ahead": 0,
-  "thread_errors": 0,
-  "console_reruns": 0,
-  "path": "./tmp/demos/gridlee/routine.avi",
-  "frames": 150,
-  "began": true,
-  "frame_begin": "<volatile>",
-  "recording_after": true,
-  "ended": true,
-  "bytes": "<volatile>",
-  "avi_frames": "<volatile>",
-  "frame_end": "<volatile>",
-  "cause": "<volatile>",
-  "stop_seq": "<volatile>",
-  "pc": "<volatile>",
-  "cpu": ":maincpu",
-  "frame": "<volatile>",
-  "regs": "<volatile>",
-  "instruction": "<volatile>",
-  "following": "<volatile>",
-  "errorlog": "<volatile>",
-  "watches": "<volatile>",
-  "omitted": ["addr", "by", "entry", "fmt", "length", "mode"],
-  "how": "<volatile>",
-  "view": "native",
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**14. `run_for`**: OK settle: ran on to frame 856 with no other write
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "milliseconds": 500,
-  "seconds": 300
-}
-```
-
-```json
-{
-  "summary": "run_for 500 ms: ELAPSED, frame 826 to 856",
-  "status": "ok",
-  "verdict": "ELAPSED",
-  "frame_before": 826,
-  "frame_after": 856,
-  "emulated_before_s": 13.973011,
-  "emulated_after_s": 14.473014,
-  "cycles": 625004,
+  "frame_before": 300,
+  "frame_after": 419,
+  "emulated_before_s": 5.085713,
+  "emulated_after_s": 7.085713,
+  "cycles": 2500000,
   "reads": "<volatile>",
   "cause": "the console's `gtime` stop",
-  "stop_seq": 13,
-  "pc": "0x0000c492",
+  "stop_seq": 4,
+  "pc": "0x0000a7d5",
   "cpu": ":maincpu",
-  "frame": 856,
+  "frame": 419,
   "regs": {
     "A": "0x00",
     "B": "0x00",
     "D": "0x0000",
-    "X": "0x0100",
-    "Y": "0x00f1",
-    "U": "0x021e",
-    "PC": "0xc492",
+    "X": "0x0150",
+    "Y": "0x00e1",
+    "U": "0x00e3",
+    "PC": "0xa7d5",
     "S": "0x07fe",
-    "CC": "0xe0",
+    "CC": "0x84",
     "DP": "0x00"
   },
   "instruction": {
-    "address": "C492",
-    "bytes": "9684",
-    "text": "LDA    <$84",
+    "address": "A7D5",
+    "bytes": "2406",
+    "text": "BCC    $A7DD",
     "symbol": {"available": false, "why": "no symbol table places this address"},
     "delta": {"available": false, "why": "no symbol table places this address"}
   },
-  "following": ["C494: 26 22    BNE    $C4B8", "C496: 96 8E    LDA    <$8E", "C498: 26 05    BNE    $C49F", "C49A: B6 02 46 LDA    $0246", "C49D: 27 06    BEQ    $C4A5", "C49F: B6 02 47 LDA    $0247", "C4A2: B7 02 46 STA    $0246", "C4A5: 9F D3    STX    <$D3", "C4A7: A6 0A    LDA    $A,X", "C4A9: 84 40    ANDA   #$40", "C4AB: 26 04    BNE    $C4B1", "C4AD: 86 02    LDA    #$02", "C4AF: 20 02    BRA    $C4B3", "C4B1: 86 04    LDA    #$04"],
-  "errorlog": "<volatile>",
-  "watches": [
-    {
-      "ref": "0x42b",
-      "cpu": ":maincpu",
-      "state": "armed",
-      "reading": {"available": true, "value": 4, "raw_hex": "04"}
-    },
-    {
-      "ref": "0x42c",
-      "cpu": ":maincpu",
-      "state": "armed",
-      "reading": {"available": true, "value": 4, "raw_hex": "04"}
-    }
-  ],
-  "omitted": ["addr", "by", "entry", "fmt", "length", "mode"],
-  "how": "<volatile>",
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**15. `read_memory`**: OK both: credits 4 in binary, 04 in BCD
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "ref": "0x42b",
-  "length": 2
-}
-```
-
-```json
-{
-  "summary": "read_memory 0x42b (spriteram): 2 bytes at 0x0000042b (spriteram): 0404",
-  "status": "ok",
-  "ref": "0x42b",
-  "addr": "0x0000042b",
-  "length": 2,
-  "hex": "0404",
-  "cpu": ":maincpu",
-  "names": [
-    {"field": "given.ref", "number": "0x42b", "kind": "memory", "name": "spriteram"},
-    {"field": "addr", "number": "0x0000042b", "kind": "memory", "name": "spriteram"}
-  ],
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**16. `record`**: OK credits: recorded 150 frames in ./tmp/demos/gridlee/credits.avi
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "frames": 150,
-  "dest": "./tmp/demos/gridlee/credits.avi",
-  "seconds": 300
-}
-```
-
-```json
-{
-  "summary": "<volatile>",
-  "status": "ok",
-  "verdict": "ELAPSED",
-  "frame_before": "<volatile>",
-  "frame_after": "<volatile>",
-  "emulated_before_s": "<volatile>",
-  "emulated_after_s": "<volatile>",
-  "cycles": "<volatile>",
-  "polls": "<volatile>",
-  "lines_ahead": 0,
-  "thread_errors": 0,
-  "console_reruns": 0,
-  "path": "./tmp/demos/gridlee/credits.avi",
-  "frames": 150,
-  "began": true,
-  "frame_begin": "<volatile>",
-  "recording_after": true,
-  "ended": true,
-  "bytes": "<volatile>",
-  "avi_frames": "<volatile>",
-  "frame_end": "<volatile>",
-  "cause": "<volatile>",
-  "stop_seq": "<volatile>",
-  "pc": "<volatile>",
-  "cpu": ":maincpu",
-  "frame": "<volatile>",
-  "regs": "<volatile>",
-  "instruction": "<volatile>",
-  "following": "<volatile>",
-  "errorlog": "<volatile>",
-  "watches": "<volatile>",
-  "omitted": ["addr", "by", "entry", "fmt", "length", "mode"],
-  "how": "<volatile>",
-  "view": "native",
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**17. `state_write`**: OK save: state four-credits saved at frame 1009
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "method": "save",
-  "name": "four_credits"
-}
-```
-
-```json
-{
-  "summary": "<volatile>",
-  "status": "ok",
-  "name": "four-credits",
-  "path": "./tmp/demos/gridlee/gridlee-states/sta/gridlee/four-credits.sta",
-  "bytes": "<volatile>",
-  "frame": 1009,
-  "pc": "0x0000fd80",
+  "following": ["A7D7: EC A4    LDD    ,Y", "A7D9: AF A4    STX    ,Y", "A7DB: ED C4    STD    ,U", "A7DD: 33 A4    LEAU   ,Y", "A7DF: 31 3E    LEAY   -$2,Y", "A7E1: 11 93 80 CMPU   <$80", "A7E4: 26 E6    BNE    $A7CC", "A7E6: DE 84    LDU    <$84", "A7E8: 31 5E    LEAY   -$2,U", "A7EA: DC 80    LDD    <$80", "A7EC: C3 00 02 ADDD   #$0002", "A7EF: DD 80    STD    <$80", "A7F1: 11 93 80 CMPU   <$80", "A7F4: 26 D6    BNE    $A7CC"],
   "errorlog": "<volatile>",
   "session": {
     "alive": true,
@@ -1513,7 +299,7 @@ Every call of the run with its reply, in order: 35 calls. `<volatile>` stands fo
 
 </details>
 
-**18. `input`**: OK press start: START stopped on the binary: Stopped at watchpoint 1 writing 03 to 042B (PC=D676)
+**5. `input`**: OK player start: START pressed
 
 <details><summary>call and reply</summary>
 
@@ -1521,22 +307,21 @@ Every call of the run with its reply, in order: 35 calls. `<volatile>` stands fo
 {
   "port": ":IN1",
   "field": "1 Player Start",
-  "frames": 4,
-  "seconds": 300
+  "frames": 4
 }
 ```
 
 ```json
 {
-  "summary": "input :IN1 '1 Player Start': still HELD from frame 1009, releases at 1013",
+  "summary": "input :IN1 '1 Player Start': held 4 frames, active True, released at frame 423",
   "status": "ok",
-  "verdict": "OTHER_STOP",
-  "frame_before": 1009,
-  "frame_after": 1010,
-  "emulated_before_s": 17.064978,
-  "emulated_after_s": 17.083171,
-  "cycles": 22741,
-  "polls": 2,
+  "verdict": "ELAPSED",
+  "frame_before": 419,
+  "frame_after": 424,
+  "emulated_before_s": 7.096336,
+  "emulated_after_s": 7.180815,
+  "cycles": 105599,
+  "polls": 6,
   "lines_ahead": 0,
   "thread_errors": 0,
   "console_reruns": 0,
@@ -1550,842 +335,21 @@ Every call of the run with its reply, in order: 35 calls. `<volatile>` stands fo
   "mask": "0x00000004",
   "defvalue": "0x00000004",
   "port_before": "0x000000cf",
-  "frame_set": 1009,
-  "released": false,
-  "active": {
-    "available": false,
-    "why": "the field is still HELD: the port is read at its release, which the run has not reached"
-  },
-  "port_held": {
-    "available": false,
-    "why": "the field is still HELD: the port is read at its release, which the run has not reached"
-  },
-  "frame_release_planned": 1013,
-  "note": "the field is still HELD: the run stopped before the release frame, and the script releases it when the machine reaches it",
-  "cause": "watch 0x42b: 0x0000042b written by pc 0x0000d676",
-  "stop_seq": 15,
-  "pc": "0x0000d679",
-  "cpu": ":maincpu",
-  "frame": 1010,
-  "regs": {
-    "A": "0xcb",
-    "B": "0xff",
-    "D": "0xcbff",
-    "X": "0x0431",
-    "Y": "0x00f1",
-    "U": "0xc66d",
-    "PC": "0xd679",
-    "S": "0x07fc",
-    "CC": "0xa0",
-    "DP": "0x00"
-  },
-  "instruction": {
-    "address": "D679",
-    "bytes": "8699",
-    "text": "LDA    #$99",
-    "symbol": {"available": false, "why": "no symbol table places this address"},
-    "delta": {"available": false, "why": "no symbol table places this address"}
-  },
-  "following": ["D67B: BB 04 2C ADDA   $042C", "D67E: 19       DAA", "D67F: B7 04 2C STA    $042C", "D682: 39       RTS", "D683: 8E 04 31 LDX    #$0431", "D686: C6 5F    LDB    #$5F", "D688: 6F 85    CLR    B,X", "D68A: 5A       DECB", "D68B: 2A FB    BPL    $D688", "D68D: 39       RTS", "D68E: 0F B9    CLR    <$B9", "D690: D6 9A    LDB    <$9A", "D692: 86 03    LDA    #$03", "D694: 3D       MUL", "D695: 8E AB 76 LDX    #$AB76", "D698: 3A       ABX"],
-  "errorlog": "<volatile>",
-  "watches": [
-    {
-      "ref": "0x42b",
-      "cpu": ":maincpu",
-      "state": "armed",
-      "reading": {"available": true, "value": 3, "raw_hex": "03"}
-    },
-    {
-      "ref": "0x42c",
-      "cpu": ":maincpu",
-      "state": "armed",
-      "reading": {"available": true, "value": 4, "raw_hex": "04"}
-    }
-  ],
-  "omitted": ["addr", "by", "entry", "fmt", "length", "mode"],
-  "how": "<volatile>",
-  "watch_hit": {
-    "ref": "0x42b",
-    "addr": "0x0000042b",
-    "cpu": ":maincpu",
-    "index": 1,
-    "writes_total": 1,
-    "truncated": false,
-    "writer_pc": "0x0000d676",
-    "writes": [
-      {"wrote": "0x03", "to": "0x0000042b", "pc": "0x0000d676"}
-    ],
-    "values_from": "memory",
-    "before": 4,
-    "after": 3,
-    "lines": ["Stopped at watchpoint 1 writing 03 to 042B (PC=D676)"]
-  },
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**19. `run_for`**: OK start bcd: then on the BCD credits: Stopped at watchpoint 2 writing 03 to 042C (PC=D67F)
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "frames": 1,
-  "seconds": 300
-}
-```
-
-```json
-{
-  "summary": "run_for 1 frame: OTHER_STOP, frame 1010 to 1010",
-  "status": "ok",
-  "verdict": "OTHER_STOP",
-  "frame_before": 1010,
-  "frame_after": 1010,
-  "emulated_before_s": 17.083182,
-  "emulated_after_s": 17.083182,
-  "cycles": 0,
-  "polls": 1,
-  "cause": "watch 0x42c: 0x0000042c written by pc 0x0000d67f",
-  "stop_seq": 16,
-  "pc": "0x0000d682",
-  "cpu": ":maincpu",
-  "frame": 1010,
-  "regs": {
-    "A": "0x03",
-    "B": "0xff",
-    "D": "0x03ff",
-    "X": "0x0431",
-    "Y": "0x00f1",
-    "U": "0xc66d",
-    "PC": "0xd682",
-    "S": "0x07fc",
-    "CC": "0x81",
-    "DP": "0x00"
-  },
-  "instruction": {
-    "address": "D682",
-    "bytes": "39",
-    "text": "RTS",
-    "symbol": {"available": false, "why": "no symbol table places this address"},
-    "delta": {"available": false, "why": "no symbol table places this address"}
-  },
-  "following": ["D683: 8E 04 31    LDX    #$0431", "D686: C6 5F       LDB    #$5F", "D688: 6F 85       CLR    B,X", "D68A: 5A          DECB", "D68B: 2A FB       BPL    $D688", "D68D: 39          RTS", "D68E: 0F B9       CLR    <$B9", "D690: D6 9A       LDB    <$9A", "D692: 86 03       LDA    #$03", "D694: 3D          MUL", "D695: 8E AB 76    LDX    #$AB76", "D698: 3A          ABX", "D699: A6 80       LDA    ,X+", "D69B: B7 01 BC    STA    $01BC", "D69E: EC 84       LDD    ,X", "D6A0: 10 83 10 10 CMPD   #$1010"],
-  "errorlog": "<volatile>",
-  "watches": [
-    {
-      "ref": "0x42b",
-      "cpu": ":maincpu",
-      "state": "armed",
-      "reading": {"available": true, "value": 3, "raw_hex": "03"}
-    },
-    {
-      "ref": "0x42c",
-      "cpu": ":maincpu",
-      "state": "armed",
-      "reading": {"available": true, "value": 3, "raw_hex": "03"}
-    }
-  ],
-  "omitted": ["addr", "by", "entry", "fmt", "length", "mode"],
-  "how": "<volatile>",
-  "watch_hit": {
-    "ref": "0x42c",
-    "addr": "0x0000042c",
-    "cpu": ":maincpu",
-    "index": 2,
-    "writes_total": 1,
-    "truncated": false,
-    "writer_pc": "0x0000d67f",
-    "writes": [
-      {"wrote": "0x03", "to": "0x0000042c", "pc": "0x0000d67f"}
-    ],
-    "values_from": "memory",
-    "before": 4,
-    "after": 3,
-    "lines": ["Stopped at watchpoint 2 writing 03 to 042C (PC=D67F)"]
-  },
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**20. `history`**: OK trail: the trail: DEC $042B, then LDA #$99, ADDA $042C, DAA, STA $042C
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "limit": 8
-}
-```
-
-```json
-{
-  "summary": "history: 8 instructions of 8 asked",
-  "status": "ok",
-  "asked": 8,
-  "lines": ["D68B: BPL    $D688", "D68D: RTS", "C5AD: JSR    $D676", "D676: DEC    $042B", "D679: LDA    #$99", "D67B: ADDA   $042C", "D67E: DAA", "D67F: STA    $042C"],
-  "cpu": ":maincpu",
-  "line_notes": [
-    {"line": 3, "note": "spriteram (0x42B)"},
-    {"line": 5, "note": "spriteram (0x42C)"},
-    {"line": 7, "note": "spriteram (0x42C)"}
-  ],
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**21. `registers`**: OK registers: the stop landed at PC 0xd682, A 0x03
-
-<details><summary>call and reply</summary>
-
-```json
-{}
-```
-
-```json
-{
-  "summary": "registers: 10 registers",
-  "status": "ok",
-  "regs": {
-    "A": "0x03",
-    "B": "0xff",
-    "D": "0x03ff",
-    "X": "0x0431",
-    "Y": "0x00f1",
-    "U": "0xc66d",
-    "PC": "0xd682",
-    "S": "0x07fc",
-    "CC": "0x81",
-    "DP": "0x00"
-  },
-  "register_bits": {"A": 8, "B": 8, "D": 16, "X": 16, "Y": 16, "U": 16, "PC": 16, "S": 16, "CC": 8, "DP": 8},
-  "cpu": ":maincpu",
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**22. `declaration_clear`**: OK unwatch: both watches cleared
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "kind": "watch",
-  "all": true
-}
-```
-
-```json
-{
-  "summary": "declaration_clear watch all: 2 cleared, 2 disarmed",
-  "status": "ok",
-  "declarations_cleared": 2,
-  "disarmed": ["1 @ 042B-042B write", "2 @ 042C-042C write"],
-  "while_running": false,
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**23. `record`**: OK play: the game plays on for eight seconds
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "frames": 480,
-  "dest": "./tmp/demos/gridlee/play.avi",
-  "seconds": 300
-}
-```
-
-```json
-{
-  "summary": "<volatile>",
-  "status": "ok",
-  "verdict": "ELAPSED",
-  "frame_before": "<volatile>",
-  "frame_after": "<volatile>",
-  "emulated_before_s": "<volatile>",
-  "emulated_after_s": "<volatile>",
-  "cycles": "<volatile>",
-  "polls": "<volatile>",
-  "lines_ahead": 0,
-  "thread_errors": 0,
-  "console_reruns": 0,
-  "path": "./tmp/demos/gridlee/play.avi",
-  "frames": 480,
-  "began": true,
-  "frame_begin": "<volatile>",
-  "recording_after": true,
-  "ended": true,
-  "bytes": "<volatile>",
-  "avi_frames": "<volatile>",
-  "frame_end": "<volatile>",
-  "cause": "<volatile>",
-  "stop_seq": "<volatile>",
-  "pc": "<volatile>",
-  "cpu": ":maincpu",
-  "frame": "<volatile>",
-  "regs": "<volatile>",
-  "instruction": "<volatile>",
-  "following": "<volatile>",
-  "errorlog": "<volatile>",
-  "view": "native",
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**24. `read_memory`**: OK after start: credits 3 in binary, 03 in BCD
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "ref": "0x42b",
-  "length": 2
-}
-```
-
-```json
-{
-  "summary": "read_memory 0x42b (spriteram): 2 bytes at 0x0000042b (spriteram): 0303",
-  "status": "ok",
-  "ref": "0x42b",
-  "addr": "0x0000042b",
-  "length": 2,
-  "hex": "0303",
-  "cpu": ":maincpu",
-  "names": [
-    {"field": "given.ref", "number": "0x42b", "kind": "memory", "name": "spriteram"},
-    {"field": "addr", "number": "0x0000042b", "kind": "memory", "name": "spriteram"}
-  ],
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**25. `screen_view`**: OK screen: the game in play, 256x240
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "mode": "render",
-  "dest": "./tmp/demos/gridlee/screen.png",
-  "scale": 2
-}
-```
-
-```json
-{
-  "summary": "screen_view render :screen frame 1493 from indices; 512x480 PNG x2, inline",
-  "status": "ok",
-  "mode": "render",
-  "screen": ":screen",
-  "width": 256,
-  "height": 240,
-  "frame_screen": 1493,
-  "palette": ":palette",
-  "entries": 2048,
-  "screen_indexed": true,
-  "crop": [0, 0, 256, 240],
-  "image": {
-    "path": "./tmp/demos/gridlee/screen.png",
-    "bytes": "<volatile>",
-    "sha256": "<volatile>",
-    "width": 512,
-    "height": 480,
-    "scale": 2,
-    "indexed": false,
-    "inline": true
-  },
-  "evaluated_by": "one step",
-  "lines_ahead": 0,
-  "thread_errors": 0,
-  "console_reruns": 0,
-  "call": "MAME_MCP_LUA_END#9",
-  "pc_before": "0x0000fd80",
-  "cause": "screen_view: one step",
-  "stop_seq": 18,
-  "pc": "0x0000fd82",
-  "cpu": ":maincpu",
-  "frame": 1493,
-  "regs": {
-    "A": "0x00",
-    "B": "0x00",
-    "D": "0x0000",
-    "X": "0x0204",
-    "Y": "0x00f1",
-    "U": "0x0080",
-    "PC": "0xfd82",
-    "S": "0x07f4",
-    "CC": "0xd8",
-    "DP": "0x00"
-  },
-  "instruction": {
-    "address": "FD82",
-    "bytes": "96B2",
-    "text": "LDA    <$B2",
-    "symbol": {"available": false, "why": "no symbol table places this address"},
-    "delta": {"available": false, "why": "no symbol table places this address"}
-  },
-  "following": ["FD84: 84 03    ANDA   #$03", "FD86: 26 04    BNE    $FD8C", "FD88: 0C B3    INC    <$B3", "FD8A: 0C B4    INC    <$B4", "FD8C: B6 03 BE LDA    $03BE", "FD8F: 26 28    BNE    $FDB9", "FD91: F6 95 01 LDB    $9501", "FD94: 1F 98    TFR    B,A", "FD96: D0 BD    SUBB   <$BD", "FD98: C4 0F    ANDB   #$0F", "FD9A: 85 10    BITA   #$10", "FD9C: 26 01    BNE    $FD9F", "FD9E: 50       NEGB", "FD9F: DB BF    ADDB   <$BF", "FDA1: D7 BF    STB    <$BF"],
-  "errorlog": "<volatile>",
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-Also attached: image/png.
-
-</details>
-
-**26. `record`**: OK view: recorded 150 frames in ./tmp/demos/gridlee/view.avi
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "frames": 150,
-  "dest": "./tmp/demos/gridlee/view.avi",
-  "seconds": 300
-}
-```
-
-```json
-{
-  "summary": "<volatile>",
-  "status": "ok",
-  "verdict": "ELAPSED",
-  "frame_before": "<volatile>",
-  "frame_after": "<volatile>",
-  "emulated_before_s": "<volatile>",
-  "emulated_after_s": "<volatile>",
-  "cycles": "<volatile>",
-  "polls": "<volatile>",
-  "lines_ahead": 0,
-  "thread_errors": 0,
-  "console_reruns": 0,
-  "path": "./tmp/demos/gridlee/view.avi",
-  "frames": 150,
-  "began": true,
-  "frame_begin": "<volatile>",
-  "recording_after": true,
-  "ended": true,
-  "bytes": "<volatile>",
-  "avi_frames": "<volatile>",
-  "frame_end": "<volatile>",
-  "cause": "<volatile>",
-  "stop_seq": "<volatile>",
-  "pc": "<volatile>",
-  "cpu": ":maincpu",
-  "frame": "<volatile>",
-  "regs": "<volatile>",
-  "instruction": "<volatile>",
-  "following": "<volatile>",
-  "errorlog": "<volatile>",
-  "view": "native",
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": false,
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**27. `state_write`**: OK load: state four-credits loaded and verified, frame 1009
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "method": "load",
-  "name": "four_credits"
-}
-```
-
-```json
-{
-  "summary": "state_write load: four-credits, rom_check OK, verified True, frame 1009, pc 0x0000fd80",
-  "status": "ok",
-  "name": "four-credits",
-  "path": "./tmp/demos/gridlee/gridlee-states/sta/gridlee/four-credits.sta",
-  "rom_check": "OK",
-  "verified": true,
-  "saved": {"frame": 1009, "pc": "0x0000fd80"},
-  "output": "State load attempted.  Please refer to window message popup for results.",
-  "mark": "<volatile>",
-  "cause": "stateload four-credits",
-  "stop_seq": 20,
-  "pc": "0x0000fd80",
-  "cpu": ":maincpu",
-  "frame": 1009,
-  "regs": {
-    "A": "0xfd",
-    "B": "0xa2",
-    "D": "0xfda2",
-    "X": "0x0100",
-    "Y": "0x00f1",
-    "U": "0xc66d",
-    "PC": "0xfd80",
-    "S": "0x07f4",
-    "CC": "0xf4",
-    "DP": "0x00"
-  },
-  "instruction": {
-    "address": "FD80",
-    "bytes": "0CB2",
-    "text": "INC    <$B2",
-    "symbol": {"available": false, "why": "no symbol table places this address"},
-    "delta": {"available": false, "why": "no symbol table places this address"}
-  },
-  "following": ["FD82: 96 B2    LDA    <$B2", "FD84: 84 03    ANDA   #$03", "FD86: 26 04    BNE    $FD8C", "FD88: 0C B3    INC    <$B3", "FD8A: 0C B4    INC    <$B4", "FD8C: B6 03 BE LDA    $03BE", "FD8F: 26 28    BNE    $FDB9", "FD91: F6 95 01 LDB    $9501", "FD94: 1F 98    TFR    B,A", "FD96: D0 BD    SUBB   <$BD", "FD98: C4 0F    ANDB   #$0F", "FD9A: 85 10    BITA   #$10", "FD9C: 26 01    BNE    $FD9F", "FD9E: 50       NEGB", "FD9F: DB BF    ADDB   <$BF"],
-  "errorlog": "<volatile>",
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": true,
-    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**28. `read_memory`**: OK back: credits 4 in binary, 04 in BCD
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "ref": "0x42b",
-  "length": 2
-}
-```
-
-```json
-{
-  "summary": "read_memory 0x42b (spriteram): 2 bytes at 0x0000042b (spriteram): 0404",
-  "status": "ok",
-  "ref": "0x42b",
-  "addr": "0x0000042b",
-  "length": 2,
-  "hex": "0404",
-  "cpu": ":maincpu",
-  "names": [
-    {"field": "given.ref", "number": "0x42b", "kind": "memory", "name": "spriteram"},
-    {"field": "addr", "number": "0x0000042b", "kind": "memory", "name": "spriteram"}
-  ],
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": true,
-    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**29. `input`**: OK coin 5: a coin, held four frames and released
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "port": ":IN1",
-  "field": "Coin 1",
-  "frames": 4,
-  "seconds": 300
-}
-```
-
-```json
-{
-  "summary": "input :IN1 'Coin 1': held 4 frames, active True, released at frame 1013",
-  "status": "ok",
-  "verdict": "ELAPSED",
-  "frame_before": 1009,
-  "frame_after": 1014,
-  "emulated_before_s": 17.064975,
-  "emulated_after_s": 17.149456,
-  "cycles": {
-    "available": false,
-    "why": "MAME's debugger refreshes `totalcycles` only when the cpu executes, so right after `state_write(method=load)` replaced the machine it still holds the count from before; the next run reports cycles"
-  },
-  "polls": 5,
-  "lines_ahead": 0,
-  "thread_errors": 0,
-  "console_reruns": 0,
-  "route": "ioport",
-  "port": ":IN1",
-  "field": "Coin 1",
-  "value": "0x00000001",
-  "frames": 4,
-  "name": "Coin 1",
-  "player": 0,
-  "mask": "0x00000001",
-  "defvalue": "0x00000001",
-  "port_before": "0x000000cf",
-  "frame_set": 1009,
-  "released": true,
-  "port_held": "0x000000ce",
-  "frame_released": 1013,
-  "active": true,
-  "cause": "the `gvblank` stop of the last frame asked",
-  "stop_seq": 21,
-  "pc": "0x0000fd80",
-  "cpu": ":maincpu",
-  "frame": 1014,
-  "regs": {
-    "A": "0xfd",
-    "B": "0x9d",
-    "D": "0xfd9d",
-    "X": "0x0100",
-    "Y": "0x00f1",
-    "U": "0xc66d",
-    "PC": "0xfd80",
-    "S": "0x07f4",
-    "CC": "0xf4",
-    "DP": "0x00"
-  },
-  "instruction": {
-    "address": "FD80",
-    "bytes": "0CB2",
-    "text": "INC    <$B2",
-    "symbol": {"available": false, "why": "no symbol table places this address"},
-    "delta": {"available": false, "why": "no symbol table places this address"}
-  },
-  "following": ["FD82: 96 B2    LDA    <$B2", "FD84: 84 03    ANDA   #$03", "FD86: 26 04    BNE    $FD8C", "FD88: 0C B3    INC    <$B3", "FD8A: 0C B4    INC    <$B4", "FD8C: B6 03 BE LDA    $03BE", "FD8F: 26 28    BNE    $FDB9", "FD91: F6 95 01 LDB    $9501", "FD94: 1F 98    TFR    B,A", "FD96: D0 BD    SUBB   <$BD", "FD98: C4 0F    ANDB   #$0F", "FD9A: 85 10    BITA   #$10", "FD9C: 26 01    BNE    $FD9F", "FD9E: 50       NEGB", "FD9F: DB BF    ADDB   <$BF"],
-  "errorlog": "<volatile>",
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": true,
-    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**30. `record`**: OK fifth credit: recorded 150 frames in ./tmp/demos/gridlee/fifth-credit.avi
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "frames": 150,
-  "dest": "./tmp/demos/gridlee/fifth-credit.avi",
-  "seconds": 300
-}
-```
-
-```json
-{
-  "summary": "<volatile>",
-  "status": "ok",
-  "verdict": "ELAPSED",
-  "frame_before": "<volatile>",
-  "frame_after": "<volatile>",
-  "emulated_before_s": "<volatile>",
-  "emulated_after_s": "<volatile>",
-  "cycles": "<volatile>",
-  "polls": "<volatile>",
-  "lines_ahead": 0,
-  "thread_errors": 0,
-  "console_reruns": 0,
-  "path": "./tmp/demos/gridlee/fifth-credit.avi",
-  "frames": 150,
-  "began": true,
-  "frame_begin": "<volatile>",
-  "recording_after": true,
-  "ended": true,
-  "bytes": "<volatile>",
-  "avi_frames": "<volatile>",
-  "frame_end": "<volatile>",
-  "cause": "<volatile>",
-  "stop_seq": "<volatile>",
-  "pc": "<volatile>",
-  "cpu": ":maincpu",
-  "frame": "<volatile>",
-  "regs": "<volatile>",
-  "instruction": "<volatile>",
-  "following": "<volatile>",
-  "errorlog": "<volatile>",
-  "view": "native",
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": true,
-    "note": "<volatile>",
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**31. `read_memory`**: OK five: credits 5 in binary, 05 in BCD
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "ref": "0x42b",
-  "length": 2
-}
-```
-
-```json
-{
-  "summary": "read_memory 0x42b (spriteram): 2 bytes at 0x0000042b (spriteram): 0505",
-  "status": "ok",
-  "ref": "0x42b",
-  "addr": "0x0000042b",
-  "length": 2,
-  "hex": "0505",
-  "cpu": ":maincpu",
-  "names": [
-    {"field": "given.ref", "number": "0x42b", "kind": "memory", "name": "spriteram"},
-    {"field": "addr", "number": "0x0000042b", "kind": "memory", "name": "spriteram"}
-  ],
-  "session": {
-    "alive": true,
-    "running": false,
-    "altered": true,
-    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
-    "omitted": ["altering_writes", "console"],
-    "how": "<volatile>"
-  }
-}
-```
-
-</details>
-
-**32. `input`**: OK start again: START, held four frames and released
-
-<details><summary>call and reply</summary>
-
-```json
-{
-  "port": ":IN1",
-  "field": "1 Player Start",
-  "frames": 4,
-  "seconds": 300
-}
-```
-
-```json
-{
-  "summary": "input :IN1 '1 Player Start': held 4 frames, active True, released at frame 1171",
-  "status": "ok",
-  "verdict": "ELAPSED",
-  "frame_before": 1167,
-  "frame_after": 1172,
-  "emulated_before_s": 19.734546,
-  "emulated_after_s": 19.819023,
-  "cycles": 105597,
-  "polls": 5,
-  "lines_ahead": 0,
-  "thread_errors": 0,
-  "console_reruns": 0,
-  "route": "ioport",
-  "port": ":IN1",
-  "field": "1 Player Start",
-  "value": "0x00000001",
-  "frames": 4,
-  "name": "1 Player Start",
-  "player": 0,
-  "mask": "0x00000004",
-  "defvalue": "0x00000004",
-  "port_before": "0x000000cf",
-  "frame_set": 1167,
+  "frame_set": 419,
   "released": true,
   "port_held": "0x000000cb",
-  "frame_released": 1171,
+  "frame_released": 423,
   "active": true,
   "cause": "the `gvblank` stop of the last frame asked",
-  "stop_seq": 23,
+  "stop_seq": 5,
   "pc": "0x0000fd80",
   "cpu": ":maincpu",
-  "frame": 1172,
+  "frame": 424,
   "regs": {
     "A": "0xdd",
     "B": "0xdd",
     "D": "0xdddd",
-    "X": "0x3a26",
+    "X": "0x4748",
     "Y": "0x03ff",
     "U": "0x0433",
     "PC": "0xfd80",
@@ -2405,6 +369,339 @@ Also attached: image/png.
   "session": {
     "alive": true,
     "running": false,
+    "altered": false,
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**6. `run_for`**: OK ready: ran to frame 604, 3801602 cycles
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "frames": 180,
+  "seconds": 300
+}
+```
+
+```json
+{
+  "summary": "run_for 180 frames: ELAPSED, frame 424 to 604",
+  "status": "ok",
+  "verdict": "ELAPSED",
+  "frame_before": 424,
+  "frame_after": 604,
+  "emulated_before_s": 7.180815,
+  "emulated_after_s": 10.222097,
+  "cycles": 3801602,
+  "polls": 180,
+  "cause": "the `gvblank` stop of the last frame asked",
+  "stop_seq": 6,
+  "pc": "0x0000fd80",
+  "cpu": ":maincpu",
+  "frame": 604,
+  "regs": {
+    "A": "0x00",
+    "B": "0x76",
+    "D": "0x0076",
+    "X": "0x0014",
+    "Y": "0xf2e6",
+    "U": "0x4071",
+    "PC": "0xfd80",
+    "S": "0x07f4",
+    "CC": "0xd4",
+    "DP": "0x00"
+  },
+  "instruction": {
+    "address": "FD80",
+    "bytes": "0CB2",
+    "text": "INC    <$B2",
+    "symbol": {"available": false, "why": "no symbol table places this address"},
+    "delta": {"available": false, "why": "no symbol table places this address"}
+  },
+  "following": ["FD82: 96 B2    LDA    <$B2", "FD84: 84 03    ANDA   #$03", "FD86: 26 04    BNE    $FD8C", "FD88: 0C B3    INC    <$B3", "FD8A: 0C B4    INC    <$B4", "FD8C: B6 03 BE LDA    $03BE", "FD8F: 26 28    BNE    $FDB9", "FD91: F6 95 01 LDB    $9501", "FD94: 1F 98    TFR    B,A", "FD96: D0 BD    SUBB   <$BD", "FD98: C4 0F    ANDB   #$0F", "FD9A: 85 10    BITA   #$10", "FD9C: 26 01    BNE    $FD9F", "FD9E: 50       NEGB", "FD9F: DB BF    ADDB   <$BF"],
+  "errorlog": "<volatile>",
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": false,
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**7. `input`**: OK fire: the fire button opens the round
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "port": ":IN0",
+  "field": "P1 Button 1",
+  "frames": 2
+}
+```
+
+```json
+{
+  "summary": "input :IN0 'P1 Button 1': held 2 frames, active True, released at frame 606",
+  "status": "ok",
+  "verdict": "ELAPSED",
+  "frame_before": 604,
+  "frame_after": 607,
+  "emulated_before_s": 10.222097,
+  "emulated_after_s": 10.272784,
+  "cycles": 63359,
+  "polls": 3,
+  "lines_ahead": 0,
+  "thread_errors": 0,
+  "console_reruns": 0,
+  "route": "ioport",
+  "port": ":IN0",
+  "field": "P1 Button 1",
+  "value": "0x00000001",
+  "frames": 2,
+  "name": "P1 Button 1",
+  "player": 0,
+  "mask": "0x00000001",
+  "defvalue": "0x00000001",
+  "port_before": "0x000000ff",
+  "frame_set": 604,
+  "released": true,
+  "port_held": "0x000000fe",
+  "frame_released": 606,
+  "active": true,
+  "cause": "the `gvblank` stop of the last frame asked",
+  "stop_seq": 7,
+  "pc": "0x0000fd80",
+  "cpu": ":maincpu",
+  "frame": 607,
+  "regs": {
+    "A": "0x00",
+    "B": "0x73",
+    "D": "0x0073",
+    "X": "0x0014",
+    "Y": "0xf2e6",
+    "U": "0x4071",
+    "PC": "0xfd80",
+    "S": "0x07f4",
+    "CC": "0xd4",
+    "DP": "0x00"
+  },
+  "instruction": {
+    "address": "FD80",
+    "bytes": "0CB2",
+    "text": "INC    <$B2",
+    "symbol": {"available": false, "why": "no symbol table places this address"},
+    "delta": {"available": false, "why": "no symbol table places this address"}
+  },
+  "following": ["FD82: 96 B2    LDA    <$B2", "FD84: 84 03    ANDA   #$03", "FD86: 26 04    BNE    $FD8C", "FD88: 0C B3    INC    <$B3", "FD8A: 0C B4    INC    <$B4", "FD8C: B6 03 BE LDA    $03BE", "FD8F: 26 28    BNE    $FDB9", "FD91: F6 95 01 LDB    $9501", "FD94: 1F 98    TFR    B,A", "FD96: D0 BD    SUBB   <$BD", "FD98: C4 0F    ANDB   #$0F", "FD9A: 85 10    BITA   #$10", "FD9C: 26 01    BNE    $FD9F", "FD9E: 50       NEGB", "FD9F: DB BF    ADDB   <$BF"],
+  "errorlog": "<volatile>",
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": false,
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**8. `run_for`**: OK level: ran to frame 757, 3168001 cycles
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "frames": 150,
+  "seconds": 300
+}
+```
+
+```json
+{
+  "summary": "run_for 150 frames: ELAPSED, frame 607 to 757",
+  "status": "ok",
+  "verdict": "ELAPSED",
+  "frame_before": 607,
+  "frame_after": 757,
+  "emulated_before_s": 10.272784,
+  "emulated_after_s": 12.807185,
+  "cycles": 3168001,
+  "polls": 150,
+  "cause": "the `gvblank` stop of the last frame asked",
+  "stop_seq": 8,
+  "pc": "0x0000fd80",
+  "cpu": ":maincpu",
+  "frame": 757,
+  "regs": {
+    "A": "0x00",
+    "B": "0x00",
+    "D": "0x0000",
+    "X": "0x0204",
+    "Y": "0x00f1",
+    "U": "0x0080",
+    "PC": "0xfd80",
+    "S": "0x07f4",
+    "CC": "0xf4",
+    "DP": "0x00"
+  },
+  "instruction": {
+    "address": "FD80",
+    "bytes": "0CB2",
+    "text": "INC    <$B2",
+    "symbol": {"available": false, "why": "no symbol table places this address"},
+    "delta": {"available": false, "why": "no symbol table places this address"}
+  },
+  "following": ["FD82: 96 B2    LDA    <$B2", "FD84: 84 03    ANDA   #$03", "FD86: 26 04    BNE    $FD8C", "FD88: 0C B3    INC    <$B3", "FD8A: 0C B4    INC    <$B4", "FD8C: B6 03 BE LDA    $03BE", "FD8F: 26 28    BNE    $FDB9", "FD91: F6 95 01 LDB    $9501", "FD94: 1F 98    TFR    B,A", "FD96: D0 BD    SUBB   <$BD", "FD98: C4 0F    ANDB   #$0F", "FD9A: 85 10    BITA   #$10", "FD9C: 26 01    BNE    $FD9F", "FD9E: 50       NEGB", "FD9F: DB BF    ADDB   <$BF"],
+  "errorlog": "<volatile>",
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": false,
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**9. `read_memory`**: OK character: the character's three sprites at 0x1c1, its feet on column 0x7e
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "ref": "0x1c1",
+  "length": 9
+}
+```
+
+```json
+{
+  "summary": "read_memory 0x1c1 (spriteram): 9 bytes at 0x000001c1 (spriteram): 53be8251be7a54ae7e",
+  "status": "ok",
+  "ref": "0x1c1",
+  "addr": "0x000001c1",
+  "length": 9,
+  "hex": "53be8251be7a54ae7e",
+  "cpu": ":maincpu",
+  "names": [
+    {"field": "given.ref", "number": "0x1c1", "kind": "memory", "name": "spriteram"},
+    {"field": "addr", "number": "0x000001c1", "kind": "memory", "name": "spriteram"}
+  ],
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": false,
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**10. `read_memory`**: OK ball: the ball (picture 0xbd) over its shadow (picture 0x3e), both on column 0x7d
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "ref": "0x173",
+  "length": 6
+}
+```
+
+```json
+{
+  "summary": "read_memory 0x173 (spriteram): 6 bytes at 0x00000173 (spriteram): 3e9e7dbd8d7d",
+  "status": "ok",
+  "ref": "0x173",
+  "addr": "0x00000173",
+  "length": 6,
+  "hex": "3e9e7dbd8d7d",
+  "cpu": ":maincpu",
+  "names": [
+    {"field": "given.ref", "number": "0x173", "kind": "memory", "name": "spriteram"},
+    {"field": "addr", "number": "0x00000173", "kind": "memory", "name": "spriteram"}
+  ],
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": false,
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**11. `lua`**: OK walk out: the trackball armed to walk the character right
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "script": "local f=manager.machine.ioport.ports[\":TRACK0_X\"].fields[\"Trackball X\"] local n=0 _G._walk=emu.add_machine_frame_notifier(function() n=n+1 if n<=140 then f:set_value((250-n*4)%256) end end) print(\"trackball right\")",
+  "seconds": 300
+}
+```
+
+```json
+{
+  "summary": "lua: 16 chars back, pc 0x0000fd82 after one step",
+  "status": "ok",
+  "script_chars": 214,
+  "evaluated_by": "one step",
+  "lines_ahead": 0,
+  "call": "MAME_MCP_LUA_END#4",
+  "pc_before": "0x0000fd80",
+  "thread_errors": 0,
+  "console_reruns": 0,
+  "output": "trackball right\n",
+  "clipped": false,
+  "cause": "lua: one step",
+  "stop_seq": 9,
+  "pc": "0x0000fd82",
+  "cpu": ":maincpu",
+  "frame": 757,
+  "regs": {
+    "A": "0x00",
+    "B": "0x00",
+    "D": "0x0000",
+    "X": "0x0204",
+    "Y": "0x00f1",
+    "U": "0x0080",
+    "PC": "0xfd82",
+    "S": "0x07f4",
+    "CC": "0xf8",
+    "DP": "0x00"
+  },
+  "instruction": {
+    "address": "FD82",
+    "bytes": "96B2",
+    "text": "LDA    <$B2",
+    "symbol": {"available": false, "why": "no symbol table places this address"},
+    "delta": {"available": false, "why": "no symbol table places this address"}
+  },
+  "following": ["FD84: 84 03    ANDA   #$03", "FD86: 26 04    BNE    $FD8C", "FD88: 0C B3    INC    <$B3", "FD8A: 0C B4    INC    <$B4", "FD8C: B6 03 BE LDA    $03BE", "FD8F: 26 28    BNE    $FDB9", "FD91: F6 95 01 LDB    $9501", "FD94: 1F 98    TFR    B,A", "FD96: D0 BD    SUBB   <$BD", "FD98: C4 0F    ANDB   #$0F", "FD9A: 85 10    BITA   #$10", "FD9C: 26 01    BNE    $FD9F", "FD9E: 50       NEGB", "FD9F: DB BF    ADDB   <$BF", "FDA1: D7 BF    STB    <$BF"],
+  "errorlog": "<volatile>",
+  "session": {
+    "alive": true,
+    "running": false,
     "altered": true,
     "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
     "omitted": ["altering_writes", "console"],
@@ -2415,14 +712,175 @@ Also attached: image/png.
 
 </details>
 
-**33. `record`**: OK playing: recorded 150 frames in ./tmp/demos/gridlee/playing.avi
+**12. `run_for`**: OK walk: the character walked right, ran to frame 877, 2534393 cycles
 
 <details><summary>call and reply</summary>
 
 ```json
 {
-  "frames": 150,
-  "dest": "./tmp/demos/gridlee/playing.avi",
+  "frames": 120,
+  "seconds": 300
+}
+```
+
+```json
+{
+  "summary": "run_for 120 frames: ELAPSED, frame 757 to 877",
+  "status": "ok",
+  "verdict": "ELAPSED",
+  "frame_before": 757,
+  "frame_after": 877,
+  "emulated_before_s": 12.80719,
+  "emulated_after_s": 14.834704,
+  "cycles": 2534393,
+  "polls": 120,
+  "cause": "the `gvblank` stop of the last frame asked",
+  "stop_seq": 10,
+  "pc": "0x0000fd80",
+  "cpu": ":maincpu",
+  "frame": 877,
+  "regs": {
+    "A": "0x00",
+    "B": "0x00",
+    "D": "0x0000",
+    "X": "0x0204",
+    "Y": "0x00f1",
+    "U": "0x0238",
+    "PC": "0xfd80",
+    "S": "0x07f4",
+    "CC": "0xf4",
+    "DP": "0x00"
+  },
+  "instruction": {
+    "address": "FD80",
+    "bytes": "0CB2",
+    "text": "INC    <$B2",
+    "symbol": {"available": false, "why": "no symbol table places this address"},
+    "delta": {"available": false, "why": "no symbol table places this address"}
+  },
+  "following": ["FD82: 96 B2    LDA    <$B2", "FD84: 84 03    ANDA   #$03", "FD86: 26 04    BNE    $FD8C", "FD88: 0C B3    INC    <$B3", "FD8A: 0C B4    INC    <$B4", "FD8C: B6 03 BE LDA    $03BE", "FD8F: 26 28    BNE    $FDB9", "FD91: F6 95 01 LDB    $9501", "FD94: 1F 98    TFR    B,A", "FD96: D0 BD    SUBB   <$BD", "FD98: C4 0F    ANDB   #$0F", "FD9A: 85 10    BITA   #$10", "FD9C: 26 01    BNE    $FD9F", "FD9E: 50       NEGB", "FD9F: DB BF    ADDB   <$BF"],
+  "errorlog": "<volatile>",
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": true,
+    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**13. `read_memory`**: OK moved: the trackball walked the character right, from column 0x7e to 0xf3
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "ref": "0x1c1",
+  "length": 9
+}
+```
+
+```json
+{
+  "summary": "read_memory 0x1c1 (spriteram): 9 bytes at 0x000001c1 (spriteram): 5bbef759beef54aef3",
+  "status": "ok",
+  "ref": "0x1c1",
+  "addr": "0x000001c1",
+  "length": 9,
+  "hex": "5bbef759beef54aef3",
+  "cpu": ":maincpu",
+  "names": [
+    {"field": "given.ref", "number": "0x1c1", "kind": "memory", "name": "spriteram"},
+    {"field": "addr", "number": "0x000001c1", "kind": "memory", "name": "spriteram"}
+  ],
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": true,
+    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**14. `lua`**: OK follow arm: the trackball armed to follow the shadow
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "script": "local px=manager.machine.ioport.ports[\":TRACK0_X\"].fields[\"Trackball X\"] local py=manager.machine.ioport.ports[\":TRACK0_Y\"].fields[\"Trackball Y\"] local mem=manager.machine.devices[\":maincpu\"].spaces[\"program\"] local vx=0 local vy=0 local n=0 _G._follow=emu.add_machine_frame_notifier(function() n=n+1 if n>760 then return end local meX=mem:read_u8(0x1c3) local meY=mem:read_u8(0x1c8) local shPic=mem:read_u8(0x173) local shY=mem:read_u8(0x174) local shX=mem:read_u8(0x175) if shPic==0x3E then local dx=shX-meX if dx>2 then vx=(vx-4)%256 elseif dx<-2 then vx=(vx+4)%256 end local dy=shY-meY if dy>6 then vy=(vy+4)%256 elseif dy<-6 then vy=(vy-4)%256 end end px:set_value(vx%256) py:set_value(vy%256) end) print(\"trackball following the ball\")",
+  "seconds": 300
+}
+```
+
+```json
+{
+  "summary": "lua: 29 chars back, pc 0x0000fd82 after one step",
+  "status": "ok",
+  "script_chars": 741,
+  "evaluated_by": "one step",
+  "lines_ahead": 0,
+  "call": "MAME_MCP_LUA_END#5",
+  "pc_before": "0x0000fd80",
+  "thread_errors": 0,
+  "console_reruns": 0,
+  "output": "trackball following the ball\n",
+  "clipped": false,
+  "cause": "lua: one step",
+  "stop_seq": 11,
+  "pc": "0x0000fd82",
+  "cpu": ":maincpu",
+  "frame": 877,
+  "regs": {
+    "A": "0x00",
+    "B": "0x00",
+    "D": "0x0000",
+    "X": "0x0204",
+    "Y": "0x00f1",
+    "U": "0x0238",
+    "PC": "0xfd82",
+    "S": "0x07f4",
+    "CC": "0xf0",
+    "DP": "0x00"
+  },
+  "instruction": {
+    "address": "FD82",
+    "bytes": "96B2",
+    "text": "LDA    <$B2",
+    "symbol": {"available": false, "why": "no symbol table places this address"},
+    "delta": {"available": false, "why": "no symbol table places this address"}
+  },
+  "following": ["FD84: 84 03    ANDA   #$03", "FD86: 26 04    BNE    $FD8C", "FD88: 0C B3    INC    <$B3", "FD8A: 0C B4    INC    <$B4", "FD8C: B6 03 BE LDA    $03BE", "FD8F: 26 28    BNE    $FDB9", "FD91: F6 95 01 LDB    $9501", "FD94: 1F 98    TFR    B,A", "FD96: D0 BD    SUBB   <$BD", "FD98: C4 0F    ANDB   #$0F", "FD9A: 85 10    BITA   #$10", "FD9C: 26 01    BNE    $FD9F", "FD9E: 50       NEGB", "FD9F: DB BF    ADDB   <$BF", "FDA1: D7 BF    STB    <$BF"],
+  "errorlog": "<volatile>",
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": true,
+    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**15. `record`**: OK film: recorded 700 frames in ./tmp/demos/gridlee/film.avi
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "frames": 700,
+  "dest": "./tmp/demos/gridlee/film.avi",
   "seconds": 300
 }
 ```
@@ -2441,8 +899,8 @@ Also attached: image/png.
   "lines_ahead": 0,
   "thread_errors": 0,
   "console_reruns": 0,
-  "path": "./tmp/demos/gridlee/playing.avi",
-  "frames": 150,
+  "path": "./tmp/demos/gridlee/film.avi",
+  "frames": 700,
   "began": true,
   "frame_begin": "<volatile>",
   "recording_after": true,
@@ -2473,29 +931,29 @@ Also attached: image/png.
 
 </details>
 
-**34. `read_memory`**: OK started: credits 4 in binary, 04 in BCD
+**16. `read_memory`**: OK arrived: the character's three sprites at 0x1c1, its feet on column 0x87
 
 <details><summary>call and reply</summary>
 
 ```json
 {
-  "ref": "0x42b",
-  "length": 2
+  "ref": "0x1c1",
+  "length": 9
 }
 ```
 
 ```json
 {
-  "summary": "read_memory 0x42b (spriteram): 2 bytes at 0x0000042b (spriteram): 0404",
+  "summary": "read_memory 0x1c1 (spriteram): 9 bytes at 0x000001c1 (spriteram): 53988b519883548887",
   "status": "ok",
-  "ref": "0x42b",
-  "addr": "0x0000042b",
-  "length": 2,
-  "hex": "0404",
+  "ref": "0x1c1",
+  "addr": "0x000001c1",
+  "length": 9,
+  "hex": "53988b519883548887",
   "cpu": ":maincpu",
   "names": [
-    {"field": "given.ref", "number": "0x42b", "kind": "memory", "name": "spriteram"},
-    {"field": "addr", "number": "0x0000042b", "kind": "memory", "name": "spriteram"}
+    {"field": "given.ref", "number": "0x1c1", "kind": "memory", "name": "spriteram"},
+    {"field": "addr", "number": "0x000001c1", "kind": "memory", "name": "spriteram"}
   ],
   "session": {
     "alive": true,
@@ -2510,7 +968,267 @@ Also attached: image/png.
 
 </details>
 
-**35. `close`**: OK close: closed: MAME quit on its own
+**17. `read_memory`**: OK shadow: the character walked back to the shadow's column: feet 0x87, shadow 0x88
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "ref": "0x173",
+  "length": 6
+}
+```
+
+```json
+{
+  "summary": "read_memory 0x173 (spriteram): 6 bytes at 0x00000173 (spriteram): 3e8588bd4188",
+  "status": "ok",
+  "ref": "0x173",
+  "addr": "0x00000173",
+  "length": 6,
+  "hex": "3e8588bd4188",
+  "cpu": ":maincpu",
+  "names": [
+    {"field": "given.ref", "number": "0x173", "kind": "memory", "name": "spriteram"},
+    {"field": "addr", "number": "0x00000173", "kind": "memory", "name": "spriteram"}
+  ],
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": true,
+    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**18. `input`**: OK shot: the game's fire button pressed and released
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "port": ":IN0",
+  "field": "P1 Button 1",
+  "frames": 2
+}
+```
+
+```json
+{
+  "summary": "input :IN0 'P1 Button 1': held 2 frames, active True, released at frame 1582",
+  "status": "ok",
+  "verdict": "ELAPSED",
+  "frame_before": 1580,
+  "frame_after": 1583,
+  "emulated_before_s": 26.712591,
+  "emulated_after_s": 26.763283,
+  "cycles": 63365,
+  "polls": 3,
+  "lines_ahead": 0,
+  "thread_errors": 0,
+  "console_reruns": 0,
+  "route": "ioport",
+  "port": ":IN0",
+  "field": "P1 Button 1",
+  "value": "0x00000001",
+  "frames": 2,
+  "name": "P1 Button 1",
+  "player": 0,
+  "mask": "0x00000001",
+  "defvalue": "0x00000001",
+  "port_before": "0x000000ff",
+  "frame_set": 1580,
+  "released": true,
+  "port_held": "0x000000fe",
+  "frame_released": 1582,
+  "active": true,
+  "cause": "the `gvblank` stop of the last frame asked",
+  "stop_seq": 13,
+  "pc": "0x0000fd80",
+  "cpu": ":maincpu",
+  "frame": 1583,
+  "regs": {
+    "A": "0x00",
+    "B": "0x60",
+    "D": "0x0060",
+    "X": "0x0204",
+    "Y": "0x00f1",
+    "U": "0x0238",
+    "PC": "0xfd80",
+    "S": "0x07f4",
+    "CC": "0xf4",
+    "DP": "0x00"
+  },
+  "instruction": {
+    "address": "FD80",
+    "bytes": "0CB2",
+    "text": "INC    <$B2",
+    "symbol": {"available": false, "why": "no symbol table places this address"},
+    "delta": {"available": false, "why": "no symbol table places this address"}
+  },
+  "following": ["FD82: 96 B2    LDA    <$B2", "FD84: 84 03    ANDA   #$03", "FD86: 26 04    BNE    $FD8C", "FD88: 0C B3    INC    <$B3", "FD8A: 0C B4    INC    <$B4", "FD8C: B6 03 BE LDA    $03BE", "FD8F: 26 28    BNE    $FDB9", "FD91: F6 95 01 LDB    $9501", "FD94: 1F 98    TFR    B,A", "FD96: D0 BD    SUBB   <$BD", "FD98: C4 0F    ANDB   #$0F", "FD9A: 85 10    BITA   #$10", "FD9C: 26 01    BNE    $FD9F", "FD9E: 50       NEGB", "FD9F: DB BF    ADDB   <$BF"],
+  "errorlog": "<volatile>",
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": true,
+    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**19. `run_for`**: OK after shot: ran to frame 1643, 1267199 cycles
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "frames": 60,
+  "seconds": 300
+}
+```
+
+```json
+{
+  "summary": "run_for 60 frames: ELAPSED, frame 1583 to 1643",
+  "status": "ok",
+  "verdict": "ELAPSED",
+  "frame_before": 1583,
+  "frame_after": 1643,
+  "emulated_before_s": 26.763283,
+  "emulated_after_s": 27.777042,
+  "cycles": 1267199,
+  "polls": 60,
+  "cause": "the `gvblank` stop of the last frame asked",
+  "stop_seq": 14,
+  "pc": "0x0000fd80",
+  "cpu": ":maincpu",
+  "frame": 1643,
+  "regs": {
+    "A": "0x00",
+    "B": "0x00",
+    "D": "0x0000",
+    "X": "0x0204",
+    "Y": "0x00f1",
+    "U": "0x0238",
+    "PC": "0xfd80",
+    "S": "0x07f4",
+    "CC": "0xf4",
+    "DP": "0x00"
+  },
+  "instruction": {
+    "address": "FD80",
+    "bytes": "0CB2",
+    "text": "INC    <$B2",
+    "symbol": {"available": false, "why": "no symbol table places this address"},
+    "delta": {"available": false, "why": "no symbol table places this address"}
+  },
+  "following": ["FD82: 96 B2    LDA    <$B2", "FD84: 84 03    ANDA   #$03", "FD86: 26 04    BNE    $FD8C", "FD88: 0C B3    INC    <$B3", "FD8A: 0C B4    INC    <$B4", "FD8C: B6 03 BE LDA    $03BE", "FD8F: 26 28    BNE    $FDB9", "FD91: F6 95 01 LDB    $9501", "FD94: 1F 98    TFR    B,A", "FD96: D0 BD    SUBB   <$BD", "FD98: C4 0F    ANDB   #$0F", "FD9A: 85 10    BITA   #$10", "FD9C: 26 01    BNE    $FD9F", "FD9E: 50       NEGB", "FD9F: DB BF    ADDB   <$BF"],
+  "errorlog": "<volatile>",
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": true,
+    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+</details>
+
+**20. `screen_view`**: OK screen: the character on the ball's shadow, 256x240
+
+<details><summary>call and reply</summary>
+
+```json
+{
+  "mode": "render",
+  "dest": "./tmp/demos/gridlee/screen.png",
+  "scale": 2
+}
+```
+
+```json
+{
+  "summary": "screen_view render :screen frame 1643 from indices; 512x480 PNG x2, inline",
+  "status": "ok",
+  "mode": "render",
+  "screen": ":screen",
+  "width": 256,
+  "height": 240,
+  "frame_screen": 1643,
+  "palette": ":palette",
+  "entries": 2048,
+  "screen_indexed": true,
+  "crop": [0, 0, 256, 240],
+  "image": {
+    "path": "./tmp/demos/gridlee/screen.png",
+    "bytes": "<volatile>",
+    "sha256": "<volatile>",
+    "width": 512,
+    "height": 480,
+    "scale": 2,
+    "indexed": false,
+    "inline": true
+  },
+  "evaluated_by": "one step",
+  "lines_ahead": 0,
+  "thread_errors": 0,
+  "console_reruns": 0,
+  "call": "MAME_MCP_LUA_END#8",
+  "pc_before": "0x0000fd80",
+  "cause": "screen_view: one step",
+  "stop_seq": 15,
+  "pc": "0x0000fd82",
+  "cpu": ":maincpu",
+  "frame": 1643,
+  "regs": {
+    "A": "0x00",
+    "B": "0x00",
+    "D": "0x0000",
+    "X": "0x0204",
+    "Y": "0x00f1",
+    "U": "0x0238",
+    "PC": "0xfd82",
+    "S": "0x07f4",
+    "CC": "0xf0",
+    "DP": "0x00"
+  },
+  "instruction": {
+    "address": "FD82",
+    "bytes": "96B2",
+    "text": "LDA    <$B2",
+    "symbol": {"available": false, "why": "no symbol table places this address"},
+    "delta": {"available": false, "why": "no symbol table places this address"}
+  },
+  "following": ["FD84: 84 03    ANDA   #$03", "FD86: 26 04    BNE    $FD8C", "FD88: 0C B3    INC    <$B3", "FD8A: 0C B4    INC    <$B4", "FD8C: B6 03 BE LDA    $03BE", "FD8F: 26 28    BNE    $FDB9", "FD91: F6 95 01 LDB    $9501", "FD94: 1F 98    TFR    B,A", "FD96: D0 BD    SUBB   <$BD", "FD98: C4 0F    ANDB   #$0F", "FD9A: 85 10    BITA   #$10", "FD9C: 26 01    BNE    $FD9F", "FD9E: 50       NEGB", "FD9F: DB BF    ADDB   <$BF", "FDA1: D7 BF    STB    <$BF"],
+  "errorlog": "<volatile>",
+  "session": {
+    "alive": true,
+    "running": false,
+    "altered": true,
+    "note": "this session has been MODIFIED: what is measured here does not describe a normal run of the game",
+    "omitted": ["altering_writes", "console"],
+    "how": "<volatile>"
+  }
+}
+```
+
+Also attached: image/png.
+
+</details>
+
+**21. `close`**: OK close: closed: MAME quit on its own
 
 <details><summary>call and reply</summary>
 

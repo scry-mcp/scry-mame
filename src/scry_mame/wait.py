@@ -54,15 +54,19 @@ def screen_wait(ses: gs.Session, scratch: Path, text: str, screen: str, palette:
                                       progress, place or _no_place)
     began = time.monotonic()
     deadline = began + seconds
+    # The stop's clocks, read before anything runs: a reply with no poll behind it still owes
+    # the stop fields its model requires, and a wait that moved nothing reads the same twice.
+    measured = advance.clock_before(ses)
     ran = judge()
     if ran is not None:
-        return _answer(ran, predicate=name, polls=0, every=every, already=True, began=began)
+        return _answer(ran, predicate=name, polls=0, every=every, already=True, began=began,
+                       measured=measured)
     polls = 0
     last: dict[str, Any] | None = None
     while True:
         left = deadline - time.monotonic()
         if left <= 0:
-            return _expired(name, asked, polls, every, seconds, began, last)
+            return _expired(name, asked, polls, every, seconds, began, last, measured=measured)
         last = advance.run_for(ses, scratch, 0, max(left, MIN_STEP_S), progress, frames=step)
         if last.get("status") != "ok":
             # A POLL ITS OWN BOUND CUT LEFT THE MACHINE POSSIBLY RUNNING: the run says so with
@@ -71,7 +75,8 @@ def screen_wait(ses: gs.Session, scratch: Path, text: str, screen: str, palette:
             # that did not move is no verdict about the screen, so it travels as it came.
             if last.get("code") == "not_settled" \
                     and running.stop(ses, scratch).get("status") == "ok":
-                return _expired(name, asked, polls, every, seconds, began, None, cut=True)
+                return _expired(name, asked, polls, every, seconds, began, None, measured=measured,
+                                cut=True)
             return last
         if last.get("verdict") != contract.ELAPSED:
             # A STOP THE WAIT DID NOT ASK FOR, with its bound unspent: the machine sits at that
@@ -87,7 +92,7 @@ def screen_wait(ses: gs.Session, scratch: Path, text: str, screen: str, palette:
         ran = judge()
         if ran is not None:
             return _answer(ran, predicate=name, polls=polls, every=every, already=False,
-                           began=began, last=last)
+                           began=began, measured=measured, last=last)
 
 
 def _no_place(ref: str) -> int:
@@ -142,18 +147,22 @@ def _judge(ses: gs.Session, scratch: Path, screen: str, palette: str, seconds: f
     return black, "palette", f"a {palette} palette"
 
 
-def _answer(hit: dict[str, Any], *, predicate: str, polls: int, every: int,
-            already: bool, began: float, last: dict[str, Any] | None = None) -> dict[str, Any]:
+def _answer(hit: dict[str, Any], *, predicate: str, polls: int, every: int, already: bool,
+            began: float, measured: Callable[[], dict[str, Any]],
+            last: dict[str, Any] | None = None) -> dict[str, Any]:
     """`TARGET`: the wait's fields in the stop's own reply."""
     own = {"verdict": contract.TARGET, "predicate": predicate, "already": already, "polls": polls,
            "sampled_every": every, "frames": polls,
            "waited_s": round(time.monotonic() - began, 1), **hit}
-    # No poll behind it, so no stop reply to inherit `status` from.
-    return menvelope.envelope({**(last or {}), **own})
+    # A wait with no poll behind it has no stop reply to inherit `status` from or the clocks its
+    # model requires: the readings taken at the stop stand in, and an unmoved machine reads them
+    # equal. After a poll, the stop's own reply carries all of it.
+    return menvelope.envelope({**(last or measured()), **own})
 
 
 def _expired(predicate: str, asked: str, polls: int, every: int, seconds: float,
-             began: float, last: dict[str, Any] | None, cut: bool = False) -> dict[str, Any]:
+             began: float, last: dict[str, Any] | None,
+             measured: Callable[[], dict[str, Any]], cut: bool = False) -> dict[str, Any]:
     """`TIMEOUT`: what was examined, the step when it sampled, and the poll the bound cut."""
     sampled = ("" if not every else
                f", judged every {every} frames, so a screen shorter than that is passed over")
@@ -164,4 +173,4 @@ def _expired(predicate: str, asked: str, polls: int, every: int, seconds: float,
                    f"{seconds:g} s{sampled}"
                    + (", and the bound cut its last poll, which was stopped here" if cut
                       else "")}
-    return menvelope.envelope({**(last or {}), **own})
+    return menvelope.envelope({**(last or measured()), **own})

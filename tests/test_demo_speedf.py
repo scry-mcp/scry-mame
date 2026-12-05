@@ -97,6 +97,23 @@ def test_the_scene_is_one_byte(tmp_path: Path) -> None:
     assert demo.scene(Reply({"hex": "02"}), Run(dir=tmp_path)).startswith("_sceneId 2")
 
 
+def test_the_sound_must_be_the_film_s_stretch(tmp_path: Path) -> None:
+    sound = tmp_path / "match-sound.wav"
+    sound.write_bytes(b"RIFF")
+    reply: dict[str, Any] = {"path": str(sound), "verdict": "ELAPSED", "began": True,
+                             "ended": True, "samples": 384000, "sample_rate_hz": 48000,
+                             "frame_before": 2033, "frame_begin": 2033, "frame_end": 2512}
+    run = Run(dir=tmp_path, replies={"film": Reply({"frame_before": 2033, "frame_begin": 2033})})
+    assert demo.heard(Reply(reply), run).endswith("the film's own stretch")
+    reply["frame_before"] = 2516
+    with pytest.raises(StepFailed, match="not the film's start state"):
+        demo.heard(Reply(reply), run)
+    reply["frame_before"] = 2033
+    reply["frame_begin"] = 2516
+    with pytest.raises(StepFailed, match="the sound's recording began"):
+        demo.heard(Reply(reply), run)
+
+
 def test_every_step_name_is_unique() -> None:
     names = [s.name for s in demo.DEMO.steps]
     assert len(names) == len(set(names)), "a step name is the key its reply is kept by"

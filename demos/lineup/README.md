@@ -1,18 +1,33 @@
-# LineUp: one script plays the arcade board and its DOS version
+# LineUp: two perfect players, each with its own game
 
 <!-- demo-motion:begin -->
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="screen.png"><img src="loop.webp" alt="LineUp played on the arcade board: three shots, each from another column or colour"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="screen.png"><img src="loop.webp" alt="LineUp&#x27;s two wells, both players clearing the last blocks of LEVEL 1 and then working LEVEL 2"></picture></p>
 
-1. `input` presses fire, and `record` films the shot.
-2. `input` moves the player one column right and fires again.
-3. `input` raises the next colour and fires a third time.
+1. Both players fire into their own wells as the last LEVEL 1 blocks come down
+2. The second player finishes its level and its new well drops in
+3. The first player finishes too, and both players stand on LEVEL 2
+4. Both players work the new LEVEL 2 blocks, each in its own well
 
-<!-- moments-ms: 2017,2017,2017 -->
+<!-- moments-ms: 3994,3994,3994,3994 -->
 <!-- demo-motion:end -->
+
+<!-- demo-lead:begin lineup -->
+<p align="center"><a href="demos/lineup/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/lineup/screen.png"><img src="demos/lineup/loop.webp" alt="LineUp&#x27;s two wells, both players clearing the last blocks of LEVEL 1 and then working LEVEL 2"></picture></a></p>
+<p align="center"><em>On LineUp's arcade board: two players each read their own well from the block table, fire at their lowest block, and clear the first level.</em></p>
+
+<table align="center">
+<tr><th align="left">You ask</th><td>Play a perfect two-player game, and make each player play its own moves.</td></tr>
+<tr><th align="left">SCRY</th><td>It reads both wells from the game's memory by their symbol names, works out each player's next move from the block maps, and fires both at once until the first level is cleared.</td></tr>
+</table>
+<!-- demo-lead:end lineup -->
 
 *LineUp* (Eco-Games / GAMART, 1994) ran on an NEC V30 arcade board, and its team ported the
 same source to MS-DOS. This demo plays the board by the game's own routine and variable names:
-a coin, a game started, a move, a colour, a shot, each read back from memory.
+a coin, a game started for two players, a move, a colour and a shot read back from memory, the
+stage's music held to its recording, and then both wells played from the block tables, through
+the first level's clear and into LEVEL 2. Every turn reads `Player1_Blocks_Tbl` and
+`Player2_Blocks_Tbl`, aims each player at its own block, and lets their moves share the same
+ticks; the read after the turn says whether the shot cleared what it aimed at.
 
 ## The program
 
@@ -48,9 +63,11 @@ Exit codes: 0 every step passed, 1 a step failed, 2 a usage error, 3 nothing was
 That last one is a missing ROM set, a relative path, a copy without the game's map or a
 server that did not start.
 
-Nothing in the run waits a fixed time: each screen is waited for at a breakpoint on the game's
-own 50 Hz tick. A screen is recognised by a screen map written in palette indices, because the
-board and a VGA card show the same pixels in slightly different colours.
+No screen is waited for by a fixed time: each is waited for at a breakpoint on the game's own
+50 Hz tick. The perfect player's presses are paced in emulated milliseconds, because the game's
+key lockout is counted in its own ticks, not in the screen's frames. A screen is recognised by a
+screen map written in palette indices, because the board and a VGA card show the same pixels in
+slightly different colours.
 
 The script is `scry_core.games.lineup`, and scry-dosbox-x runs the DOS version with the same
 symbols, screens and checks. Only a few settings differ per emulator: how the game starts,
@@ -265,24 +282,31 @@ Reply, 2 of 12 fields:
 <details><summary>The whole demo as one prompt</summary>
 
 1. Start `lineup` with the ROM set directory, checked against the image its two ROM halves
-   make at `0x30000`.
-2. In that same call take its symbols from `lineup.map`, with `DATA` at `0x400` and
+   make at `0x30000`; take its symbols from `lineup.map`, with `DATA` at `0x400` and
    `LUP_JUKEBOX` left where the map puts it.
-3. Load the game's screen map, `.scry/maps/lineup-screen-map.json` in the copy.
-4. Run to `Draw_High_Scores_Screen` counting `Check_Money25`.
-5. Put a breakpoint on `Check_Money100` and wait, looking at the screen only when it stops
-   there, until the map names `hiscores`; clear it and read `Credits`.
-6. Drop a coin, wait the same way for `insert`, and read `Credits` again.
-7. Press START, run to `Level_Write`, wait the same way for `level`, and read `Credits` and
-   `Stage_Act`.
-8. Wait the same way for `play` with `Player1`'s first double word at 0x30001, and read the
-   first six words of `Player1`.
-9. Move right, take the next colour and shoot, running to `Gest_Scores` after each before
-   reading `Player1`.
-10. Record two seconds of sound, measure it and compare it with `music.wav`.
-11. Shoot three more times: where the player stands, one column to the right, and with the
-    next colour. Record two seconds of video after each shot.
-12. Take a picture of the screen and close.
+2. Load the game's screen map, `.scry/maps/lineup-screen-map.json` in the copy.
+3. Run to `Draw_High_Scores_Screen` counting `Check_Money25`; put a breakpoint on
+   `Check_Money100` and wait, looking at the screen only when it stops there, until the map
+   names `hiscores`; clear it and read `Credits`.
+4. Drop a coin, wait the same way for `insert`, and read `Credits` again.
+5. Press START, run to `Level_Write`, wait the same way for `level`, and read `Credits` and
+   `Stage_Act`; wait for `play` with `Player1`'s first double word at `0x30001`.
+6. Move right, take the next colour and shoot, running to `Gest_Scores` after each before
+   reading `Player1`; record two seconds of the music, measure it and compare it with
+   `music.wav`.
+7. Take a picture of the screen and close; start the game again.
+8. Drop a coin, press the two-player start, and wait for `level` and `play` the same way;
+   read `Credits`, both players' first six words, and the two wells.
+9. Each turn, read `Player1`, `Player2`, `Player1_Blocks_Tbl` and `Player2_Blocks_Tbl`; move
+   each player to its own block, take that block's colour and fire, holding both players' keys
+   in the same ticks, then read the wells again and save the state; film the turn the first
+   blocks come down, the turn a line comes down in one shot, and the level's end.
+10. Load the last LEVEL 1 turn, fire the shots that clear it, stop where `Level_Write` draws
+    LEVEL 2, film the banner and read both players on LEVEL 2.
+11. Load the state before the last turns of LEVEL 1, arm a frame notifier that replays the
+    recorded turns as one schedule of key presses, and record the stretch in one AVI, from
+    LEVEL 1 through the clear into LEVEL 2, with no state loaded between its turns; record the
+    same stretch's sound from the same state and schedule. Take a picture and close.
 
 </details>
 
@@ -291,19 +315,23 @@ Reply, 2 of 12 fields:
 | Group | Tools |
 |---|---|
 | [Session](../../docs/reference/session.md) | `start`, `close` |
-| [Run](../../docs/reference/run.md) | `run_to`, `screen_wait` |
+| [Run](../../docs/reference/run.md) | `run_to`, `run_for`, `screen_wait` |
 | [Breakpoints](../../docs/reference/breakpoints.md) | `breakpoint_at`, `declaration_clear` |
 | [Read](../../docs/reference/read.md) | `screen_map_write`, `screen_map_find`, `read_memory` |
-| [Lua](../../docs/reference/lua.md) | `input` |
+| [Lua](../../docs/reference/lua.md) | `input`, `lua` |
+| [Sequences](../../docs/reference/sequences.md) | `perform` |
+| [States](../../docs/reference/states.md) | `state_write` |
 | [Captures](../../docs/reference/captures.md) | `record`, `audio_record` |
 | [Files](../../docs/reference/files.md) | `audio_compare` |
 | [Screen](../../docs/reference/screen.md) | `screen_view` |
 
-Each group is a page of the reference. Three of the names need a word:
+Each group is a page of the reference. Some of the names need a word:
 
 - Run: the tools that let the program run and stop it again.
 - Breakpoints: breakpoints and watches.
 - Lua: the tools that reach MAME's own scripting, `input` among them.
+- Sequences: one call that runs several of the others in order.
+- States: a state written to a file and loaded back.
 
 ## The transcript
 

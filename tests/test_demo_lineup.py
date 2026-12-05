@@ -98,7 +98,7 @@ def test_a_start_whose_release_could_not_be_read_is_not_a_demo_start() -> None:
 
 
 def test_the_binding_fires_every_action_the_script_declares() -> None:
-    assert set(demo.INPUTS) == set(lineup.ACTIONS)
+    assert set(lineup.ACTIONS) <= set(demo.INPUTS), "every action the script declares is bound"
     names = [s.name for s in demo.DEMO.steps]
     assert len(names) == len(set(names)), "a step name is the key its reply is kept by"
     assert demo.INPUTS["FIRE1"].args["field"] == "P1 Button 2", "the arcade's J_FIRE1 is bit 7"
