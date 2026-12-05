@@ -4,6 +4,8 @@ What a client of the server notices.
 
 ## Unreleased
 
+- Pins scry-core 0.128.0: a demo's clip can carry the run's own sound and name its rate and
+  canvas, so a heavy game's eight seconds fit the clip budget.
 - `screen_wait` answers an already-true screen, or a bound that expires before its first poll,
   with the stop's clocks, so a typed client accepts the reply.
 - Pins scry-core 0.127.2: a start profile's null or empty value is no longer one
