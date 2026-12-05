@@ -102,6 +102,7 @@ def test_the_sound_must_be_the_film_s_stretch(tmp_path: Path) -> None:
     sound.write_bytes(b"RIFF")
     reply: dict[str, Any] = {"path": str(sound), "verdict": "ELAPSED", "began": True,
                              "ended": True, "samples": 384000, "sample_rate_hz": 48000,
+                             "sample_min": -1000, "sample_max": 1000,
                              "frame_before": 2033, "frame_begin": 2033, "frame_end": 2512}
     run = Run(dir=tmp_path, replies={"film": Reply({"frame_before": 2033, "frame_begin": 2033})})
     assert demo.heard(Reply(reply), run).endswith("the film's own stretch")

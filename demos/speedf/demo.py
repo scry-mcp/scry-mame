@@ -370,43 +370,17 @@ def write_args(run: Run) -> dict[str, Any]:
 
 
 def armed(reply: Reply, run: Run) -> str:
-    rows = list(reply.get("ran") or [])
-    expect(reply.get("steps_completed") == reply.get("steps_total"),
-           f"{reply.get('steps_completed')} of {reply.get('steps_total')} steps ran")
-    expect(bool(rows) and all((row.get("reply") or {}).get("status") == "ok"
-                              for row in rows),
-           f"the change's schedule was refused: "
-           f"{rows[-1].get('reply') if rows else 'no step ran'}")
-    return (f"the change armed: sprite 0x{STRIKER_BAT:02x} and the striker's palette at frame "
-            f"{CHANGE_FRAME} of the film")
+    return free_set.armed(reply, run, "the change's schedule was refused",
+                          f"the change armed: sprite 0x{STRIKER_BAT:02x} and the striker's "
+                          f"palette at frame {CHANGE_FRAME} of the film")
 
 
 def sound_args(run: Run) -> dict[str, Any]:
-    dest = run.dir / "match-sound.wav"
-    dest.unlink(missing_ok=True)  # the server writes no file over an existing one
-    return {"frames": PLAY_FRAMES, "dest": dest, "seconds": core.RECORD_SECONDS}
+    return free_set.sound_args(run, PLAY_FRAMES, "match-sound.wav")
 
 
 def heard(reply: Reply, run: Run) -> str:
-    path = reply.get("path")
-    expect(isinstance(path, str) and Path(path).is_file(),
-           f"the match's sound was not written: {path}")
-    expect(reply.get("verdict") == "ELAPSED",
-           f"the match's sound ended {reply.get('verdict')!r}")
-    expect(reply.get("began") is True and reply.get("ended") is True,
-           "the match's sound did not both begin and end")
-    samples = reply.get("samples")
-    expect(isinstance(samples, int) and samples > 0,
-           f"the match's sound holds {samples} samples")
-    film = run.replies["film"]
-    began = film.get("frame_begin")
-    expect(reply["frame_before"] == film.get("frame_before"),
-           f"the sound starts at frame {reply['frame_before']}, the film at "
-           f"{film.get('frame_before')}: not the film's start state")
-    expect(reply["frame_begin"] == began,
-           f"the sound's recording began at frame {reply['frame_begin']}, the film's at {began}")
-    return (f"the match's sound, {samples} samples at {reply['sample_rate_hz']} Hz, frames "
-            f"{reply['frame_begin']} to {reply['frame_end']}, the film's own stretch")
+    return free_set.heard(reply, run)
 
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"

@@ -185,15 +185,10 @@ def flight_script() -> str:
 
 
 def armed(reply: Reply, run: Run) -> str:
-    rows = list(reply.get("ran") or [])
-    expect(reply.get("steps_completed") == reply.get("steps_total"),
-           f"{reply.get('steps_completed')} of {reply.get('steps_total')} steps ran")
-    expect(bool(rows) and all((row.get("reply") or {}).get("status") == "ok"
-                              for row in rows),
-           f"the flight's keys were refused: "
-           f"{rows[-1].get('reply') if rows else 'no step ran'}")
-    return (f"the flight's keys armed as one schedule: coins at frames {COIN_FRAMES[0]} and "
-            f"{COIN_FRAMES[1]}, START at {START_FRAME}, fire every 30 frames after it")
+    return free_set.armed(reply, run, "the flight's keys were refused",
+                          f"the flight's keys armed as one schedule: coins at frames "
+                          f"{COIN_FRAMES[0]} and {COIN_FRAMES[1]}, START at {START_FRAME}, "
+                          f"fire every 30 frames after it")
 
 
 def flight_loaded(reply: Reply, run: Run) -> str:
@@ -205,9 +200,7 @@ def flight_loaded(reply: Reply, run: Run) -> str:
 
 
 def sound_args(run: Run) -> dict[str, Any]:
-    dest = run.dir / "flight-sound.wav"
-    dest.unlink(missing_ok=True)  # the server writes no file over an existing one
-    return {"frames": FLIGHT_FRAMES, "dest": dest, "seconds": core.RECORD_SECONDS}
+    return free_set.sound_args(run, FLIGHT_FRAMES, "flight-sound.wav")
 
 
 def heard(reply: Reply, run: Run) -> str:

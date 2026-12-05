@@ -16,6 +16,7 @@ from typing import Any
 from scry_core import live_host
 from scry_core.demo import (
     DISPLAY,
+    RECORD_SECONDS,
     Demo,
     Moment,
     Reply,
@@ -154,6 +155,46 @@ def ran(reply: Reply, run: Run) -> str:
     expect(reply["verdict"] == "ELAPSED", f"verdict {reply['verdict']}")
     expect(reply["frame_after"] > reply["frame_before"], "the frame counter did not move")
     return f"ran to frame {reply['frame_after']}, {reply['cycles']} cycles"
+
+
+def armed(reply: Reply, run: Run, refused: str, done: str) -> str:
+    """The schedule ran whole: every step answered ok, or `refused` names the one that did not."""
+    rows = list(reply.get("ran") or [])
+    expect(reply.get("steps_completed") == reply.get("steps_total"),
+           f"{reply.get('steps_completed')} of {reply.get('steps_total')} steps ran")
+    expect(bool(rows) and all((row.get("reply") or {}).get("status") == "ok" for row in rows),
+           f"{refused}: {rows[-1].get('reply') if rows else 'no step ran'}")
+    return done
+
+
+def sound_args(run: Run, frames: int, name: str) -> dict[str, Any]:
+    """The arguments that record `frames` of the run's own sound into `name` in the run."""
+    dest = run.dir / name
+    dest.unlink(missing_ok=True)  # the server writes no file over an existing one
+    return {"frames": frames, "dest": dest, "seconds": RECORD_SECONDS}
+
+
+def heard(reply: Reply, run: Run) -> str:
+    """The sound is the film's own: written, elapsed, begun and ended, audible, from its start."""
+    path = reply.get("path")
+    expect(isinstance(path, str) and Path(path).is_file(),
+           f"the sound was not written: {path}")
+    expect(reply.get("verdict") == "ELAPSED", f"the sound ended {reply.get('verdict')!r}")
+    expect(reply.get("began") is True and reply.get("ended") is True,
+           "the sound did not both begin and end")
+    samples = reply.get("samples")
+    expect(isinstance(samples, int) and samples > 0, f"the sound holds {samples} samples")
+    expect(reply["sample_min"] != reply["sample_max"],
+           f"the sound is silent: {reply['sample_min']}..{reply['sample_max']}")
+    film = run.replies["film"]
+    expect(reply["frame_before"] == film.get("frame_before"),
+           f"the sound starts at frame {reply['frame_before']}, the film at "
+           f"{film.get('frame_before')}: not the film's start state")
+    expect(reply["frame_begin"] == film.get("frame_begin"),
+           f"the sound's recording began at frame {reply['frame_begin']}, the film's at "
+           f"{film.get('frame_begin')}")
+    return (f"the sound, {samples} samples at {reply['sample_rate_hz']} Hz, frames "
+            f"{reply['frame_begin']} to {reply['frame_end']}, the film's own stretch")
 
 
 def scanned(ref: str, length: int) -> Callable[[Reply, Run], str]:

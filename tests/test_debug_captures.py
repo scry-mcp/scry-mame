@@ -1,9 +1,4 @@
-"""`debug` names no capture file: MAME's console has no command that starts one.
-
-`wavwrite` and `aviwrite` are command-line options, not debugger commands, and its console
-refuses them. The shared parser still knows their shape for a console that gains one, but this
-server passes no command to it until then.
-"""
+"""`debug` names no capture file: MAME's console has no command that starts one."""
 
 from __future__ import annotations
 

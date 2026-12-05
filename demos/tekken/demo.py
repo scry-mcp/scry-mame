@@ -202,16 +202,13 @@ def health_is(value: int, what: str) -> Any:
 
 
 def armed(tap: bool) -> Any:
+    ending = ("with the write tap that turns the jab's damage into zero"
+              if tap else "holding player 1's health full")
+    done = f"the controller armed, {ending}, its first jab at frame {PUNCH_START}"
+
     def check(reply: Reply, run: Run) -> str:
-        expect(reply.get("steps_completed") == reply.get("steps_total"),
-               f"{reply.get('steps_completed')} of {reply.get('steps_total')} steps ran")
-        rows = list(reply.get("ran") or [])
-        expect(bool(rows) and all((row.get("reply") or {}).get("status") == "ok"
-                                  for row in rows),
-               f"the controller was refused: {rows[-1].get('reply') if rows else 'no step ran'}")
-        ending = ("with the write tap that turns the jab's damage into zero"
-                  if tap else "holding player 1's health full")
-        return f"the controller armed, {ending}, its first jab at frame {PUNCH_START}"
+        return free_set.armed(reply, run, "the controller was refused", done)
+
     return check
 
 
@@ -278,33 +275,11 @@ def loaded(reply: Reply, run: Run) -> str:
 
 
 def sound_args(run: Run) -> dict[str, Any]:
-    dest = run.dir / "match-sound.wav"
-    dest.unlink(missing_ok=True)  # the server writes no file over an existing one
-    return {"frames": FILM_FRAMES, "dest": dest, "seconds": core.RECORD_SECONDS}
+    return free_set.sound_args(run, FILM_FRAMES, "match-sound.wav")
 
 
 def heard(reply: Reply, run: Run) -> str:
-    path = reply.get("path")
-    expect(isinstance(path, str) and Path(path).is_file(),
-           f"the match's sound was not written: {path}")
-    expect(reply.get("verdict") == "ELAPSED",
-           f"the match's sound ended {reply.get('verdict')!r}")
-    expect(reply.get("began") is True and reply.get("ended") is True,
-           "the match's sound did not both begin and end")
-    samples = reply.get("samples")
-    expect(isinstance(samples, int) and samples > 0,
-           f"the match's sound holds {samples} samples")
-    expect(reply["sample_min"] != reply["sample_max"],
-           f"the match's sound is silent: {reply['sample_min']}..{reply['sample_max']}")
-    film = run.replies["film"]
-    expect(reply["frame_before"] == film.get("frame_before"),
-           f"the sound starts at frame {reply['frame_before']}, the film at "
-           f"{film.get('frame_before')}: not the film's start state")
-    expect(reply["frame_begin"] == film.get("frame_begin"),
-           f"the sound's recording began at frame {reply['frame_begin']}, the film's at "
-           f"{film.get('frame_begin')}")
-    return (f"the match's sound, {samples} samples at {reply['sample_rate_hz']} Hz, frames "
-            f"{reply['frame_begin']} to {reply['frame_end']}, the film's own stretch")
+    return free_set.heard(reply, run)
 
 
 def controller(tap: bool) -> str:
