@@ -60,6 +60,22 @@ Exit codes: 0 every step passed, 1 a step failed, 2 a usage error, 3 nothing was
 That last one is a copy without its start profile or its build, a relative path or a
 server that did not start.
 
+## What SCRY did
+
+SCRY **changed both player 1's bat sprite and its colours** in the middle of a rally, without
+stopping the match.
+
+Using the game's symbols and [`read_memory`](../../docs/reference/read.md#read_memory), it
+found where the game keeps which sprite player 1 is drawn with.
+
+It also **found the palettes**: the game's master table of colour sets, and the list that says
+which set belongs to each fighter. There it read the striker's **32 bat colours**, and it
+located the colours player 1's bat was using on screen.
+
+Then a script run with [`lua`](../../docs/reference/lua.md#lua) **made both changes, the sprite
+and the colours**, and told the video interrupt to send the new palette to the screen. Play
+simply carried on.
+
 ## Try it yourself
 
 [Add the server to your client](../../README.md#install) and open it in your copy of the

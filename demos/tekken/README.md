@@ -52,6 +52,25 @@ does not take your keyboard; `--watch` brings it in front, for when you want to 
 Exit codes: 0 every step passed, 1 a step failed, 2 a usage error, 3 nothing was demonstrated.
 That last one is a missing ROM set, a relative path or a server that did not start.
 
+## What SCRY did
+
+SCRY **searched the machine's memory** with [`scan`](../../docs/reference/scan.md#scan),
+keeping only the values that went down each time a blow landed on a fighter.
+
+To make sure it had the real number and not the one on screen, it **read the game's own code**
+with [`disassemble`](../../docs/reference/read.md#disassemble): the routine that draws the
+health bars takes its value from each fighter's record.
+
+Then it **made player 1 untouchable**. A short script, run with
+[`lua`](../../docs/reference/lua.md#lua), writes full health back every frame. The CPU's blows
+still land and knock Kazuya down, but the bar never moves.
+
+For the knockout it first **caught the punch landing**:
+[`watch_add`](../../docs/reference/breakpoints.md#watch_add) stops the machine the moment the
+game writes player 2's health. The script then **intercepts that write and turns it into zero**.
+
+The game does the rest by itself: **one jab, PERFECT**, and its own replay of the blow.
+
 ## Try it yourself
 
 [Add the server to your client](../../README.md#install) and ask it to start `tekken` with the

@@ -73,6 +73,20 @@ The script is `scry_core.games.lineup`, and scry-dosbox-x runs the DOS version w
 symbols, screens and checks. Only a few settings differ per emulator: how the game starts,
 which input is each control, the screen's refresh rate, and the reference recording of its music.
 
+## What SCRY did
+
+For this game we have the code and its **symbol map**, so SCRY works with the program's own
+names: [`read_memory`](../../docs/reference/read.md#read_memory) reads the credits or each
+player's block table directly.
+
+With that it **studied each player's block map** and **worked out two different perfect
+games**, one per player, move by move.
+
+[`perform`](../../docs/reference/sequences.md#perform) **plays both games at once**, and checks
+after each shot that the blocks it aimed at are gone.
+
+The result: **both players clear LEVEL 1**, each with its own game.
+
 ## Try it yourself
 
 [Add the server to your client](../../README.md#install) and ask it to start `lineup` with your
