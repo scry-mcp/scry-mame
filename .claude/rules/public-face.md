@@ -175,35 +175,16 @@ The same shape in the front door, the reference and the demo guides:
 3. One paragraph of at most 60 words: what it shows.
 4. How to get the program: `## The ROM`, or `## The program`.
 5. `## Run it`.
-6. `## What SCRY did`: the story (*The story of a demo*). A demo with nothing worth telling has
-   no such section.
-7. `## Try it yourself`: where the reader can get the program, a `<!-- demo-try:begin -->` ...
-   `<!-- demo-try:end -->` block first, with one or two sentences saying where; the website shows
-   that block, and a program the reader cannot get has none. Then 2 to 4 steps, each an example
+6. `## Try it yourself`: the demo's steps, 2 to 4 of them, each an example
    in the one shape under a `### N. title` heading (`#### N. title` in a README's example
    calls), so GitHub's outline lists them; the whole prompt folded.
-8. `## Tools this demo uses`: a table of two columns, `Group` and `Tools`. A group is a family of
+7. `## Tools this demo uses`: a table of two columns, `Group` and `Tools`. A group is a family of
    the reference, by its own name and linked to its page; no label is invented for a row.
-9. `## The transcript`.
+8. `## The transcript`.
 
-A guide whose `demo-lead` block gives no "You ask" row says it in a `## You ask` section before
-the story: the request as the person would make it, which the website quotes.
-
-## The story of a demo
-
-The website's page of a demo shows its title, its clip and moments, "You ask", this story and
-the `demo-try` block. The story is hand-written.
-
-- It opens with what a person would see done, then how the server followed it inside, and says
-  what the demo is for. It shows what the server can do: look into the running program, then act.
-- Short paragraphs, the things done in bold, each tool linked to its entry in the reference.
-- Plain and spoken: no hook, no opener, no announcement, no stock phrase, and nothing about how
-  the clip was made.
-- It keeps to what is seen being done, and each claim names the tool that really did it.
-- A function of the server is named by its own name; a variable of the program is told by what
-  it means. A change that was asked for is said in so many words.
-- A game made for the demo says so plainly.
-- A new recording means reading the story and "You ask" again against the new clip.
+A demo's story, its request ("You ask") and the sentence that says where to try it are written
+in the website's repository, in the demo's own file, not in this guide. A new recording means
+reading them again against the new clip there.
 
 ## Demo motion
 

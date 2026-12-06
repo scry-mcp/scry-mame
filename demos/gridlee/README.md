@@ -59,22 +59,7 @@ does not take your keyboard; `--watch` brings it in front, for when you want to 
 Exit codes: 0 every step passed, 1 a step failed, 2 a usage error, 3 nothing was demonstrated.
 That last one is a missing ROM, a relative path or a server that did not start.
 
-## What SCRY did
-
-SCRY **wrote a Lua script that plays the character** for you.
-
-To write it, it first **studied the running game** with
-[`read_memory`](../../docs/reference/read.md#read_memory) and found where the character and the
-ball's shadow are kept. Then it **launched the script itself**, with
-[`lua`](../../docs/reference/lua.md#lua), inside MAME: from there on, the character follows the
-shadow on its own.
-
 ## Try it yourself
-
-<!-- demo-try:begin -->
-The Gridlee ROM is free to download from [mamedev.org](https://www.mamedev.org/roms/). Everything else is in the
-[repository](https://github.com/scry-mcp/scry-mame/tree/main/demos/gridlee).
-<!-- demo-try:end -->
 
 [Add the server to your client](../../README.md#install) and ask it to start `gridlee` with
 the ROM in `~/roms`. Each of these is a step of the demo, in the order the demo makes them.
