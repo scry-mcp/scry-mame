@@ -10,13 +10,12 @@ Every call of the run with its reply, in order: 37 calls. `<volatile>` stands fo
   "background": true,
   "display": "<host>",
   "system": "tekken",
-  "reference_rom": "/private/tmp/tekken-deliver2.kgjrDl/tekken.ref",
+  "reference_rom": "./tmp/demos/tekken/tekken.ref",
   "reference_addr": "0x1fc00000",
   "reference_base": "0x1fc00000",
-  "inipath": "/private/tmp/tekken-deliver2.kgjrDl/tekken-ini",
-  "state_dir": "/private/tmp/tekken-deliver2.kgjrDl/tekken-states",
+  "inipath": "./tmp/demos/tekken/tekken-ini",
+  "state_dir": "./tmp/demos/tekken/tekken-states",
   "boot_seconds": 60,
-  "binary": "~/.local/state/mame-builds/scry/mame",
   "rompath": "<host>"
 }
 ```
@@ -32,7 +31,7 @@ Every call of the run with its reply, in order: 37 calls. `<volatile>` stands fo
   "pid": "<volatile>",
   "stub_port": "<volatile>",
   "scratch_dir": "<volatile>",
-  "state_dir": "/private/tmp/tekken-deliver2.kgjrDl/tekken-states",
+  "state_dir": "./tmp/demos/tekken/tekken-states",
   "cfg": {"available": false, "why": "no cfg was given, so MAME runs on its defaults"},
   "debugger": {
     "attached": "gdbstub",
@@ -1634,7 +1633,7 @@ Every call of the run with its reply, in order: 37 calls. `<volatile>` stands fo
   "summary": "<volatile>",
   "status": "ok",
   "name": "match",
-  "path": "/private/tmp/tekken-deliver2.kgjrDl/tekken-states/sta/tekken/match.sta",
+  "path": "./tmp/demos/tekken/tekken-states/sta/tekken/match.sta",
   "bytes": "<volatile>",
   "frame": 1370,
   "pc": "0x80000080",
@@ -2413,7 +2412,7 @@ Every call of the run with its reply, in order: 37 calls. `<volatile>` stands fo
 ```json
 {
   "mode": "render",
-  "dest": "/private/tmp/tekken-deliver2.kgjrDl/screen.png",
+  "dest": "./tmp/demos/tekken/screen.png",
   "scale": 2,
   "attach": false
 }
@@ -2433,7 +2432,7 @@ Every call of the run with its reply, in order: 37 calls. `<volatile>` stands fo
   "screen_indexed": false,
   "crop": [0, 0, 512, 240],
   "image": {
-    "path": "/private/tmp/tekken-deliver2.kgjrDl/screen.png",
+    "path": "./tmp/demos/tekken/screen.png",
     "bytes": "<volatile>",
     "sha256": "<volatile>",
     "width": 1024,
@@ -2566,7 +2565,7 @@ Every call of the run with its reply, in order: 37 calls. `<volatile>` stands fo
   "summary": "<volatile>",
   "status": "ok",
   "name": "match",
-  "path": "/private/tmp/tekken-deliver2.kgjrDl/tekken-states/sta/tekken/match.sta",
+  "path": "./tmp/demos/tekken/tekken-states/sta/tekken/match.sta",
   "rom_check": "OK",
   "verified": true,
   "saved": {"frame": 1370, "pc": "0x80000080"},
@@ -2891,14 +2890,14 @@ Every call of the run with its reply, in order: 37 calls. `<volatile>` stands fo
 
 </details>
 
-**31. `record`**: OK film: recorded 780 frames in /private/tmp/tekken-deliver2.kgjrDl/film.avi
+**31. `record`**: OK film: recorded 780 frames in ./tmp/demos/tekken/film.avi
 
 <details><summary>call and reply</summary>
 
 ```json
 {
   "frames": 780,
-  "dest": "/private/tmp/tekken-deliver2.kgjrDl/film.avi",
+  "dest": "./tmp/demos/tekken/film.avi",
   "seconds": 300
 }
 ```
@@ -2918,7 +2917,7 @@ Every call of the run with its reply, in order: 37 calls. `<volatile>` stands fo
   "drain_steps": 1,
   "thread_errors": 0,
   "console_reruns": 0,
-  "path": "/private/tmp/tekken-deliver2.kgjrDl/film.avi",
+  "path": "./tmp/demos/tekken/film.avi",
   "frames": 780,
   "began": true,
   "frame_begin": "<volatile>",
@@ -3076,7 +3075,7 @@ Every call of the run with its reply, in order: 37 calls. `<volatile>` stands fo
   "summary": "<volatile>",
   "status": "ok",
   "name": "match",
-  "path": "/private/tmp/tekken-deliver2.kgjrDl/tekken-states/sta/tekken/match.sta",
+  "path": "./tmp/demos/tekken/tekken-states/sta/tekken/match.sta",
   "rom_check": "OK",
   "verified": true,
   "saved": {"frame": 1370, "pc": "0x80000080"},
@@ -3391,21 +3390,21 @@ Every call of the run with its reply, in order: 37 calls. `<volatile>` stands fo
 
 </details>
 
-**36. `audio_record`**: OK film sound: the match's sound, 625920 samples at 48000 Hz, frames 1371 to 2150, the film's own stretch
+**36. `audio_record`**: OK film sound: the sound, 625920 samples at 48000 Hz, frames 1371 to 2150, the film's own stretch
 
 <details><summary>call and reply</summary>
 
 ```json
 {
   "frames": 780,
-  "dest": "/private/tmp/tekken-deliver2.kgjrDl/match-sound.wav",
+  "dest": "./tmp/demos/tekken/match-sound.wav",
   "seconds": 300
 }
 ```
 
 ```json
 {
-  "summary": "audio_record: 625920 samples at 48000 Hz x 2 at /private/tmp/tekken-deliver2.kgjrDl/match-sound.wav",
+  "summary": "audio_record: 625920 samples at 48000 Hz x 2 at ./tmp/demos/tekken/match-sound.wav",
   "status": "ok",
   "verdict": "ELAPSED",
   "frame_before": 1370,
