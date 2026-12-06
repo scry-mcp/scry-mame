@@ -21,7 +21,7 @@ input(port, field, value=1, frames=4, seconds=30.0)
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, stopped about seven seconds after power-on. The example session drops this coin as the first step of a `perform`.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, stopped about seven seconds after power-on. The example session drops this coin as the first step of a `perform`.
 
 Ask:
 
@@ -250,7 +250,7 @@ lua(script, seconds=5.0, read_only=false)
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, stopped anywhere. The example session asks this late in a game.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, stopped anywhere. The example session asks this late in a game.
 
 Ask:
 
@@ -448,7 +448,7 @@ throttle(on, seconds=5.0)
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, stopped at reset before anything has run. The example session then runs the game five seconds.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, stopped at reset before anything has run. The example session then runs the game five seconds.
 
 Ask:
 

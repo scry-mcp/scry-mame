@@ -6,7 +6,6 @@ paths:
   - "CONTRIBUTING.md"
   - ".scry/README.md"
   - "docs/**"
-  - "demos/*/README.md"
   - "demos/*/TRANSCRIPT.md"
 ---
 
@@ -25,10 +24,9 @@ God-README pattern this profile exists to catch.
 | front door | `README.md` | a stranger with an MCP client who develops for, or investigates, a program running in MAME (an arcade board, a home computer); the first thing they read | captivate, then practical, and short: one sentence on what they can do now, a demo moving, the install for their client, a first question to ask, what else they can ask, and links. The terminal kept apart from the explanation: what is typed and what came back in code blocks, prose outside them. No history and no measurement: the WHY of a contract is the reference's | English |
 | reference | `REFERENCE.md`, `docs/reference/*.md` | somebody already using the server who comes back for one tool: what to ask, what it takes, what it returns, what it refuses, and why | each tool's entry in the one order below, example first; complete, precise, scannable, and read one tool at a time, on a phone too. `REFERENCE.md` holds the index, the envelope every reply carries and the contracts that cut across tools; each family of the roster has its own page. Pages in the roster's order; a family both servers have keeps one name on both. The WHY told as a reason, never as a record: no figure, no date, no "used to" | English |
 | contributor guide | `CONTRIBUTING.md` | somebody changing the server: how to run its battery and its live tiers, what proves a change, what the tests hold | practical and short: the commands, what each proves, what a red means. No contract restated: the reference holds it | English |
-| demo guide | `demos/*/README.md` | somebody who wants to watch one investigation run end to end on a program they can get legally, and try a step of it | practical: the demo moving, what it shows, how to get the program, the one command, steps to try, the tools it uses, what the run prints | English |
 | changelog | `CHANGELOG.md` | somebody upgrading the server | what a client notices, one entry per change, newest first | English |
 | store guide | `.scry/README.md` | somebody reading this repository's own `.scry/` store | practical: what each file of the store is and what reads it | English |
-| demo transcript | `demos/*/TRANSCRIPT.md` | somebody checking what a demo guide claims against every call and reply of the run | reference: generated, complete, never edited | English |
+| demo transcript | `demos/*/TRANSCRIPT.md` | somebody checking what a demo does against every call and reply of its run | reference: generated, complete, never edited | English |
 
 ## What is public and what is not
 
@@ -48,40 +46,30 @@ reader goes to for it. Words are counted in prose, outside code blocks and gener
 | every layer | a table has at most 3 columns and 12 rows; wider data is a list |
 | every layer | a code block showing has at most 12 lines of at most 100 columns; longer output sits in a closed `<details>` |
 | front door | the opening is one bold sentence of at most 25 words |
-| front door | at most 150 words between the title and the install block, the title's words in and the generated lead block out (`tests/test_reference_pages.py` holds it, and refuses a second lead marker) |
+| front door | at most 150 words between the title and the install block, the title's words in (`tests/test_reference_pages.py` holds it) |
 | front door | "What you can ask" has at most 6 bullets, each a question of at most 12 words in quotes, the tools that answer it, and one sentence of at most 20 words |
-| front door | each demo is linked to its guide, which has its steps; the steps are not repeated here |
+| front door | each demo is linked to its folder, which holds its transcript, its recording and its original video; the steps are not repeated here |
 | front door | under 16 KB, the generated blocks included |
 | reference | a tool's one sentence is at most 25 words, and so is the line that says what a family holds |
 | reference | a tool shows at most 3 paragraphs of why; more sits in a closed `<details>` |
 | reference | where an example can be tried is at most 2 sentences and 40 words; an argument's, a returned field's and a refusal's line at most 2 sentences and 30 words each |
-| demo guide | at most 120 words above "Run it"; its first paragraph at most 60 |
-| demo guide | each moment one sentence of at most 25 words |
-| demo guide | 2 to 4 steps under "Try it yourself"; the whole prompt as numbered steps of at most 30 words each, in a closed `<details>` |
 
 ## The front door: its sections and their order
 
 1. One centred `<h1>` holding the logo and the repository's name.
 2. A centred `<p><b>...</b></p>`: what the reader can do now; under it a row of four links,
    Install, What you can ask, Demos, Reference.
-3. The lead block, generated (*Generated documents*): the lead demo's clip linked to its
-   guide, a caption, and one step as a table of three rows, You ask / Your client calls /
-   SCRY answers. A lead declared with `learns=True` has a fourth row, "Your client learns",
-   holding the step check's own summary. The call row cuts every string longer than 9
-   characters to its first and last 4 (`scry_core.demo.LEAD_STRING_ENDS`, `demo.narrow`),
-   so a 390 px phone holds the table; the whole call is in the demo's `TRANSCRIPT.md`.
-4. `## Install` (*Install*), with two `###` subheadings, "Add it to your client" and
+3. `## Install` (*Install*), with two `###` subheadings, "Add it to your client" and
    "Your first question".
-5. `## What you can ask`.
-6. `## See it run`: a grid of the other demos' stills (never the lead's), each
-   `demos/<name>/screen.png`, the screen that demo's run ended on, linked to its guide, every
-   one at the same height (`width` and `height` set from the still's own shape), in centred
-   rows of at most four. No clip moves there: each guide shows its own. Then each demo in one
-   sentence, linked; the generated flows.
-7. `## Set up SCRY in your own project`.
-8. `## Platforms`.
-9. `## The tools`: a pointer to the index `REFERENCE.md` generates, never a table typed by hand.
-10. `## Going further`, `## Licence`, `## Credits`.
+4. `## What you can ask`.
+5. `## See it run`: a grid of every demo's still, each `demos/<name>/screen.png`, the screen that
+   demo's run ended on, linked to its folder, every one at the same height (`width` and `height`
+   set from the still's own shape), in centred rows of at most four. Then each demo in one
+   sentence, linked.
+6. `## Set up SCRY in your own project`.
+7. `## Platforms`.
+8. `## The tools`: a pointer to the index `REFERENCE.md` generates, never a table typed by hand.
+9. `## Going further`, `## Licence`, `## Credits`.
 
 This server's front door and `REFERENCE.md` carry the same second-level headings in the same
 order as scry-dosbox-x's. A section about something only one emulator has is allowed, by name:
@@ -140,10 +128,10 @@ showing, an example placed last, and a tool name in a tinted box are what this o
 
 ## An example: its shape
 
-The same shape in the front door, the reference and the demo guides:
+The same shape in the front door and the reference:
 
 1. **Ask**: what a person would type to their client, at most 25 words, one request
-   (`asks.json`, `ask`; a demo's `Step.ask`).
+   (`asks.json`, `ask`).
 2. **Call**: the call as written, `tool(argument=value)`, at most 3 lines. A call too long
    for them is cut where the cut shows (`perform(steps=[… 19 items])`), and the whole call is
    in the demo's `TRANSCRIPT.md`.
@@ -151,8 +139,7 @@ The same shape in the front door, the reference and the demo guides:
    and "N of M fields" beside it.
 4. How to read that reply: at most 2 sentences and 40 words, which say in plain words any name
    of ours the excerpt shows (*Vocabulary*).
-5. The whole reply in a closed `<details>`, in the reference and the demo guides. The
-   front door's generated flows leave it to the guides, to stay under the README's size limit.
+5. The whole reply in a closed `<details>`, in the reference.
 
 - A reply is copied from a run, never typed: a demo's transcript, or a live run's.
 - **An example can be tried.** Its call works on a demo the reader can get: `starfire` or `gridlee`, on ROMs mamedev.org distributes for free. A tool
@@ -167,24 +154,14 @@ The same shape in the front door, the reference and the demo guides:
   call. A tool Gridlee cannot serve keeps an example from a run of the live tests, and its
   entry says what kind of program it needs.
 
-## A demo guide: its sections and their order
+## A demo's folder
 
-1. The title: the program, and what the demo shows, in words a stranger knows.
-2. The demo moving, centred (`<p align="center"><picture>...`), its moments under it
-   (*Demo motion*).
-3. One paragraph of at most 60 words: what it shows.
-4. How to get the program: `## The ROM`, or `## The program`.
-5. `## Run it`.
-6. `## Try it yourself`: the demo's steps, 2 to 4 of them, each an example
-   in the one shape under a `### N. title` heading (`#### N. title` in a README's example
-   calls), so GitHub's outline lists them; the whole prompt folded.
-7. `## Tools this demo uses`: a table of two columns, `Group` and `Tools`. A group is a family of
-   the reference, by its own name and linked to its page; no label is invented for a row.
-8. `## The transcript`.
-
-A demo's story, its request ("You ask") and the sentence that says where to try it are written
-in the website's repository, in the demo's own file, not in this guide. A new recording means
-reading them again against the new clip there.
+A demo has no README. Its folder `demos/<name>/` is its page: `demo.py` says in `--help` what it
+needs and how to run it, and the run commits `TRANSCRIPT.md`, `screen.png`, `loop.webp` and, for
+a demo with sound, `original.mkv` (the recording kept without loss) and `loop.webm`. The demo's
+story, its request and the sentence that says where to try it are written in the website's
+repository, beside the web versions of the media. A new recording means reading them again
+against the new clip there.
 
 ## Demo motion
 
@@ -193,7 +170,7 @@ A demo is shown moving, never as a still alone.
 - **One file per demo**: `demos/<name>/loop.webp`, an animated WebP that loops for ever.
 - **The moments and the length the motion rule allows** (`motion.CUTS_MAX` of them, `motion.LOOP_SECONDS` in all, each between `motion.CUT_SECONDS`' bounds). A moment is a stretch
   where the screen changes because of a call the demo made, declared in the demo as
-  `Moment(after, until, caption, skip=0, frames=0)`: what the screen did from the end of step
+  `Moment(after, until, skip=0, frames=0)`: what the screen did from the end of step
   `after` to the end of step `until`. `until` is a `record` step right after `after`, whose
   file is the moment, or any later step of a session that records its own video, whose stretch
   between the two steps is cut. `frames` of it are shown from its frame `skip`. Less is more: a
@@ -205,25 +182,17 @@ A demo is shown moving, never as a still alone.
   second, and a demo whose frames cost too much may name a lower rate (`Demo.rate`). Rows and
   columns at the clip's edges that are one colour, the same in every frame,
   are cut (`scry_core.motion.kept`), and `screen.png` is cut by the same box at its own scale
-  (`motion.still`); `stale` takes a still that is a rectangle of the run's capture as that
-  capture. A README cannot style an image, so the frames are then written scaled up a whole
+  (`motion.still`). A README cannot style an image, so the frames are then written scaled up a whole
   number of times, each pixel a sharp block, as far as 960 x 720 holds them
   (`scry_core.motion.FIT`); a demo may instead name the canvas its frames are resampled to
   (`Demo.canvas`), which is what a game whose frames are too heavy for the budget does. Either
   way a frame lasts the source frames it stands for, so the clip plays at the source's speed.
 - **Weight**: at most `scry_core.motion.BUDGET_BYTES` a file. Lossless where it fits, else
   lossy; a file past the budget is refused, and the demo shows less.
-- **Made by** `demos/<name>/demo.py --update-readme`, in the run that writes the README block and
-  `screen.png`: ffmpeg decodes the recording and libwebp's `img2webp` assembles it. Without
+- **Made by** `demos/<name>/demo.py --update`, in the run that writes `screen.png`: ffmpeg
+  decodes the recording and libwebp's `img2webp` assembles it. Without
   either program the update is refused by name. The file is committed; it is not byte-stable, so
   a check asks that it is there, never that its bytes are the run's.
-- **Shown** in the demo guide above its first paragraph, in the front door once, and on the site
-  wherever the demo appears, always as
-  `<picture><source media="(prefers-reduced-motion: reduce)" srcset="screen.png"><img src="loop.webp" alt="..."></picture>`,
-  so a reader who asks for no motion gets the still. `alt` says what moves.
-- **Each moment has its sentence** under the picture, naming the call that made it. The site
-  lights each sentence while its moment plays, timed by the durations of the file's frames, so a
-  sentence says what is on screen during its own moment and nothing else.
 
 ## Generated documents
 
@@ -231,9 +200,7 @@ A demo is shown moving, never as a still alone.
 |---|---|---|
 | `REFERENCE.md` and `docs/reference/*.md`, the blocks between their `<!-- scry-reference:begin NAME -->` and `end` markers; `docs/reference/examples.json` | the server's own tool registry (names, descriptions, argument schemas, reply models, roster); the examples from the committed demo transcripts and, for a tool no demo calls, a live run's; each tool's sentences (`what`, `ask`, `on`, `call`, `shows`, `reads`, `arguments`, `returns`, `refuses`, `why`, `related`) and each family's one line from the hand-written `docs/reference/asks.json` | `uv run python -m scry_core.reference scry_mame.server:REFERENCE --write --examples /tmp/knowledge_example.json docs/reference/tour/TRANSCRIPT.md demos/*/TRANSCRIPT.md`, after `uv run python docs/reference/tour/tour.py` and `uv run python tests/knowledge_example.py /tmp/knowledge_example.json`. The knowledge record goes first in `--examples`, because the tour's own `knowledge_find` call would otherwise serve instead. Held by this repository's drift test |
 | `README.md`'s block between `<!-- scry-install:begin -->` and `<!-- scry-install:end -->` | scry-core's table of clients | `uv run python -m scry_core.install scry_mame --write`, held by the same drift test |
-| `README.md`'s block between `<!-- demo-lead:begin NAME -->` and `<!-- demo-lead:end NAME -->` | the lead demo's run (`Demo.lead`): its clip linked to its guide, a caption, one step as a table | `demos/lineup/demo.py --update-readme` |
-| `demos/*/README.md`'s block between `<!-- demo-motion:begin -->` and `<!-- demo-motion:end -->` | the demo's `loop.webp`, `alt` and the caption of each `Moment`, timed by the frames the run cut | `demos/<name>/demo.py --update-readme` |
-| `demos/*/README.md`'s block between `<!-- demo-transcript:begin -->` and `end`, `demos/*/TRANSCRIPT.md`, `demos/*/screen.png` and `demos/*/loop.webp` | a run of the demo against the real emulator; the steps to try and their sentences are the demo's own, on the steps it marks | `demos/<name>/demo.py --update-readme` |
+| `demos/*/TRANSCRIPT.md`, `demos/*/screen.png`, `demos/*/loop.webp`, and for a demo with sound `demos/*/original.mkv` and `demos/*/loop.webm` | a run of the demo against the real emulator | `demos/<name>/demo.py --update` |
 
 The prose outside the markers is hand-written. A generated block is never edited by hand: a
 finding about it is a finding about the tool's code.
@@ -242,8 +209,8 @@ finding about it is a finding about the tool's code.
 
 - This repository generates its own: the captures and the motion a document shows are produced
   by the server itself from a script tracked here, never captured by hand.
-- Policy: the front door shows one demo moving and links each demo's guide, which has the
-  steps; each demo guide shows its program moving.
+- Policy: the front door shows each demo's still and links its folder, which holds the
+  recording.
 - Stale: a capture is stale when the tool or the program it shows changed after it; the script
   is rerun, and a second run reproduces what is committed (the motion excepted, as above).
 
@@ -281,8 +248,8 @@ finding about it is a finding about the tool's code.
 - The table is part of the rule. A word of its left column, used in that private sense in a
   heading or in running text, is a finding, and the right column is what to write. A coinage
   the table does not hold yet is a finding too: it is added with its plain words.
-- This file's own labels for the layers ("front door", "demo guide") are names inside this
-  file. A public document says "the README" and "the demo's page".
+- This file's own label for a layer ("front door") is a name inside this file. A public
+  document says "the README".
 
 | ours | write |
 |---|---|

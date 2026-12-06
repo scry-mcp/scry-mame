@@ -23,7 +23,7 @@
   "start": {
    "what": "Start MAME on a system, stopped at the debugger, after checking that it runs the program your reference image holds.",
    "ask": "Start Gridlee in a window I can watch without losing my keyboard, with these symbols, checked against this image at 0xa000.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org. The example session starts it for a person to watch, with seven symbols and a reference image of the program ROM at `0xa000`.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org. The example session starts it for a person to watch, with seven symbols and a reference image of the program ROM at `0xa000`.",
    "call": {
     "shared": true,
     "background": true,
@@ -131,7 +131,7 @@
   "status": {
    "what": "Ask whether a session is open and what the machine is doing, without moving it.",
    "ask": "Is the emulator still up, and where is it stopped?",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), right after that start: the machine is stopped and nothing has run.",
+   "on": "On [Gridlee](../../demos/gridlee/), right after that start: the machine is stopped and nothing has run.",
    "call": {},
    "shows": [
     "summary",
@@ -169,7 +169,7 @@
   "window": {
    "what": "Find where the session's window is on your displays and whether another window covers it, or bring it in front.",
    "ask": "Where is the emulator's window, and can I see it?",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), started with `shared=true` so that it has a window to report.",
+   "on": "On [Gridlee](../../demos/gridlee/), started with `shared=true` so that it has a window to report.",
    "call": {},
    "shows": [
     "status"
@@ -205,7 +205,7 @@
   "close": {
    "what": "End the session and the emulator with it, and learn how it ended.",
    "ask": "We are done: close the emulator and tell me how it ended.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), at the end of the example session, after it saved a screen map and a list of steps.",
+   "on": "On [Gridlee](../../demos/gridlee/), at the end of the example session, after it saved a screen map and a list of steps.",
    "call": {},
    "shows": [
     "summary",
@@ -298,7 +298,7 @@
   "rom_check": {
    "what": "Check again that the machine runs the program your image holds, at any address and on any cpu.",
    "ask": "Check again that the ROM at 0xa000 is still the image I gave you.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), stopped, with the reference image `start` was given.",
+   "on": "On [Gridlee](../../demos/gridlee/), stopped, with the reference image `start` was given.",
    "call": {
     "reference_rom": "./tmp/demos/tour/gridlee.ref",
     "reference_addr": "0xa000",
@@ -344,7 +344,7 @@
   },
   "cpu_info": {
    "what": "List each cpu as the debugger sees it: visible, ignored or suspended, its program counter, and the breakpoints and watches set on it.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, stopped at reset, right after `start`.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, stopped at reset, right after `start`.",
    "ask": "Which cpus does this machine have, and which one is the debugger showing?",
    "call": {},
    "shows": [
@@ -380,7 +380,7 @@
   },
   "machine_map": {
    "what": "Get the layout of the machine: its cpus and their address spaces, the address map, memory regions and shares, screens and ROM files.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, stopped at reset, right after `start`.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, stopped at reset, right after `start`.",
    "ask": "What is this board made of: its cpu, its ROMs, its RAM, its screen?",
    "call": {},
    "shows": [
@@ -426,7 +426,7 @@
   },
   "log": {
    "what": "Read the newest log lines that match a pattern: from MAME's own log, from the process's output, or from both.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, after one coin has been dropped.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, after one coin has been dropped.",
    "ask": "What has MAME logged about the coin counter?",
    "call": {
     "pattern": "coin counter",
@@ -473,7 +473,7 @@
   },
   "log_wait": {
    "what": "Wait until a log line matches a pattern, or get the line at once when the log already has it.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, after turning the throttle off and letting the game run five seconds.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, after turning the throttle off and letting the game run five seconds.",
    "ask": "Check MAME's log for the line that says the throttle went off.",
    "call": {
     "pattern": "MAME_MCP_THROTTLE#1",
@@ -522,7 +522,7 @@
   },
   "symbols_find": {
    "what": "Find a symbol's address by its name, or find which symbol an address falls in.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, started with the symbol file of the reference's own run, `docs/reference/tour/gridlee-symbols.yaml`.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, started with the symbol file of the reference's own run, `docs/reference/tour/gridlee-symbols.yaml`.",
    "ask": "Which symbols start with \"cred\", and where are they?",
    "call": {
     "name": "cred"
@@ -572,7 +572,7 @@
   "run_to": {
    "what": "Run until the program reaches an address, or a screen of the screen map, and stop there.",
    "ask": "Run until the game counts the coin I dropped, and check that its frame-wait loop keeps running meanwhile.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, started with the names in [gridlee-symbols.yaml](tour/gridlee-symbols.yaml) and stopped right after a coin is dropped.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, started with the names in [gridlee-symbols.yaml](tour/gridlee-symbols.yaml) and stopped right after a coin is dropped.",
    "call": {
     "ref": "count_coin",
     "control": "wait_frame",
@@ -639,7 +639,7 @@
   "run_for": {
    "what": "Run for a number of frames or milliseconds of emulated time and come back stopped.",
    "ask": "Let the game run for five seconds of its own time, then stop.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, right after `start`.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, right after `start`.",
    "call": {
     "milliseconds": 5000,
     "seconds": 300
@@ -698,7 +698,7 @@
   "step": {
    "what": "Execute a few instructions of one cpu, going into calls or over them.",
    "ask": "Execute one instruction and show me where the cpu is now.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, stopped at `count_coin`, where the `run_to` example above ends.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, stopped at `count_coin`, where the `run_to` example above ends.",
    "call": {
     "count": 1
    },
@@ -766,7 +766,7 @@
   "resume": {
    "what": "Let the machine run, either with no deadline or waiting a while for it to stop.",
    "ask": "Let the game run.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, stopped right after a reset.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, stopped right after a reset.",
    "call": {},
    "shows": [
     "summary",
@@ -811,7 +811,7 @@
   "stop": {
    "what": "Stop a running machine where it is and read where it stopped.",
    "ask": "Stop the game where it is.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, running after a `resume`.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, running after a `resume`.",
    "call": {},
    "shows": [
     "interrupted",
@@ -847,7 +847,7 @@
   "trace": {
    "what": "Run for a number of frames or milliseconds and get every address one cpu executed, grouped by symbol.",
    "ask": "Trace the next two frames and tell me which routines the game runs.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, started with the names in [gridlee-symbols.yaml](tour/gridlee-symbols.yaml) and stopped about a second into a new game.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, started with the names in [gridlee-symbols.yaml](tour/gridlee-symbols.yaml) and stopped about a second into a new game.",
    "call": {
     "frames": 2,
     "dest": "./tmp/demos/tour/trace.txt",
@@ -904,7 +904,7 @@
   "screen_wait": {
    "what": "Run until the screen shows a mapped screen, a black palette or a change of screen, and stop there.",
    "ask": "Run until the level card is on screen.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, with a screen map that names its level card, stopped right after START is pressed with two credits.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, with a screen map that names its level card, stopped right after START is pressed with two credits.",
    "call": {
     "screen": "level_card",
     "seconds": 300
@@ -2581,7 +2581,7 @@
   "scan": {
    "what": "Find the byte that holds a value nobody has named: start from a whole range and keep only what changes as the value does.",
    "ask": "Find the byte where this game counts its credits: scan the first 2 KB and filter after each of three coins.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, five seconds after power-on. The demo drops three coins and filters after each; these are its first call and its last.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, five seconds after power-on. The demo drops three coins and filters after each; these are its first call and its last.",
    "call": {
     "method": "start",
     "ref": "0x0",
@@ -2992,7 +2992,7 @@
   },
   "input": {
    "what": "Press one of the board's inputs by name (a coin, a start button), hold it for some frames and let go.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, stopped about seven seconds after power-on. The example session drops this coin as the first step of a `perform`.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, stopped about seven seconds after power-on. The example session drops this coin as the first step of a `perform`.",
    "ask": "Drop a coin into the first slot and keep it pressed for four frames.",
    "call": {
     "port": ":IN1",
@@ -3059,7 +3059,7 @@
   },
   "lua": {
    "what": "Run a Lua script inside MAME, with all of MAME's Lua interface, and get back what it prints.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, stopped anywhere. The example session asks this late in a game.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, stopped anywhere. The example session asks this late in a game.",
    "ask": "Ask MAME itself which machine this is, with one line of Lua that only reads.",
    "call": {
     "script": "print(manager.machine.system.description)",
@@ -3119,7 +3119,7 @@
   },
   "throttle": {
    "what": "Choose whether the machine runs at real speed or as fast as the host can.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, stopped at reset before anything has run. The example session then runs the game five seconds.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, stopped at reset before anything has run. The example session then runs the game five seconds.",
    "ask": "Turn real-speed throttling off so the game fast-forwards, then confirm the switch was applied.",
    "call": {
     "on": false
@@ -3719,7 +3719,7 @@
   "perform": {
    "what": "Run a list of this server's tools in one call, in order, stopping at the first step that fails.",
    "ask": "Drop a second coin, let the game run two seconds, then keep only the scanned bytes that now hold 2.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, stopped with one coin in and a `scan` of the first 2 KB open.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, stopped with one coin in and a `scan` of the first 2 KB open.",
    "call": {
     "steps": [
      {
@@ -3802,7 +3802,7 @@
   "drive": {
    "what": "Send an input as a list of steps, then check the program reacted by waiting for a new line in the log.",
    "ask": "Drop a coin and check the game counted it: wait for its coin counter line in the log.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, stopped in its attract mode five seconds after power-on.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, stopped in its attract mode five seconds after power-on.",
    "call": {
     "act": [
      {
@@ -3867,7 +3867,7 @@
   "perform_export": {
    "what": "Write the session's calls since `start` as a script that replays them and checks their answers, with no model.",
    "ask": "Save what we did in this session as a script that replays and checks it without you.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, in a session that dropped two coins and read the credits.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, in a session that dropped two coins and read the credits.",
    "call": {
     "dest": "./tmp/demos/tour/two-coins.json"
    },
@@ -3919,7 +3919,7 @@
   "promote": {
    "what": "Review what the session learned and write the entries you approve into the repository's `.scry/` folder.",
    "ask": "Show me what this session would save into this folder's `.scry/`, without writing anything.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, late in a session that started the game, added a screen map and exported a script. `root` names a folder with no `.scry/` yet.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, late in a session that started the game, added a screen map and exported a script. `root` names a folder with no `.scry/` yet.",
    "call": {
     "dry_run": true,
     "root": "./tmp/demos/tour"
@@ -3979,7 +3979,7 @@
   },
   "knowledge_find": {
    "what": "Ask what a number is called on this machine and what the server knows about it: a vector, a chip register, an input, a device.",
-   "on": "On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org. The base needs no session for what it holds, so it answers about a Z80 too.",
+   "on": "On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org. The base needs no session for what it holds, so it answers about a Z80 too.",
    "ask": "What does the Z80 do at 0x66?",
    "call": {
     "kind": "vector",

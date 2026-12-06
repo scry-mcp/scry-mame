@@ -21,7 +21,7 @@ start(system="", rompath="", reference_rom="", symbols="", reference_addr=0, ini
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org. The example session starts it for a person to watch, with seven symbols and a reference image of the program ROM at `0xa000`.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org. The example session starts it for a person to watch, with seven symbols and a reference image of the program ROM at `0xa000`.
 
 Ask:
 
@@ -384,7 +384,7 @@ status()
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), right after that start: the machine is stopped and nothing has run.
+On [Gridlee](../../demos/gridlee/), right after that start: the machine is stopped and nothing has run.
 
 Ask:
 
@@ -567,7 +567,7 @@ window(front=false)
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), started with `shared=true` so that it has a window to report.
+On [Gridlee](../../demos/gridlee/), started with `shared=true` so that it has a window to report.
 
 Ask:
 
@@ -687,7 +687,7 @@ close(detail=false)
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), at the end of the example session, after it saved a screen map and a list of steps.
+On [Gridlee](../../demos/gridlee/), at the end of the example session, after it saved a screen map and a list of steps.
 
 Ask:
 
@@ -980,7 +980,7 @@ rom_check(reference_rom, reference_addr=0, reference_base=0, cpu="")
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), stopped, with the reference image `start` was given.
+On [Gridlee](../../demos/gridlee/), stopped, with the reference image `start` was given.
 
 Ask:
 

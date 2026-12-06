@@ -13,7 +13,7 @@ scan(method, ref="", length=null, cell_bytes=null, cpu="", operator=null, value=
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, five seconds after power-on. The demo drops three coins and filters after each; these are its first call and its last.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, five seconds after power-on. The demo drops three coins and filters after each; these are its first call and its last.
 
 Ask:
 

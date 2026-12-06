@@ -147,14 +147,13 @@ def test_the_shared_checks_pass_on_a_right_answer_and_name_a_wrong_one(tmp_path:
 
 def test_a_demo_is_declared_where_every_free_set_demo_keeps_its_files(tmp_path: Path) -> None:
     demo_file = tmp_path / "repo" / "demos" / "someset" / "demo.py"
-    moments = (free_set.Moment("a", "b", "It moves."),)
-    declared = free_set.demo("someset", str(demo_file), [], moments, "A set moving")
+    moments = (free_set.Moment("a", "b"),)
+    declared = free_set.demo("someset", str(demo_file), [], moments, "Needs the set")
     assert declared.root == tmp_path / "repo"
     assert declared.server[1:] == ["-m", "scry_mame.server"]
-    assert declared.readme == demo_file.parent / "README.md"
+    assert declared.folder == demo_file.parent
     assert declared.capture is not None
     assert declared.capture(Run(dir=tmp_path)) == tmp_path / "screen.png"
     assert declared.offers == frozenset({"rompath", "display"})
-    assert (declared.moments, declared.alt) == (moments, "A set moving")
-    assert declared.front == tmp_path / "repo" / "README.md"
+    assert (declared.moments, declared.about) == (moments, "Needs the set")
     assert declared.volatile == free_set.VOLATILE

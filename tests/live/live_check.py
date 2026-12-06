@@ -37,7 +37,6 @@ from live_harness import (
     visible_of,
 )
 from scry_core.demo import load
-from scry_core.demo import stale as demo_stale
 
 from demo_argv import demo_argv  # isort: skip -- beside the harness
 from gfx_layouts import BYTES_8X8  # isort: skip -- beside the harness
@@ -1384,8 +1383,7 @@ for link, target in ((links / "bin" / "mame", Path(BINARY).resolve()),
         link.unlink()
     link.symlink_to(target)
 for name in DEMOS:
-    print(f"\n== the {name} demo: it still passes, and its README still shows what the server "
-          "answers")
+    print(f"\n== the {name} demo: it still passes")
     demo_dir = ROOT / "demos" / name
     rompath = links / "roms"
     if name in GAME_ROMS:
@@ -1407,14 +1405,6 @@ for name in DEMOS:
     verdict = [ln for ln in out.splitlines() if ln.startswith(("DEMO", "FAIL", "INVALID"))]
     check(f"the {name} demo runs with every step OK", code == 0,
           f"rc {code}: {verdict}" + (f" {err.strip()[-300:]}" if code else ""))
-    run_dir = ROOT / "tmp" / "demos" / name
-    try:
-        stale_files = demo_stale(load(demo_dir / "demo.py"), run_dir) if code == 0 else [
-            "the run failed, so there is nothing to compare"]
-    except Exception as e:  # a README the block cannot be read from is this check's FAIL
-        stale_files = [f"{type(e).__name__}: {e}"]
-    check(f"the {name} demo's README, its picture and the front door's flow are this run's",
-          stale_files == [], "; ".join(stale_files))
 
 print("\n== from an investigation to a bench: a circus session exported and replayed, twice, "
       "and once edited")

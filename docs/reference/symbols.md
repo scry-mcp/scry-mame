@@ -15,7 +15,7 @@ symbols_find(name="", linear=null, limit=10, cpu="")
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, started with the symbol file of the reference's own run, `docs/reference/tour/gridlee-symbols.yaml`.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, started with the symbol file of the reference's own run, `docs/reference/tour/gridlee-symbols.yaml`.
 
 Ask:
 

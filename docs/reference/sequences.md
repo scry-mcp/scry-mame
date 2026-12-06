@@ -15,7 +15,7 @@ perform(steps=null, path="", settle_seconds=30.0, summaries=false, until_frame=0
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, stopped with one coin in and a `scan` of the first 2 KB open.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, stopped with one coin in and a `scan` of the first 2 KB open.
 
 Ask:
 
@@ -343,7 +343,7 @@ drive(act, expect="", seconds=null, pattern=".", limit=40, settle_seconds=30.0, 
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, stopped in its attract mode five seconds after power-on.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, stopped in its attract mode five seconds after power-on.
 
 Ask:
 
@@ -609,7 +609,7 @@ perform_export(dest, overwrite=false)
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, in a session that dropped two coins and read the credits.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, in a session that dropped two coins and read the credits.
 
 Ask:
 

@@ -260,18 +260,17 @@ A run refuses a computer that cannot start MAME, and proves it left none running
 
 ## Demos
 
-`demos/<name>/demo.py` runs one demo end to end. With `--update-readme` it rewrites the demo's
-page from a run where every step passed: the two generated blocks of its README,
-`TRANSCRIPT.md`, `screen.png` and `loop.webp`.
+`demos/<name>/demo.py` runs one demo end to end, and its `--help` says what the demo needs. With
+`--update` it commits the run's outputs into the demo's folder, from a run where every step
+passed: `TRANSCRIPT.md`, `screen.png` and `loop.webp`, and for a demo with sound `original.mkv`
+and `loop.webm`. A demo has no README: its folder is its page, and the site writes the story.
 
-- The steps a demo marks with an `ask` are the examples of its page, and of the README for the
-  two demos on free ROMs.
+- `original.mkv` is the loop's cuts at the recording's own size and rate with the board's sound,
+  compressed without loss, so the demo is kept as it was recorded. `loop.webm` is its web version.
 - `loop.webp` shows the demo's moments, each cut from a `record` step of the run. ffmpeg
   decodes the recordings and `img2webp` assembles the file; without either on the `PATH` the
   update is refused by name. The loop is the run's own frames: nothing is drawn over them.
-- The LineUp demo also writes what the README opens with: its clip, a caption and one step of
-  the run as an exchange, all named in its `Lead`.
-- A second run gives the same page. `loop.webp` alone may differ in its bytes.
+- A second run gives the same transcript. `loop.webp` alone may differ in its bytes.
 
 The block of the README that adds the server to each client is scry-core's table of clients:
 

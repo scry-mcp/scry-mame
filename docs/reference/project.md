@@ -15,7 +15,7 @@ promote(dry_run=false, entries=null, names=null, root="")
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, late in a session that started the game, added a screen map and exported a script. `root` names a folder with no `.scry/` yet.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, late in a session that started the game, added a screen map and exported a script. `root` names a folder with no `.scry/` yet.
 
 Ask:
 

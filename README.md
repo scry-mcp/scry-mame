@@ -12,18 +12,6 @@
   <a href="REFERENCE.md">Reference</a>
 </p>
 
-<!-- demo-lead:begin lineup -->
-<p align="center"><a href="demos/lineup/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/lineup/screen.png"><img src="demos/lineup/loop.webp" alt="LineUp&#x27;s two wells, both players clearing the last blocks of LEVEL 1 and then working LEVEL 2"></picture></a></p>
-<p align="center"><em>On LineUp's arcade board: two players each read their own well from the block table, fire at their lowest block, and clear the first level.</em></p>
-
-<table align="center">
-<tr><th align="left">You ask</th><td>Play a perfect two-player game: each reads its own well from the block table, fires at its lowest block, and the two play differently.</td></tr>
-<tr><th align="left">Your client calls</th><td><code>read_memory(ref="Player1_Blocks_Tbl", length=132)</code></td></tr>
-<tr><th align="left">SCRY answers</th><td><code>{"ref": "Player1_Blocks_Tbl", "addr": "0x00008490", "length": 132}</code></td></tr>
-<tr><th align="left">Your client learns</th><td>The well is eleven rows of six cells, 132 bytes, as the game keeps it.</td></tr>
-</table>
-<!-- demo-lead:end lineup -->
-
 scry-mame is an [MCP](https://modelcontextprotocol.io) server for
 [MAME](https://www.mamedev.org), the emulator of arcade boards and home computers. It gives
 your client a MAME held open at its debugger, so a question costs one call, not a boot.
@@ -33,7 +21,6 @@ watches, presses the machine's controls, and reads its screen and its graphics. 
 their evidence: a loaded state is read back, and a missed target says the game was still
 running.
 
-The clip is [the LineUp demo](demos/lineup/), which needs the game's own ROM set.
 [Your first question](#your-first-question) needs only a ROM that is free to download.
 
 ## Install
@@ -208,11 +195,12 @@ instruction, and `screen_view`, which returns the picture.
 
 ## See it run
 
-Each demo is a `demo.py` that makes the calls a model would and checks every answer. Each
-picture is the screen that run ended on, linked to its guide, where the demo moves and has the
-steps.
+Each demo is a `demo.py` that makes the calls a model would and checks every answer; its
+`--help` says what it needs. Each picture is the screen that run ended on, linked to the demo's
+folder: its transcript, the recording and the original video.
 
 <p align="center">
+  <a href="demos/lineup/"><img src="demos/lineup/screen.png" alt="LineUp's two wells, both players clearing the last blocks of LEVEL 1" width="200" height="150"></a>
   <a href="demos/starfire/"><img src="demos/starfire/screen.png" alt="Star Fire flying a mission" width="171" height="150"></a>
   <a href="demos/gridlee/"><img src="demos/gridlee/screen.png" alt="Gridlee in play" width="160" height="150"></a>
   <a href="demos/speedf/"><img src="demos/speedf/screen.png" alt="Speed Fight's match, the alien's blue bat turned into the striker's grey one" width="240" height="150"></a>

@@ -1,5 +1,5 @@
-"""The Tekken demo: Namco's Tekken (1994) on a stock MAME, driven by the calls the README's
-prompt asks an MCP client to make, each answer checked. `--help` says how to run it.
+"""The Tekken demo: Namco's Tekken (1994) on a stock MAME, driven by the calls an MCP client
+makes, each answer checked. `--help` says how to run it.
 
 What it proves, by address: each fighter's health is a 16.16 fixed-point word at +0x1D4 of its
 player structure, and the round's own init writes it full (`0x007D0000`, 125.0). One frame
@@ -372,20 +372,8 @@ STEPS = [
           "condition": "wpdata!=0x7D0000"}, watched),
     Step("barrage", "run_for", {"frames": BARRAGE_FRAMES, "seconds": RUN_S}, barrage_ran),
     Step("barrage read", "read_memory", {"ref": f"0x{P1_HEALTH:08X}", "length": 4},
-         health_is(FULL, "the barrage left player 1 full"),
-         title="Read player 1's health after the barrage",
-         ask="Player 1 has taken the CPU's attack for eight seconds. What does its health read?",
-         shown=("summary", "hex"),
-         reads=("The word at `0x80264AF4` is player 1's health in 16.16 fixed point: "
-                "`0x007D0000` is a full 125.0. The controller writes it back every frame, so "
-                "the CPU's blows land and the bar never moves.")),
-    Step("jab", "run_for", {"frames": CONTACT_FRAMES, "seconds": RUN_S}, landed,
-         title="Catch the jab that lands",
-         ask="Throw the simplest punch into the CPU's own attack and tell me what it did.",
-         shown=("summary", "verdict", "cause"),
-         reads=("The watch stops the machine on the game's own damage write. `cause` names the "
-                "instruction, and the values read a full 125.0 down by the damage the punch "
-                "did: the left jab, landed as a counter-hit.")),
+         health_is(FULL, "the barrage left player 1 full")),
+    Step("jab", "run_for", {"frames": CONTACT_FRAMES, "seconds": RUN_S}, landed),
     Step("unwatch jab", "declaration_clear",
          {"kind": "watch", "ref": f"0x{P2_HEALTH:08X}"}, cleared),
     Step("ko write", "write", {"ref": f"0x{P2_HEALTH:08X}", "data_hex": "00000000"},
@@ -393,12 +381,7 @@ STEPS = [
     Step("ko", "run_for", {"frames": KO_SETTLE, "seconds": RUN_S},
          waited(KO_SETTLE, "the game's clamp ends the round")),
     Step("ko read", "read_memory", {"ref": f"0x{P2_HEALTH:08X}", "length": 4},
-         health_is(0, "the round ends with player 2 at zero"),
-         title="Read the knockout back",
-         ask="The round is over. What does player 2's health hold?",
-         shown=("summary", "hex"),
-         reads=("Zero, read through the program's own address space, and the screen behind this "
-                "demo's picture says PERFECT.")),
+         health_is(0, "the round ends with player 2 at zero")),
     Step("screen", "screen_view", picture_args, pictured),
     Step("match load", "state_write", {"method": "load", "name": "match"}, loaded,
          volatile=free_set.SAVE_VOLATILE),
@@ -423,27 +406,22 @@ STEPS = [
 #: jump.
 MOMENTS = (
     Moment("bar tally", "film",
-           "Kazuya stands his ground, taking the CPU's blows on a full health bar.",
            skip=WINDOW, frames=120),
     Moment("bar tally", "film",
-           "The CPU's blows knock Kazuya down, his health bar still full.",
            skip=WINDOW + 120, frames=120),
     Moment("bar tally", "film",
-           "Kazuya gets up and the fight goes on.",
            skip=WINDOW + 240, frames=120),
     Moment("bar tally", "film",
-           "The round ends with PERFECT, and the game replays the final blow.",
            skip=WINDOW + 360, frames=119),
 )
 
-ALT = ("Tekken's Kazuya taking the CPU's attack with his health bar full, knocked down and "
-       "getting up, then ending the round with one jab and PERFECT")
+ABOUT = ("Tekken is not free to download. The demo needs tekken.zip and namcoc76.zip in the "
+         "directory --rompath names:\n\n"
+         "  uv run python demos/tekken/demo.py --rompath ~/roms")
 
 DEMO = replace(
-    free_set.demo(SYSTEM, __file__, STEPS, MOMENTS, ALT),
-    precheck=precheck, sound="film sound", rate=20, canvas=(160, 120),
-    # The guide holds the steps and the front door links it, so the run writes no flow block.
-    front=None)
+    free_set.demo(SYSTEM, __file__, STEPS, MOMENTS, ABOUT),
+    precheck=precheck, sound="film sound", rate=20, canvas=(160, 120))
 
 if __name__ == "__main__":
     sys.exit(core.main(DEMO))

@@ -15,7 +15,7 @@ cpu_info(cpu="")
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, stopped at reset, right after `start`.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, stopped at reset, right after `start`.
 
 Ask:
 
@@ -157,7 +157,7 @@ machine_map(cpu="", sections=null, dest="")
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, stopped at reset, right after `start`.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, stopped at reset, right after `start`.
 
 Ask:
 
@@ -434,7 +434,7 @@ log(pattern, channel, limit=40, labels=false, since_mark=0)
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, after one coin has been dropped.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, after one coin has been dropped.
 
 Ask:
 
@@ -559,7 +559,7 @@ log_wait(pattern, channel, seconds=30.0, since_mark=0)
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, after turning the throttle off and letting the game run five seconds.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, after turning the throttle off and letting the game run five seconds.
 
 Ask:
 

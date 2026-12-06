@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from scry_core import demo as core
-from scry_core.demo import Demo, Lead, Reply, Run, Step
+from scry_core.demo import Demo, Reply, Run, Step
 from scry_core.game_demo import Binding, Press
 from scry_core.games import lineup
 
@@ -127,21 +127,20 @@ BINDING = Binding(
     inputs=INPUTS, rate_hz=RATE_HZ, sound=HERE / SOUND,
     map=at, step_wait_ms=80, shot_wait_ms=320, together=together)
 
+ABOUT = ("LineUp is not distributed with this repository. The demo needs its ROM set, lineup.zip, "
+         "with the linker's symbol map, lineup.map, in the directory --rompath names; a MAME "
+         "whose driver list includes lineup; and a directory, --cwd, holding the game's .scry/ "
+         "folder, whose .scry/maps/lineup-screen-map.json is the screen map the demo loads:\n\n"
+         "  uv run python demos/lineup/demo.py --rompath /path/to/romset --cwd /path/to/game")
+
 DEMO = Demo(
     name="lineup", root=ROOT, server=[sys.executable, "-m", "scry_mame.server"],
-    readme=HERE / "README.md",
+    folder=HERE, about=ABOUT,
     steps=[*[replace(step, name=f"sound: {step.name}") for step in lineup.steps(BINDING)],
            *lineup.play_session(BINDING, lineup.film(BINDING))],
     capture=lambda run: run.dir / "screen.png",
     moments=lineup.film_moments(),
     sound="film: sound",
-    alt="LineUp's two wells, both players clearing the last blocks of LEVEL 1 and then working "
-        "LEVEL 2",
-    lead=Lead(front=ROOT / "README.md", step="sound: credits",
-              ask="A coin is in. Read the game's `Credits` variable by its name.",
-              caption="LineUp on its arcade board: a coin counted, the credits read by name, "
-                      "and two players whose wells are played from the block table.",
-              answer=("ref", "hex"), learns=True),
     offers=frozenset({"rompath", "cwd", "display"}), reads=frozenset({"cwd"}),
     precheck=precheck,
     volatile={**free_set.VOLATILE,

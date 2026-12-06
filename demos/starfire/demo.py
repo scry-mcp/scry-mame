@@ -1,5 +1,5 @@
-"""The starfire demo: Exidy's Star Fire (1979) on a stock MAME, driven by the calls the README's
-prompt asks an MCP client to make, each answer checked. `--help` says how to run it.
+"""The starfire demo: Exidy's Star Fire (1979) on a stock MAME, driven by the calls an MCP client
+makes, each answer checked. `--help` says how to run it.
 
 The set is one of the ROMs mamedev.org distributes for free, non-commercial use, from its own
 site only, so the demo says where to get it and never carries it. What it does: the attract
@@ -299,28 +299,12 @@ STEPS = [
     Step("coin 1", "perform", {"steps": coin_and_filter(1), "settle_seconds": RUN_S}, filtered(1)),
     Step("coin 2", "perform", {"steps": coin_and_filter(2), "settle_seconds": RUN_S}, filtered(2)),
     Step("coin 3", "perform", {"steps": coin_and_run(), "settle_seconds": RUN_S}, third),
-    Step("three", "scan", {"method": "filter", "operator": "=", "value": 3}, one_left,
-         title="Find a variable nobody named",
-         ask="Three coins are in. Keep only the bytes of the scan that hold 3 now.",
-         shown=("summary", "hits_total", "hits"),
-         reads=("One byte followed the coins from 1 to 3, so `0x8299` is the credits. "
-                "\"1 left\" counts the bytes still in the scan.")),
+    Step("three", "scan", {"method": "filter", "operator": "=", "value": 3}, one_left),
     Step("watch", "watch_add", {"ref": CREDITS, "mode": "change", "fmt": "u8"},
          lambda reply, run: f"a change watch armed at {reply['addr']}"),
-    Step("coin 4", "input", COIN, caught,
-         title="Catch the instruction that writes it",
-         ask="With a change watch on `0x8299`, drop a fourth coin and tell me what wrote it.",
-         shown=("summary", "verdict", "cause"),
-         reads=("`OTHER_STOP` means the watch stopped the machine while the coin was still "
-                "held. `cause` names the byte and the instruction that wrote it, at `0x1e48`.")),
+    Step("coin 4", "input", COIN, caught),
     Step("writer", "disassemble", {"ref": "0x1e40", "length": 16}, listed),
-    Step("history", "history", {"limit": TRAIL}, trail,
-         title="Read how the program got there",
-         ask="Show me the last eight instructions the CPU ran before that stop.",
-         shown=("lines",),
-         reads=("`history` lists what the CPU ran up to the stop, oldest first. `inc (hl)` at "
-                "`1E48` is the write the watch caught, and the trail ends there: it is the last "
-                "instruction the game ran before the watch stopped it.")),
+    Step("history", "history", {"limit": TRAIL}, trail),
     Step("registers", "registers", {}, regs),
     Step("release", "run_for", {"milliseconds": SETTLE_MS, "seconds": RUN_S}, released),
     Step("unwatch", "declaration_clear", {"kind": "watch", "ref": CREDITS}, unwatched),
@@ -329,12 +313,7 @@ STEPS = [
          volatile=free_set.SAVE_VOLATILE),
     Step("coin 5", "input", COIN, dropped),
     Step("five", "read_memory", {"ref": CREDITS, "length": 1}, credits_are(5)),
-    Step("load", "state_write", {"method": "load", "name": "four_credits"}, free_set.loaded,
-         title="Go back to before the coin",
-         ask="Load the state you saved at four credits.",
-         shown=("summary", "verified"),
-         reads=("`verified` is true: the server read the machine back after the load, and it is "
-                "the saved one. The fifth coin is undone.")),
+    Step("load", "state_write", {"method": "load", "name": "four_credits"}, free_set.loaded),
     Step("back to four", "read_memory", {"ref": CREDITS, "length": 1}, credits_are(4)),
     Step("fuel waiting", "read_memory", {"ref": FUEL, "length": 4}, fuel_waits),
     Step("flight save", "state_write", {"method": "save", "name": "flight"}, free_set.saved,
@@ -364,24 +343,18 @@ STEPS = [
 #: The flight is one recording, and its moments are four consecutive windows of it, so the loop
 #: plays without a jump and its sound is the same stretch of the board.
 MOMENTS = (
+    Moment("flight arm", "flight", frames=MOMENT_FRAMES),
     Moment("flight arm", "flight",
-           "Two coins drop in and START begins the mission.", frames=MOMENT_FRAMES),
-    Moment("flight arm", "flight",
-           "The ship flies over the starfield, its fuel burning.",
            skip=MOMENT_FRAMES, frames=MOMENT_FRAMES),
     Moment("flight arm", "flight",
-           "Fire sends the laser out and the enemies answer.",
            skip=2 * MOMENT_FRAMES, frames=MOMENT_FRAMES),
     Moment("flight arm", "flight",
-           "The mission goes on, the fuel reserve falling.",
            skip=3 * MOMENT_FRAMES, frames=MOMENT_FRAMES),
 )
 
 DEMO = replace(
-    free_set.demo(SYSTEM, __file__, STEPS, MOMENTS,
-                  "Star Fire taking two coins, starting a mission and firing, its fuel gauge "
-                  "burning"),
-    sound_path=normalised_sound, front=None)
+    free_set.demo(SYSTEM, __file__, STEPS, MOMENTS, free_set.free_rom(SYSTEM)),
+    sound_path=normalised_sound)
 
 if __name__ == "__main__":
     sys.exit(core.main(DEMO))

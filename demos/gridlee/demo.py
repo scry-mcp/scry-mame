@@ -1,17 +1,16 @@
-"""The gridlee demo: Videa's Gridlee (1983) on a stock MAME, driven by the calls the README's
-prompt asks an MCP client to make, each answer checked. `--help` says how to run it.
+"""The gridlee demo: Videa's Gridlee (1983) on a stock MAME, driven by the calls an MCP client
+makes, each answer checked. `--help` says how to run it.
 
 What it proves, by address: the game builds a sprite list at 0x100, three bytes a sprite, and
 the character's own three sprites and the ball's shadow are there; the tool drives the game's
 trackball so the character walks back across the grid onto the shadow's column, and the list it
 reads afterwards says the character is standing where the ball will come down. One continuous
-film records the walk. The README tells the story.
+film records the walk.
 """
 
 from __future__ import annotations
 
 import sys
-from dataclasses import replace
 from pathlib import Path
 
 from scry_core import demo as core
@@ -157,19 +156,8 @@ STEPS = [
     Step("ready", "run_for", {"frames": 180, "seconds": RUN_S}, free_set.ran),
     Step("fire", "input", FIRE, lambda reply, run: "the fire button opens the round"),
     Step("level", "run_for", {"frames": 150, "seconds": RUN_S}, free_set.ran),
-    Step("character", "read_memory", {"ref": CHARACTER, "length": CHARACTER_BYTES}, character,
-         title="Find the character in the sprite list",
-         ask="The round is in play. Where has the game drawn its character?",
-         shown=("summary", "hex"),
-         reads=("The game builds each frame's sprite list three bytes a sprite: picture, Y and "
-                "X. The character's three sprites are there, and the last one's X is the column "
-                "its feet stand on.")),
-    Step("ball", "read_memory", {"ref": BALL, "length": BALL_BYTES}, the_ball,
-         title="Find the tile the ball comes down on",
-         ask="And where is the bouncing ball, and the shadow it will land on?",
-         shown=("summary", "hex"),
-         reads=("Two sprites: the shadow and, above it, the ball, both on the same column. The "
-                "shadow's X is the tile to stand on.")),
+    Step("character", "read_memory", {"ref": CHARACTER, "length": CHARACTER_BYTES}, character),
+    Step("ball", "read_memory", {"ref": BALL, "length": BALL_BYTES}, the_ball),
     Step("walk out", "lua", {"script": walk_out(), "seconds": RUN_S},
          lambda reply, run: "the trackball armed to walk the character right"),
     Step("walk", "run_for", {"frames": WALK_FRAMES, "seconds": RUN_S},
@@ -179,13 +167,7 @@ STEPS = [
          lambda reply, run: "the trackball armed to follow the shadow"),
     recording("film", FILM_FRAMES),
     Step("arrived", "read_memory", {"ref": CHARACTER, "length": CHARACTER_BYTES}, character),
-    Step("shadow", "read_memory", {"ref": BALL, "length": BALL_BYTES}, on_the_shadow,
-         title="Stand where the ball comes down",
-         ask="The trackball has followed the shadow. Where is the character now?",
-         shown=("summary", "hex"),
-         reads=("The character's feet and the shadow share a column: the trackball drove the "
-                "game, and the game's own sprite list says the character is on the ball's "
-                "tile.")),
+    Step("shadow", "read_memory", {"ref": BALL, "length": BALL_BYTES}, on_the_shadow),
     Step("shot", "input", FIRE, firing),
     Step("after shot", "run_for", {"frames": 60, "seconds": RUN_S}, free_set.ran),
     Step("screen", "screen_view", lambda run: {"mode": "render", "dest": run.dir / "screen.png",
@@ -197,19 +179,17 @@ STEPS = [
 #: The film is one recording, and its moments are four consecutive windows of it: the walk back,
 #: the arrival, and the ball coming down over the character.
 MOMENTS = (
-    Moment("follow arm", "film", "The trackball walks the character back across the grid.",
+    Moment("follow arm", "film",
            frames=MOMENT_FRAMES),
-    Moment("follow arm", "film", "The character reaches the ball's shadow and stays on it.",
+    Moment("follow arm", "film",
            skip=MOMENT_FRAMES, frames=MOMENT_FRAMES),
-    Moment("follow arm", "film", "The character holds the shadow's column.",
+    Moment("follow arm", "film",
            skip=2 * MOMENT_FRAMES, frames=MOMENT_FRAMES),
-    Moment("follow arm", "film", "The ball bounces above the character.",
+    Moment("follow arm", "film",
            skip=3 * MOMENT_FRAMES, frames=MOMENT_FRAMES),
 )
 
-DEMO = replace(free_set.demo(SYSTEM, __file__, STEPS, MOMENTS,
-                             "Gridlee's character walking back onto the bouncing ball's shadow"),
-               front=None)
+DEMO = free_set.demo(SYSTEM, __file__, STEPS, MOMENTS, free_set.free_rom(SYSTEM))
 
 if __name__ == "__main__":
     sys.exit(core.main(DEMO))

@@ -133,14 +133,14 @@ def boot(system: str, crc: int, addr: str) -> Callable[[Run], dict[str, Any]]:
 
 
 def booted(reply: Reply) -> None:
-    """A start a README may be written from: the ROM matched and the build's release was read."""
+    """A start a run may be written from: the ROM matched and the build's release was read."""
     expect(reply["rom_check"] == "OK", f"rom_check {reply['rom_check']}")
     expect(isinstance(reply["version"], str),
            f"the build's release was not read: {reply['version']}")
 
 
 def retried(reply: Reply) -> str:
-    """What a start that needed retries adds to its line, so the README never hides it."""
+    """What a start that needed retries adds to its line, so the transcript never hides it."""
     n = len(reply.get("start_retries", []))
     return f", after {n} start {'retry' if n == 1 else 'retries'}" if n else ""
 
@@ -231,15 +231,24 @@ def closed(reply: Reply, run: Run) -> str:
     return "closed: MAME quit on its own"
 
 
+def free_rom(system: str) -> str:
+    """What `--help` says of a ROM mamedev.org gives away: where it comes from and how to run."""
+    return (f"The {system} ROM is free to download for non-commercial use, from mamedev.org only, "
+            f"so this repository does not carry it:\n\n"
+            f"  mkdir -p ~/roms\n"
+            f"  curl -fL -o ~/roms/{system}.zip https://www.mamedev.org/roms/{system}/{system}.zip\n"
+            f"  uv run python demos/{system}/demo.py --rompath ~/roms")
+
+
 def demo(system: str, demo_file: str, steps: Sequence[Step], moments: Sequence[Moment],
-         alt: str) -> Demo:
+         about: str) -> Demo:
     """The demo of `system` whose `demo.py` is `demo_file`; `moments` are what its loop shows and
-    `alt` says what moves in it."""
+    `about` is what `--help` says it needs."""
     here = Path(demo_file).resolve().parent
     root = here.parents[1]
     return Demo(name=system, root=root, server=[sys.executable, "-m", "scry_mame.server"],
-                readme=here / "README.md", front=root / "README.md", steps=steps,
-                capture=lambda run: run.dir / "screen.png", moments=moments, alt=alt,
+                folder=here, steps=steps, about=about,
+                capture=lambda run: run.dir / "screen.png", moments=moments,
                 offers=frozenset({"rompath", "display"}),
                 precheck=precheck(system),
                 volatile=VOLATILE, host_args={**HOST_ARGS, "display": DISPLAY})

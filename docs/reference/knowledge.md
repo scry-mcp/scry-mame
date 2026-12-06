@@ -15,7 +15,7 @@ knowledge_find(id="", kind="", key="", text="", device="", scope="", limit=10)
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org. The base needs no session for what it holds, so it answers about a Z80 too.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org. The base needs no session for what it holds, so it answers about a Z80 too.
 
 Ask:
 

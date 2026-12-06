@@ -23,10 +23,6 @@ def _reply(hex_text: str) -> Reply:
     return Reply({"hex": hex_text})
 
 
-def test_the_demo_leaves_its_steps_to_its_guide() -> None:
-    assert demo.DEMO.front is None, "the front door links the guide and repeats no flow"
-
-
 def test_the_demo_says_why_it_cannot_run(tmp_path: Path) -> None:
     precheck = demo.DEMO.precheck
     assert precheck is not None, "the demo declares the check that says why it cannot run"

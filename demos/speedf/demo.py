@@ -454,13 +454,7 @@ STEPS = [
     Step("coin", "input", COIN, pressed, volatile=free_set.VOLATILE),
     Step("settle", "run_for", {"frames": COIN_FRAMES, "seconds": free_set.RUN_S},
          waited(COIN_FRAMES, "the coin counted")),
-    Step("press start", "input", START, pressed,
-         title="Start a match on the alien",
-         ask="The coin is in. Press START and take it into a one-player match.",
-         shown=("summary", "verdict", "released"),
-         reads=("START is held for half a second: a four-frame press at the same moment was "
-                "missed and this one was taken. `ELAPSED` and `released` are the press and its "
-                "lift.")),
+    Step("press start", "input", START, pressed),
     Step("select", "run_for", {"frames": SELECT_FRAMES, "seconds": free_set.RUN_S},
          waited(SELECT_FRAMES, "the fighter-select screen")),
     Step("one credit", "read_memory", {"ref": "creditos", "length": 2}, credit_taken),
@@ -470,13 +464,7 @@ STEPS = [
     Step("court", "run_for", {"frames": COURT_FRAMES, "seconds": free_set.RUN_S},
          waited(COURT_FRAMES, "the court and both bats")),
     Step("music", "log", {"pattern": r"\[SFSND\] play phr=5B ch=0 vol=0A", "channel": "emulator",
-                          "limit": 3}, music,
-         title="Hear the match's own music",
-         ask="The match has begun: which music is the game playing?",
-         shown=("summary", "lines"),
-         reads=("The game's sound driver logs each phrase it arms. `phr=5B` is the gameplay "
-                "song's first step, armed on the music channel at `vol=0A`, the match's own "
-                "level: the attract's song runs at `vol=0C` and other phrases.")),
+                          "limit": 3}, music),
     Step("before", "read_memory", player1_state(12), bat_is(ALIEN_BAT, "the alien's")),
     Step("palette before", "read_memory", {"ref": f"0x{V30_PAL + 2 * BAT_PEN:04x}",
                                            "length": 2 * BAT_COLOURS},
@@ -491,23 +479,11 @@ STEPS = [
          volatile=free_set.SAVE_VOLATILE),
     Step("roll on", "run_for", {"frames": ROLL_FRAMES, "seconds": free_set.RUN_S},
          waited(ROLL_FRAMES, "the match played on past the saved frame")),
-    Step("bat", "write", {"ref": BAT_SPRITE, "data_hex": "4f00"}, rewritten,
-         title="Change a sprite in the game's own state",
-         ask="Change player 1's bat to the striker's sprite.",
-         shown=("addr", "bytes_written", "readback", "verified"),
-         reads=("The word at `ply1vars+0xA` is the bat sprite the match draws each frame. "
-                "`readback` is that word read back through the program's own address space.")),
+    Step("bat", "write", {"ref": BAT_SPRITE, "data_hex": "4f00"}, rewritten),
     Step("palette", "write",
          lambda run: {"ref": f"0x{V30_PAL + 2 * BAT_PEN:04x}",
                       "data_hex": run.replies["palette source"]["hex"]},
-         palette_written,
-         title="Give the new sprite the palette that goes with it",
-         ask="The striker's bat expects the striker's colours. Write its 32 colours where "
-             "player 1's bat palette lives.",
-         shown=("addr", "bytes_written", "verified"),
-         reads=("Those colours are the striker's own, read from the game's master palette at the "
-                "index its bat table names. The interrupt drains the slot on the next frame, so "
-                "the bat is drawn in them.")),
+         palette_written),
     Step("upload", "perform", write_args, uploaded, volatile=ARM_VOLATILE),
     Step("match load", "state_write", {"method": "load", "name": "match"}, match_loaded,
          volatile=free_set.SAVE_VOLATILE),
@@ -532,26 +508,26 @@ STEPS = [
 #: plays without a jump and its sound is the same stretch of the board, the match's own music.
 MOMENTS = (
     Moment("bat arm", "film",
-           "The match begins on the court, the alien's bat at the bottom.",
            frames=MOMENT_FRAMES),
     Moment("bat arm", "film",
-           "SCRY gives player 1 the striker's bat and its colours mid-rally.",
            skip=MOMENT_FRAMES, frames=MOMENT_FRAMES),
     Moment("bat arm", "film",
-           "The rally goes on over the new grey bat as the music plays.",
            skip=2 * MOMENT_FRAMES, frames=MOMENT_FRAMES),
     Moment("bat arm", "film",
-           "The match plays on with the striker's bat as both power bars fill.",
            skip=3 * MOMENT_FRAMES, frames=MOMENT_FRAMES),
 )
 
+ABOUT = ("Speed Fight is not distributed with this repository. The demo needs a built copy of "
+         "the game, with its ROM set in place and its build/, run/ and .scry/ folders, and a "
+         "MAME whose driver list includes speedf. --cwd names the copy; --rompath names another "
+         "ROM set directory, else it is the profile's run/mame_roms:\n\n"
+         "  uv run python demos/speedf/demo.py --cwd /path/to/speedf-mame")
+
 DEMO = Demo(
     name=SYSTEM, root=ROOT, server=[sys.executable, "-m", "scry_mame.server"],
-    readme=HERE / "README.md", steps=STEPS,
+    folder=HERE, steps=STEPS, about=ABOUT,
     capture=lambda run: run.dir / "screen.png",
     moments=MOMENTS, sound="film sound",
-    alt="Speed Fight's match playing, player 1's bat turning from the alien's blue to the "
-        "striker's grey with its palette",
     offers=frozenset({"cwd", "rompath", "display"}),
     reads=frozenset({"cwd", "rompath"}), precheck=precheck,
     volatile=VOLATILE_GAME,

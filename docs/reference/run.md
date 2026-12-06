@@ -30,7 +30,7 @@ run_to(ref="", control="", screen="", seconds=30.0, disarm_watches=false, condit
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, started with the names in [gridlee-symbols.yaml](tour/gridlee-symbols.yaml) and stopped right after a coin is dropped.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, started with the names in [gridlee-symbols.yaml](tour/gridlee-symbols.yaml) and stopped right after a coin is dropped.
 
 Ask:
 
@@ -256,7 +256,7 @@ run_for(milliseconds=0, frames=0, seconds=30.0, disarm_watches=false)
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, right after `start`.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, right after `start`.
 
 Ask:
 
@@ -441,7 +441,7 @@ step(count=1, mode="into", cpu="")
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, stopped at `count_coin`, where the `run_to` example above ends.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, stopped at `count_coin`, where the `run_to` example above ends.
 
 Ask:
 
@@ -608,7 +608,7 @@ resume(seconds=0.0)
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, stopped right after a reset.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, stopped right after a reset.
 
 Ask:
 
@@ -760,7 +760,7 @@ stop()
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, running after a `resume`.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, running after a `resume`.
 
 Ask:
 
@@ -889,7 +889,7 @@ trace(milliseconds=0, frames=0, dest="", seconds=60.0, cpu="", noloop=false)
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, started with the names in [gridlee-symbols.yaml](tour/gridlee-symbols.yaml) and stopped about a second into a new game.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, started with the names in [gridlee-symbols.yaml](tour/gridlee-symbols.yaml) and stopped about a second into a new game.
 
 Ask:
 
@@ -1130,7 +1130,7 @@ screen_wait(text="", screen="", palette="", changed=false, every=0, on_breakpoin
 
 ### Try it
 
-On [Gridlee](../../demos/gridlee/README.md), a free ROM from mamedev.org, with a screen map that names its level card, stopped right after START is pressed with two credits.
+On [Gridlee](../../demos/gridlee/), a free ROM from mamedev.org, with a screen map that names its level card, stopped right after START is pressed with two credits.
 
 Ask:
 

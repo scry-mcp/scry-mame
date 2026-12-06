@@ -174,10 +174,6 @@ def test_every_step_name_is_unique() -> None:
     assert len(names) == len(set(names)), "a step name is the key its reply is kept by"
 
 
-def test_the_demo_leaves_its_steps_to_its_guide() -> None:
-    assert demo.DEMO.front is None, "the front door links the guide and repeats no flow"
-
-
 def test_the_loop_is_the_film_s_last_eight_seconds() -> None:
     """The clip is the film's frames 301 to 779 at 20 a second, in four windows that run to the
     film's end: 120 + 120 + 120 + 119 frames, the film's last eight seconds."""
