@@ -215,7 +215,7 @@ steps.
 <p align="center">
   <a href="demos/starfire/"><img src="demos/starfire/screen.png" alt="Star Fire flying a mission" width="171" height="150"></a>
   <a href="demos/gridlee/"><img src="demos/gridlee/screen.png" alt="Gridlee in play" width="160" height="150"></a>
-  <a href="demos/speedf/"><img src="demos/speedf/screen.png" alt="Speed Fight's attract match, the alien's blue bat turned into the striker's green one" width="240" height="150"></a>
+  <a href="demos/speedf/"><img src="demos/speedf/screen.png" alt="Speed Fight's match, the alien's blue bat turned into the striker's grey one" width="240" height="150"></a>
   <a href="demos/tekken/"><img src="demos/tekken/screen.png" alt="Tekken's Kazuya landing the one jab that ends the round, the game's own REPLAY on screen" width="200" height="150"></a>
 </p>
 
@@ -228,7 +228,7 @@ steps.
   played to the end of the first level.
 - [`demos/speedf/`](demos/speedf/): the arcade *Speed Fight*, from a copy of the game,
   started from a file in its `.scry/` folder, with player 1's bat sprite rewritten in the
-  game's own state while the attract match plays.
+  game's own state in the middle of a match.
 - [`demos/tekken/`](demos/tekken/): Namco's *Tekken*, from the game's own ROM sets, with player
   1 untouchable and one jab ending the round.
 

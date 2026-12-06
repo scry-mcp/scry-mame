@@ -89,6 +89,11 @@ The result: **both players clear LEVEL 1**, each with its own game.
 
 ## Try it yourself
 
+<!-- demo-try:begin -->
+You can try it with our two versions of LineUp: the [arcade one](https://github.com/MS-DOS-Club/lineup-mame) and the
+[MS-DOS one](https://github.com/MS-DOS-Club/lineup-msdos).
+<!-- demo-try:end -->
+
 [Add the server to your client](../../README.md#install) and ask it to start `lineup` with your
 ROM set and its symbol map. Each of these is a step of the demo, in the order the demo makes
 them.

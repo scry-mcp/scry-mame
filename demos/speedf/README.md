@@ -78,6 +78,11 @@ simply carried on.
 
 ## Try it yourself
 
+<!-- demo-try:begin -->
+You can try it with our two versions of Speed Fight: the [arcade one](https://github.com/MS-DOS-Club/speedf-mame) and the
+[MS-DOS one](https://github.com/MS-DOS-Club/speedf-msdos).
+<!-- demo-try:end -->
+
 [Add the server to your client](../../README.md#install) and open it in your copy of the
 game. Each of these is a step of the demo, in the order the demo makes them.
 

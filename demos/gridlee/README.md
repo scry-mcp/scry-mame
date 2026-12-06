@@ -71,6 +71,11 @@ shadow on its own.
 
 ## Try it yourself
 
+<!-- demo-try:begin -->
+The Gridlee ROM is free to download from [mamedev.org](https://www.mamedev.org/roms/). Everything else is in the
+[repository](https://github.com/scry-mcp/scry-mame/tree/main/demos/gridlee).
+<!-- demo-try:end -->
+
 [Add the server to your client](../../README.md#install) and ask it to start `gridlee` with
 the ROM in `~/roms`. Each of these is a step of the demo, in the order the demo makes them.
 
