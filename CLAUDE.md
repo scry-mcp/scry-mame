@@ -45,6 +45,8 @@ rules.
 - `main`'s tip is what ships: cloning `main` is the install, and there is no release workflow.
   A user-visible change adds its line under `## Unreleased` in `CHANGELOG.md`, in the same
   commit. No version bump or tag without the maintainers saying so.
+- The front README's stills are declared at their own shape, 150 high, and the site renders that
+  README as the server's page; a test of the reference pages holds the sizes.
 
 ## Where the work is tracked
 
