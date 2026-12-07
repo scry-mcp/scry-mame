@@ -4,7 +4,8 @@ What a client of the server notices.
 
 ## Unreleased
 
-- Pins scry-core 0.130.0: a demo with no sound keeps its original recording too.
+- Pins scry-core 0.131.0: a demo with no sound keeps its original recording too, whatever
+  frame rate its screen reports.
 - Pins scry-core 0.129.0: a demo has no README, `--help` says what it needs, and `--update`
   keeps the recording without loss beside its web version.
 - Pins scry-core 0.128.0: a demo's clip can carry the run's own sound and name its rate and
