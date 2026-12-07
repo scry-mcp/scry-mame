@@ -201,9 +201,11 @@ folder: its transcript, the recording and the original video.
 
 <p align="center">
   <a href="demos/lineup/"><img src="demos/lineup/screen.png" alt="LineUp's two wells, both players clearing the last blocks of LEVEL 1" width="200" height="150"></a>
-  <a href="demos/starfire/"><img src="demos/starfire/screen.png" alt="Star Fire flying a mission" width="171" height="150"></a>
-  <a href="demos/gridlee/"><img src="demos/gridlee/screen.png" alt="Gridlee in play" width="160" height="150"></a>
-  <a href="demos/speedf/"><img src="demos/speedf/screen.png" alt="Speed Fight's match, the alien's blue bat turned into the striker's grey one" width="240" height="150"></a>
+  <a href="demos/starfire/"><img src="demos/starfire/screen.png" alt="Star Fire flying a mission" width="200" height="150"></a>
+  <a href="demos/gridlee/"><img src="demos/gridlee/screen.png" alt="Gridlee in play" width="203" height="150"></a>
+</p>
+<p align="center">
+  <a href="demos/speedf/"><img src="demos/speedf/screen.png" alt="Speed Fight's match, the alien's blue bat turned into the striker's grey one" width="200" height="150"></a>
   <a href="demos/tekken/"><img src="demos/tekken/screen.png" alt="Tekken's Kazuya landing the one jab that ends the round, the game's own REPLAY on screen" width="200" height="150"></a>
 </p>
 

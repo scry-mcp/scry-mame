@@ -84,3 +84,16 @@ def test_the_front_door_links_every_demo_and_shows_its_still() -> None:
         assert f'<a href="demos/{name}/"><img src="demos/{name}/screen.png"' in text, \
             f"the grid shows no {name} still"
     assert len(text.encode("utf-8")) < 16 * 1024, "the front door is past its 16 KB limit"
+
+
+def test_every_still_is_declared_at_150_high_and_its_own_shape() -> None:
+    """A still's width and height are the picture's own shape at 150 high, so a row of them
+    shows every one at the same height."""
+    text = README.read_text(encoding="utf-8")
+    shown = re.findall(r'<img src="(demos/[^"]+/screen\.png)"[^>]*? width="(\d+)" height="(\d+)"',
+                       text)
+    assert shown, "the front door shows no still"
+    for path, width, height in shown:
+        header = (ROOT / path).read_bytes()[16:24]
+        real_w, real_h = int.from_bytes(header[:4], "big"), int.from_bytes(header[4:], "big")
+        assert (int(width), int(height)) == (round(150 * real_w / real_h), 150), path
