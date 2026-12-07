@@ -994,7 +994,7 @@ Every call of the run with its reply, in order: 37 calls. `<volatile>` stands fo
   "pens": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47],
   "isolate_color": "#ff00ff",
   "image": {
-    "path": "/var/folders/9p/smf5trpd0js052m0tvsgwzd00000gn/T/mame-mcp-i4ddtr00/gfx/screen-1.png",
+    "path": "/var/folders/9p/smf5trpd0js052m0tvsgwzd00000gn/T/mame-mcp-tfvhqv_v/gfx/screen-1.png",
     "bytes": "<volatile>",
     "sha256": "<volatile>",
     "width": 1280,
@@ -1099,7 +1099,7 @@ Every call of the run with its reply, in order: 37 calls. `<volatile>` stands fo
   "crop": [137, 126, 48, 48],
   "point_in_crop": [24, 24],
   "image": {
-    "path": "/var/folders/9p/smf5trpd0js052m0tvsgwzd00000gn/T/mame-mcp-i4ddtr00/gfx/pixel-1.png",
+    "path": "/var/folders/9p/smf5trpd0js052m0tvsgwzd00000gn/T/mame-mcp-tfvhqv_v/gfx/pixel-1.png",
     "bytes": "<volatile>",
     "sha256": "<volatile>",
     "width": 388,
@@ -2213,7 +2213,7 @@ Every call of the run with its reply, in order: 37 calls. `<volatile>` stands fo
 
 </details>
 
-**34. `audio_record`**: OK film sound: the match's sound, 384000 samples at 48000 Hz, frames 2033 to 2512, the film's own stretch
+**34. `audio_record`**: OK film sound: the sound, 384000 samples at 48000 Hz, frames 2033 to 2512, the film's own stretch
 
 <details><summary>call and reply</summary>
 
@@ -2383,7 +2383,7 @@ Every call of the run with its reply, in order: 37 calls. `<volatile>` stands fo
   "exit_code": 0,
   "cfg_written": true,
   "cfg": {"available": false, "why": "no cfg was given, so MAME runs on its defaults"},
-  "average_speed": {"percent": 122.19, "emulated_s": 0.066665, "wall_s": 0.054559},
+  "average_speed": {"percent": 134.69, "emulated_s": 0.049998, "wall_s": 0.037121},
   "console_pending_before": 0,
   "console_drained": 0,
   "draft": ["start/speedf"],
