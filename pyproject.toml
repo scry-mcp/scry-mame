@@ -14,9 +14,10 @@ dependencies = [
     # What the Scry servers share (the reply contract, the probe, the live bench), pinned by
     # its release tag so a build reads exactly the core it was tested against.
     "scry-core @ git+https://github.com/scry-mcp/scry-core@v0.132.0",
-    # The knowledge base, built once by scry-core and published as one versioned file, pinned
-    # by its release tag like the core.
-    "scry-kb-data @ git+https://github.com/scry-mcp/scry-kb@v1.0.0",
+    # The knowledge base, built once by scry-core and published as one versioned file, installed
+    # from the wheel attached to its release: a clone of its repository would need git-lfs. The
+    # lock pins the wheel's hash, so a release's wheel is never replaced.
+    "scry-kb-data @ https://github.com/scry-mcp/scry-kb/releases/download/v1.0.0/scry_kb_data-1.0.0-py3-none-any.whl",
 ]
 
 [project.optional-dependencies]
