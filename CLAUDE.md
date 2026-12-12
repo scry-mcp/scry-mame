@@ -59,4 +59,4 @@ is coordinated from `.claude/plans/` here when that folder exists. The one pendi
 
 Path-scoped rules live in `.claude/rules/` and load when a file they govern is opened.
 
-- The harness, mandates, reports and source material the knowledge base was written from live in the private repository `scry-mcp/scry-kb`.
+- The harness, mandates, reports and source material the knowledge base was written from live in the public repository `scry-mcp/scry-kb`.
