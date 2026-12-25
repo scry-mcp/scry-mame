@@ -9,6 +9,7 @@ call."""
 from __future__ import annotations
 
 import functools
+import re
 from collections.abc import Mapping, Sequence
 from typing import Any
 
@@ -41,7 +42,12 @@ NUMBER_FIELDS: dict[str, tuple[Field, ...]] = {
 #: A stop may surface in the reply of any tool that runs the machine.
 STOP_FIELDS = (Field("watch_hit.writer_pc", _PC), Field("watch_hit.writes[].pc", _PC),
                Field("regpoint_hit.pc", _PC))
-
+_DIRECTIONS = ("read", "write")
+#: The handler kinds that reach nothing, so the other direction is all an address can mean.
+_REACHES_NOTHING = ("nop", "unmap")
+#: A note cuts a long name, so a handler loses the words that say nothing: the driver's state
+#: class, and `_device` from a class that stays to say whose `read` it is.
+_PADDING = re.compile(r"^\w+_state::|_device(?=::)")
 
 
 def _address(value: object) -> int | None:
@@ -56,6 +62,13 @@ def _address(value: object) -> int | None:
 
 def _hex(value: int) -> str:
     return f"0x{value:04X}"
+
+
+def _row_name(row: Mapping[str, Any], way: str) -> str:
+    """The share, else the region, else the handler `row` names for `way`."""
+    if tag := row.get("share") or row.get("region"):
+        return str(tag).lstrip(":")
+    return _PADDING.sub("", row.get(way, "").partition("/")[2])
 
 
 class MameNamer:
@@ -90,24 +103,42 @@ class MameNamer:
         start, name = placed
         return Named("symbol", name, number, addr - start)
 
-    def _entry(self, cpu: str, addr: int) -> dict[str, Any] | None:
-        """The address-map entry of `cpu`'s program space that holds `addr`: the last one, as
-        MAME's later entries override earlier ones."""
+    def _entry(self, cpu: str, addr: int, way: str) -> dict[str, Any] | None:
+        """The address-map entry of `cpu`'s program space that handles `way` at `addr`: the last
+        one, as MAME's later entries override earlier ones, one direction at a time."""
         found = None
         for row in (STATE.machine_map or {}).get("address_map", []):
-            if row["cpu"] == cpu and row["space"] == "program" and \
+            if row["cpu"] == cpu and row["space"] == "program" and row.get(way) != "none" and \
                     int(row["start"], 16) <= addr <= int(row["end"], 16):
                 found = row
         return found
+
+    def _memory(self, cpu: str, addr: int, number: str, access: str) -> Named | None:
+        """What the map names at `addr`: for `access`, else for both directions, which are two
+        candidates when they reach different things. With the direction unknown, a side that
+        answers without a name leaves no name: the other one alone would be wrong."""
+        found: dict[str, tuple[int, naming.Candidate]] = {}
+        for way in (access,) if access else _DIRECTIONS:
+            row = self._entry(cpu, addr, way)
+            if row is None or row.get(way) in _REACHES_NOTHING:
+                continue
+            if not (name := _row_name(row, way)):
+                return None
+            width = int(row["end"], 16) - int(row["start"], 16)
+            found.setdefault(name, (width, naming.Candidate(
+                name, f"{row['start']}..{row['end']}", access=way)))
+        narrowest = sorted(found.values(), key=lambda each: each[0])
+        return naming.of_candidates("memory", number, [c for _, c in narrowest])
 
     def chip_of_type(self, shortname: str) -> Served | None:
         """The shared chip whose MAME device type is `shortname`."""
         chip = next((c for c in support.SUPPORT.chips if shortname in c.types), None)
         return None if chip is None else self._base.device_entry("chip", chip.name)
 
-    def address(self, addr: int, cpu: str | None, number: str) -> Named | None:
+    def address(self, addr: int, cpu: str | None, number: str,
+                access: str = "") -> Named | None:
         """The cpu's vector, which is sized and sourced, else the nearest symbol (a table holds no
-        sizes), else the memory the map names."""
+        sizes), else the memory the map names for `access` (`read`, `write`, or unknown)."""
         if cpu is None:
             return None
         scope = self.scope(cpu)
@@ -116,11 +147,7 @@ class MameNamer:
             return Named("vector", vector.name, number, delta, vector.id)
         if (named := self._symbol(addr, cpu, number)) is not None:
             return named
-        row = self._entry(cpu, addr)
-        if row is None:
-            return None
-        tag = row.get("share") or row.get("region")
-        return Named("memory", tag.lstrip(":"), number) if tag else None
+        return self._memory(cpu, addr, number, access)
 
     def arguments(self, tool: str, given: Mapping[str, Any]) -> Mapping[str, Named]:
         out: dict[str, Named] = {}

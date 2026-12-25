@@ -4,6 +4,12 @@ What a client of the server notices.
 
 ## Unreleased
 
+- An address the map names one way to read and another to write is named for both, where it used
+  to get one name or none: `names` lists the two as `candidates` with their `access`, the summary says
+  `ambiguous`, and a disassembled 68000 or 6809 line names only the side the instruction reads or
+  writes, both when it does not tell.
+- An address the map gives only a handler is now named by that handler.
+- Pins scry-core 0.133.0 and scry-kb-data 1.1.0.
 - Installing the server no longer needs git-lfs: the knowledge base comes from a wheel on its
   release, not from a clone of its repository.
 - Pins scry-core 0.132.0: a demo with no sound keeps its original recording too, whatever

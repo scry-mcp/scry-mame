@@ -1,0 +1,74 @@
+{
+ "_captured": "the program rows of `machine_map(dest=...)` on a running `robby` set, over MCP; recapture, never edit by hand",
+ "address_map": [
+  {
+   "cpu": ":maincpu",
+   "space": "program",
+   "index": 1,
+   "start": "0x00000000",
+   "end": "0x00003fff",
+   "region": ":maincpu",
+   "region_offset": "0x00000000",
+   "read": "rom",
+   "write": "none"
+  },
+  {
+   "cpu": ":maincpu",
+   "space": "program",
+   "index": 2,
+   "start": "0x00000000",
+   "end": "0x00003fff",
+   "read": "none",
+   "write": "delegate/astrocde_state::astrocade_funcgen_w"
+  },
+  {
+   "cpu": ":maincpu",
+   "space": "program",
+   "index": 3,
+   "start": "0x00004000",
+   "end": "0x00007fff",
+   "share": ":videoram",
+   "read": "ram",
+   "write": "ram"
+  },
+  {
+   "cpu": ":maincpu",
+   "space": "program",
+   "index": 4,
+   "start": "0x00008000",
+   "end": "0x0000dfff",
+   "region": ":maincpu",
+   "region_offset": "0x00008000",
+   "read": "rom",
+   "write": "none"
+  },
+  {
+   "cpu": ":maincpu",
+   "space": "program",
+   "index": 5,
+   "start": "0x0000e000",
+   "end": "0x0000e7ff",
+   "share": ":nvram",
+   "read": "ram",
+   "write": "ram"
+  },
+  {
+   "cpu": ":maincpu",
+   "space": "program",
+   "index": 6,
+   "start": "0x0000e000",
+   "end": "0x0000e1ff",
+   "read": "delegate/astrocde_state::protected_ram_r",
+   "write": "delegate/astrocde_state::protected_ram_w"
+  },
+  {
+   "cpu": ":maincpu",
+   "space": "program",
+   "index": 7,
+   "start": "0x0000e800",
+   "end": "0x0000ffff",
+   "read": "ram",
+   "write": "ram"
+  }
+ ]
+}

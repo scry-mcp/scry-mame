@@ -23,6 +23,9 @@ from scry_mame.state import STATE
 ROOT = Path(__file__).resolve().parent.parent
 #: Dictionaries of rows of a few vectors of each cpu, each with the slot it sits at.
 VECTORS = Path(__file__).resolve().parent / "fixtures" / "knowledge_rows"
+#: A real `machine_map` of the `robby` set: see `provenance.txt` beside it.
+ROBBY = json.loads((Path(__file__).resolve().parent / "fixtures" / "machine" /
+                    "robby-map.json").read_text(encoding="utf-8"))["address_map"]
 CHIP_HANDLER = "delegate/mc6845_device::address_w"
 SINGLE = """MAME_MCP_MACHINE_BEGIN
 CPU :maincpu type=m68000 name=Motorola MC68000 spaces=program
@@ -404,7 +407,7 @@ def test_a_call_or_a_jump_target_is_not_named_as_memory(
     assert line_notes.note("jsr     $25dc.w", ":maincpu") is None
     assert line_notes.note("jmp     $1f2a.l", ":maincpu") is None
     assert line_notes._stated("m6809", "jsr     $1914") == []
-    assert line_notes._stated("m68000", "move.w  $200000.l, D0") == [0x200000]
+    assert line_notes._stated("m68000", "move.w  $200000.l, D0") == [(0x200000, "read")]
 
 
 @pytest.mark.usefixtures("every_entry")
@@ -691,3 +694,148 @@ def test_a_stops_instruction_and_the_disassemble_tool_carry_the_note(
     monkeypatch.setattr(read, "dasm_lines", lambda *_, **__: [trap])
     said = s.disassemble(ref="0x560", length=4)
     assert said["line_notes"] == [{"line": 0, "note": "TRAP #0 (0x20)"}]
+
+
+def overlapped(monkeypatch: pytest.MonkeyPatch, cpu_type: str = "z80",
+               rows: list[dict[str, Any]] | None = None) -> None:
+    """`robby`'s captured program map on a `:maincpu` of `cpu_type`, with no symbols."""
+    monkeypatch.setattr(STATE, "ses", Untouchable())
+    monkeypatch.setattr(STATE, "machine_map", {"cpus": [{"tag": ":maincpu", "type": cpu_type}],
+                                               "address_map": rows or ROBBY})
+
+
+def named_at(addr: int, access: str = "") -> core_naming.Named | None:
+    return naming.MAMENAMER.address(addr, ":maincpu", f"0x{addr:04X}", access)
+
+
+def pairs(named: core_naming.Named | None) -> list[tuple[str, str]]:
+    assert named is not None
+    return [(c.access, c.name) for c in named.candidates]
+
+
+def test_an_address_read_and_written_by_different_rows_names_both(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    overlapped(monkeypatch)
+    low = named_at(0x100)
+    assert low is not None and low.name == "maincpu"
+    assert pairs(low) == [("read", "maincpu"), ("write", "astrocade_funcgen_w")]
+    assert {c.covers for c in low.candidates} == {"0x00000000..0x00003fff"}
+    assert pairs(named_at(0xE000)) == [("read", "protected_ram_r"),
+                                       ("write", "protected_ram_w")]
+    item = core_naming.item("addr", low)
+    assert item["candidates_total"] == 2
+    assert [c["access"] for c in item["candidates"]] == ["read", "write"]
+
+
+def test_a_known_direction_names_that_side_alone(monkeypatch: pytest.MonkeyPatch) -> None:
+    overlapped(monkeypatch)
+    for access, name in (("read", "maincpu"), ("write", "astrocade_funcgen_w")):
+        named = named_at(0x100, access)
+        assert named is not None and (named.name, named.candidates) == (name, ())
+
+
+@pytest.mark.parametrize(("addr", "name"), [
+    (0x4000, "videoram"),
+    # Written by no row: the read side is all there is to name.
+    (0x8000, "maincpu"),
+    # One row for both directions, over the share the narrower one hides.
+    (0xE200, "nvram"),
+])
+def test_an_address_of_one_meaning_is_not_ambiguous(
+        monkeypatch: pytest.MonkeyPatch, addr: int, name: str) -> None:
+    overlapped(monkeypatch)
+    assert named_at(addr) == core_naming.Named("memory", name, f"0x{addr:04X}")
+
+
+def test_a_direction_no_row_handles_or_names_gives_no_name(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    overlapped(monkeypatch)
+    assert named_at(0x8000, "write") is None
+    assert named_at(0xE800) is None, "RAM with no share, region or handler name"
+    nop = {"cpu": ":maincpu", "space": "program", "start": "0x00000000", "end": "0x00000FFF",
+           "read": "none", "write": "nop"}
+    overlapped(monkeypatch, rows=[*ROBBY, nop])
+    assert named_at(0x100, "write") is None, "the later nop takes the write"
+    assert named_at(0x100) == core_naming.Named("memory", "maincpu", "0x0100")
+
+
+def test_the_narrower_row_is_the_first_candidate(monkeypatch: pytest.MonkeyPatch) -> None:
+    narrow = {"cpu": ":maincpu", "space": "program", "start": "0x00000100",
+              "end": "0x00000101", "read": "none", "write": "delegate/x_state::y_w"}
+    overlapped(monkeypatch, rows=[*ROBBY, narrow])
+    assert pairs(named_at(0x100)) == [("write", "y_w"), ("read", "maincpu")]
+
+
+# Lines as MAME's disassembler prints them, taken from opcodes written into a running set.
+@pytest.mark.parametrize(("text", "expected"), [
+    ("move.w  $1234.l, D0", "read"), ("move.b  D0, $1234.l", "write"),
+    ("movea.l $1234.l, A0", "read"), ("move.w  #$1, $1234.l", "write"),
+    ("movem.l D0-D1, $1234.l", "write"), ("movem.l $1234.l, D0-D1", "read"),
+    ("move    $1234.l, SR", "read"), ("move    SR, $1234.l", ""),
+    ("tst.w   $1234.l", "read"), ("cmpi.w  #$1, $1234.l", "read"),
+    ("btst    D0, $1234.l", "read"), ("add.w   $1234.l, D0", "read"),
+    ("add.w   D0, $1234.l", ""), ("addq.w  #1, $1234.l", ""),
+    ("clr.w   $1234.l", ""), ("seq     $1234.l", ""), ("eor.w   D0, $1234.l", ""),
+    ("bset    #$1, $1234.l", ""), ("lea     $1234.l, A0", ""), ("pea     $1234.l", ""),
+])
+def test_each_68000_operand_has_the_direction_of_its_place(text: str, expected: str) -> None:
+    assert line_notes._stated("m68000", text) == [(0x1234, expected)]
+
+
+@pytest.mark.parametrize(("text", "expected"), [
+    ("LDA    $1234", "read"), ("CMPX   $1234", "read"), ("TST    $1234", "read"),
+    ("STA    $1234", "write"), ("STS    $1234", "write"), ("INC    $1234", ""),
+    ("CLR    $1234", ""), ("LDA    [$1234]", "read"), ("STA    [$1234]", "read"),
+    ("LEAX   [$1234]", "read"),
+])
+def test_each_6809_mnemonic_has_its_direction(text: str, expected: str) -> None:
+    assert line_notes._stated("m6809", text) == [(0x1234, expected)]
+
+
+def test_a_store_to_an_overlapped_address_names_the_write_side_only(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    overlapped(monkeypatch, "m6809")
+    for text, expected in (
+            ("STA    $0100", "astrocade_funcgen_w (0x100)"),
+            ("LDA    $0100", "maincpu (0x100)"),
+            ("INC    $0100", "ambiguous: maincpu (0x00000000..0x00003fff) | "
+                             "astrocade_funcgen_w (0x00000000..0x00003fff)")):
+        assert line_notes.note(text, ":maincpu") == notes.Note(expected, False), text
+
+
+def test_each_operand_of_a_68000_line_is_named_by_its_own_direction(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    overlapped(monkeypatch, "m68000")
+    assert line_notes.note("move.w  $100.l, $102.l", ":maincpu") == notes.Note(
+        "maincpu (0x100); astrocade_funcgen_w (0x102)", False)
+
+
+def test_a_handler_keeps_the_class_of_a_device_and_drops_the_drivers(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    device = {"cpu": ":maincpu", "space": "program", "start": "0x00006000",
+              "end": "0x00006007", "read": "delegate/pit8254_device::read",
+              "write": "delegate/x_state::y_w"}
+    overlapped(monkeypatch, rows=[device])
+    assert pairs(named_at(0x6000)) == [("read", "pit8254::read"), ("write", "y_w")]
+
+
+@pytest.mark.parametrize("unnamed", ["port", "bank", "ram"])
+def test_a_side_that_answers_without_a_name_leaves_the_other_no_sole_meaning(
+        monkeypatch: pytest.MonkeyPatch, unnamed: str) -> None:
+    row = {"cpu": ":maincpu", "space": "program", "start": "0x00008000", "end": "0x00008000",
+           "read": unnamed, "write": "delegate/x_state::coin_w"}
+    overlapped(monkeypatch, rows=[row])
+    assert named_at(0x8000) is None
+    assert named_at(0x8000, "read") is None
+    assert named_at(0x8000, "write") == core_naming.Named("memory", "coin_w", "0x8000")
+
+
+def test_two_handlers_of_a_long_named_device_stay_apart_in_a_note(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    latch = {"cpu": ":maincpu", "space": "program", "start": "0x00000100", "end": "0x00000100",
+             "read": "delegate/generic_latch_8_device::read",
+             "write": "delegate/generic_latch_8_device::write"}
+    overlapped(monkeypatch, "m6809", rows=[latch])
+    assert line_notes.note("INC    $0100", ":maincpu") == notes.Note(
+        "ambiguous: generic_latch_8::read (0x00000100..0x00000100) | "
+        "generic_latch_8::write (0x00000100..0x00000100)", False)

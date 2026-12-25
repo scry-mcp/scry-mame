@@ -18,6 +18,10 @@ m68k-dual.txt   the m68k-dual board: TWO MC68000 with
                that tells one cpu's mask from another's derives a variant by REPLACING the
                sub cpu's program mask, and says so.
 
+robby-map.json  the `program` rows of `machine_map(dest=...)` over MCP on the free `robby` set, a Z80
+               board: the addresses where a later row hides the ROM or RAM under it for one
+               direction only, which is what the namer is judged on.
+
 A change in MAME's Lua output is RE-CAPTURED here, never patched in the fixture: a fixture
 edited by hand stops being evidence about the thing it is supposed to describe.
 

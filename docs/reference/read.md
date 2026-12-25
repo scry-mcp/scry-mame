@@ -805,7 +805,7 @@ Oldest first: the call at `B57C` into the coin routine, then the routine's own i
 - `lines`: One instruction a line, `<address>: <instruction>`, oldest first. Fewer than asked means the cpu has run no more.
 - `asked`: The `limit` the call asked for.
 - `cpu`: The cpu the instructions belong to.
-- `line_notes`: Per line whose operand the base or the machine names: `line`, its index into `lines`, and `note`, what the number is called.
+- `line_notes`: Per named line: `line`, its index into `lines`, and `note`. `ambiguous:` means reads and writes there reach different things and the instruction does not say which.
 
 <details><summary>All 4 reply fields</summary>
 

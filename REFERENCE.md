@@ -194,7 +194,8 @@ The tools: [Symbols](docs/reference/symbols.md), [Breakpoints](docs/reference/br
 
 A reply names a number where the server knows one: `NMI (0x66)`, with the name in the reply's `names` field.
 
-- **Where a name comes from.** A symbol you typed as a `ref` keeps its name. An address is named by the nearest symbol, else the memory region or share the map names.
+- **Where a name comes from.** A symbol you typed as a `ref` keeps its name. An address is named by the nearest symbol, else by what the map puts there: the share, else the region, else the handler that answers it.
+- **Where the map names an address one way to read and another to write, it has two names.** A reply's `names` item gives the first as `name` and both as `candidates`, each with its `access` and the range it `covers`, and the summary says `ambiguous`. A line's note says `ambiguous: <name> (<range>) | <name> (<range>)`, or names one side alone where the instruction tells whether it reads or writes. A port, a bank or unshared memory has no name, and then the other side's name is given only for the direction it belongs to.
 - **What the base holds.** The devices, registers and commands of chips. A number it has no entry for stays a number.
 - **An entry says what the documentation says.** Its `rows` give the chip's or the cpu's own document first, with MAME's verdict where it gave one: as documented, differs, absent or unfollowed. MAME's notes follow, each naming the row it differs from.
 - **Each row says where it was read.** Its `cites` give the document's title or MAME's file, and the lines. An entry no public document answers says so in `source`, and its rows are MAME's.
