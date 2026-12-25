@@ -839,3 +839,12 @@ def test_two_handlers_of_a_long_named_device_stay_apart_in_a_note(
     assert line_notes.note("INC    $0100", ":maincpu") == notes.Note(
         "ambiguous: generic_latch_8::read (0x00000100..0x00000100) | "
         "generic_latch_8::write (0x00000100..0x00000100)", False)
+
+
+@pytest.mark.parametrize(("text", "addr"), [
+    # A short address is sign-extended onto the 24 bits of the 68000's bus.
+    ("move.w  $8000.w, D0", 0xFF8000), ("move.w  $7ffe.w, D0", 0x7FFE),
+    ("move.w  $8000.l, D0", 0x8000),
+])
+def test_a_68000_short_address_is_the_one_the_bus_sees(text: str, addr: int) -> None:
+    assert line_notes._stated("m68000", text) == [(addr, "read")]

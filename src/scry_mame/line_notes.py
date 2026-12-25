@@ -14,7 +14,7 @@ from scry_mame import cpus, naming, read
 from scry_mame.state import STATE
 
 #: 68000 absolute operands (`$202e84.l`, `$7e0000.w`) and TRAP's number (`trap    #$0`).
-_ABSOLUTE_68K = re.compile(r"(?<![#\w])\$([0-9A-Fa-f]+)\.[wl]\b")
+_ABSOLUTE_68K = re.compile(r"(?<![#\w])\$([0-9A-Fa-f]+)\.([wl])\b")
 _TRAP_68K = re.compile(r"^trap\s+#\$([0-9A-Fa-f]+)$", re.IGNORECASE)
 _VECTORS_68K = {"chk": 6, "trapv": 7}
 #: 6809 `$042C`, but not `<$B2` (direct page), `#$01` (immediate) or `$FFF8,X` (an offset).
@@ -53,6 +53,13 @@ def _vector(number: int, slot: int) -> list[notes.Operand]:
     return [notes.Operand("interrupt", number), notes.Operand("address", slot)]
 
 
+def _absolute_68k(digits: str, size: str) -> int:
+    """The address the 68000 puts on its 24-bit bus for an absolute operand: MAME prints a
+    short one as the word it holds, which the cpu sign-extends."""
+    addr = int(digits, 16)
+    return addr | 0xFF0000 if size == "w" and addr & 0x8000 else addr
+
+
 def _stated_68k(mnemonic: str, rest: str) -> list[tuple[int, notes.Access]]:
     """The absolute operands of `rest`, each with what its place says is done to it."""
     parts = rest.split(",")
@@ -60,7 +67,8 @@ def _stated_68k(mnemonic: str, rest: str) -> list[tuple[int, notes.Access]]:
     # MOVE from SR reads its destination before writing it.
     if mnemonic == "move" and parts[0].strip().lower() == "sr":
         destination = ""
-    return [(int(m.group(1), 16), source if i == 0 and len(parts) > 1 else destination)
+    return [(_absolute_68k(*m.groups()),
+             source if i == 0 and len(parts) > 1 else destination)
             for i, part in enumerate(parts) for m in _ABSOLUTE_68K.finditer(part)]
 
 

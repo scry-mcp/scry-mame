@@ -10,6 +10,8 @@ What a client of the server notices.
   writes, both when it does not tell.
 - An address the map gives only a handler is now named by that handler.
 - Pins scry-core 0.133.0 and scry-kb-data 1.1.0.
+- A 68000 line's short address above `$7FFF` is named where the cpu reaches it, at the top of the
+  address space, not at the low address of the same digits.
 - Installing the server no longer needs git-lfs: the knowledge base comes from a wheel on its
   release, not from a clone of its repository.
 - Pins scry-core 0.132.0: a demo with no sound keeps its original recording too, whatever
