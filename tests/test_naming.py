@@ -720,8 +720,6 @@ def test_an_address_read_and_written_by_different_rows_names_both(
     assert low is not None and low.name == "maincpu"
     assert pairs(low) == [("read", "maincpu"), ("write", "astrocade_funcgen_w")]
     assert {c.covers for c in low.candidates} == {"0x00000000..0x00003fff"}
-    assert pairs(named_at(0xE000)) == [("read", "protected_ram_r"),
-                                       ("write", "protected_ram_w")]
     item = core_naming.item("addr", low)
     assert item["candidates_total"] == 2
     assert [c["access"] for c in item["candidates"]] == ["read", "write"]
@@ -834,11 +832,50 @@ def test_two_handlers_of_a_long_named_device_stay_apart_in_a_note(
         monkeypatch: pytest.MonkeyPatch) -> None:
     latch = {"cpu": ":maincpu", "space": "program", "start": "0x00000100", "end": "0x00000100",
              "read": "delegate/generic_latch_8_device::read",
-             "write": "delegate/generic_latch_8_device::write"}
+             "write": "delegate/generic_latch_8_device::clear_w"}
     overlapped(monkeypatch, "m6809", rows=[latch])
     assert line_notes.note("INC    $0100", ":maincpu") == notes.Note(
         "ambiguous: generic_latch_8::read (0x00000100..0x00000100) | "
-        "generic_latch_8::write (0x00000100..0x00000100)", False)
+        "generic_latch_8::clear_w (0x00000100..0x00000100)", False)
+
+
+@pytest.mark.parametrize(("read_", "write", "name"), [
+    ("pia6821_device::read", "pia6821_device::write", "pia6821"),
+    ("x_state::mem_r", "x_state::mem_w", "mem"),
+    ("m37702m2_device::port_r<1>", "m37702m2_device::port_w<1>", "m37702m2::port<1>"),
+])
+def test_a_reader_and_a_writer_of_one_thing_are_one_name(
+        monkeypatch: pytest.MonkeyPatch, read_: str, write: str, name: str) -> None:
+    row = {"cpu": ":maincpu", "space": "program", "start": "0x00006000", "end": "0x00006007",
+           "read": f"delegate/{read_}", "write": f"delegate/{write}"}
+    overlapped(monkeypatch, rows=[row])
+    assert named_at(0x6000) == core_naming.Named("memory", name, "0x6000")
+    side = named_at(0x6000, "write")
+    assert side is not None and side.name.endswith(("::write", "_w", "_w<1>")), side
+
+
+@pytest.mark.parametrize(("read_", "write"), [
+    ("x_device::port_r<0>", "x_device::port_w<1>"), ("x_device::status_r", "x_device::data_w"),
+    # Without the driver's class nothing is left to name them both by.
+    ("x_state::read", "x_state::write"),
+])
+def test_two_handlers_of_different_things_stay_two_candidates(
+        monkeypatch: pytest.MonkeyPatch, read_: str, write: str) -> None:
+    row = {"cpu": ":maincpu", "space": "program", "start": "0x00006000", "end": "0x00006007",
+           "read": f"delegate/{read_}", "write": f"delegate/{write}"}
+    overlapped(monkeypatch, rows=[row])
+    assert len(pairs(named_at(0x6000))) == 2
+
+
+def test_a_handler_mame_names_by_its_source_text_has_no_name(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    row = {"cpu": ":maincpu", "space": "program", "start": "0x00006000", "end": "0x00006003",
+           "read": "delegate/[this]() { return m_gpio_out; }",
+           "write": "delegate/spg2xx_io_device::gpio_out_w"}
+    overlapped(monkeypatch, rows=[row])
+    assert named_at(0x6000) is None and named_at(0x6000, "read") is None
+    assert named_at(0x6000, "write") is not None
+    assert [e["name"] for e in naming.Live._memory("")] == ["spg2xx_io_device::gpio_out_w"]
 
 
 @pytest.mark.parametrize(("text", "addr"), [

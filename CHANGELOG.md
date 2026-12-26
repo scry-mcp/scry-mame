@@ -7,8 +7,10 @@ What a client of the server notices.
 - An address the map names one way to read and another to write is named for both, where it used
   to get one name or none: `names` lists the two as `candidates` with their `access`, the summary says
   `ambiguous`, and a disassembled 68000 or 6809 line names only the side the instruction reads or
-  writes, both when it does not tell.
-- An address the map gives only a handler is now named by that handler.
+  writes, both when it does not tell. A reader and a writer of one thing are one name and not
+  ambiguous: `pia6821`, not `pia6821::read` and `pia6821::write`.
+- An address the map gives only a handler is now named by that handler, unless MAME knows it only
+  by its source text.
 - Pins scry-core 0.133.0 and scry-kb-data 1.1.0.
 - A 68000 line's short address above `$7FFF` is named where the cpu reaches it, at the top of the
   address space, not at the low address of the same digits.

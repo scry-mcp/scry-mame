@@ -48,6 +48,8 @@ _REACHES_NOTHING = ("nop", "unmap")
 #: A note cuts a long name, so a handler loses the words that say nothing: the driver's state
 #: class, and `_device` from a class that stays to say whose `read` it is.
 _PADDING = re.compile(r"^\w+_state::|_device(?=::)")
+#: The end of a handler's name that says only which way it goes, before any template argument.
+_WAY = re.compile(r"(?:^|::|_)(?:read|write|r|w)(?=$|<)")
 
 
 def _address(value: object) -> int | None:
@@ -64,11 +66,17 @@ def _hex(value: int) -> str:
     return f"0x{value:04X}"
 
 
+def _handler(row: Mapping[str, Any], way: str) -> str:
+    """The handler MAME names for `way`; one it knows only by its source text has no name."""
+    name = str(row.get(way, "")).partition("/")[2]
+    return "" if name.startswith("[") else name
+
+
 def _row_name(row: Mapping[str, Any], way: str) -> str:
     """The share, else the region, else the handler `row` names for `way`."""
     if tag := row.get("share") or row.get("region"):
         return str(tag).lstrip(":")
-    return _PADDING.sub("", row.get(way, "").partition("/")[2])
+    return _PADDING.sub("", _handler(row, way))
 
 
 class MameNamer:
@@ -115,8 +123,9 @@ class MameNamer:
 
     def _memory(self, cpu: str, addr: int, number: str, access: str) -> Named | None:
         """What the map names at `addr`: for `access`, else for both directions, which are two
-        candidates when they reach different things. With the direction unknown, a side that
-        answers without a name leaves no name: the other one alone would be wrong."""
+        candidates when they reach different things and one name when only the way differs. With
+        the direction unknown, a side that answers without a name leaves no name: the other one
+        alone would be wrong."""
         found: dict[str, tuple[int, naming.Candidate]] = {}
         for way in (access,) if access else _DIRECTIONS:
             row = self._entry(cpu, addr, way)
@@ -127,6 +136,9 @@ class MameNamer:
             width = int(row["end"], 16) - int(row["start"], 16)
             found.setdefault(name, (width, naming.Candidate(
                 name, f"{row['start']}..{row['end']}", access=way)))
+        both = {_WAY.sub("", name) for name in found}
+        if len(found) > len(both) and (shared := both.pop()):
+            return Named("memory", shared, number)
         narrowest = sorted(found.values(), key=lambda each: each[0])
         return naming.of_candidates("memory", number, [c for _, c in narrowest])
 
@@ -242,7 +254,7 @@ class Live:
             if asked is not None and asked.lo is not None and not (
                     asked.lo <= hi and lo <= (asked.hi if asked.hi is not None else asked.lo)):
                 continue
-            handlers = (row.get(way, "").partition("/")[2] for way in ("read", "write"))
+            handlers = (_handler(row, way) for way in _DIRECTIONS)
             name = row.get("share") or row.get("region") or next((h for h in handlers if h), "")
             if name:
                 out.append({"kind": "memory", "key": f"{row['start']}..{row['end']}",
