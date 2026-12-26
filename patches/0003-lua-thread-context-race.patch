@@ -2,7 +2,7 @@ lua-thread-context-race: thread_context::start and its worker no longer race on 
 version: 3
 base: a7230f9f3b6b29b491fb2d4a8e44f1452c5ecc3a
 
-This is the canonical copy of a change proposed upstream to MAME. A MAME repository
+This is the canonical copy of a change to MAME. A MAME repository
 vendors it as patches/0003-lua-thread-context-race.patch and applies it after its own patches.
 
 What it fixes: `thread_context::start` (src/frontend/mame/luaengine.cpp) hands the loaded chunk
