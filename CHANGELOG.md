@@ -4,6 +4,9 @@ What a client of the server notices.
 
 ## Unreleased
 
+- Pins scry-core 0.134.0: `knowledge_find` answers where it used to say the base held nothing.
+  `scope` alone lists all a chip has, a word too many still answers the entries that hold most
+  words, and `note` names the call for the rest.
 - An address the map names one way to read and another to write is named for both, where it used
   to get one name or none: `names` lists the two as `candidates` with their `access`, the summary says
   `ambiguous`, and a disassembled 68000 or 6809 line names only the side the instruction reads or

@@ -274,9 +274,10 @@ then the emulators' notes (`vs`); `id=<id>#<n>`: a row, with URLs. More: a list.
 except for a tag, inputs or memory.
 
 `id`: an entry's id. `kind`: `vector`, `call`, `error`, `port`, `irq`, `memory`, `input`,
-`device`, `register` or `command`; empty searches all. `key`: the number as a reply prints it,
-or a range. `text`: words in names, aliases, rows; `*` ends a prefix. `device`: all of
-that device. `scope`: the system, cpu or device; empty, the live session's. `limit` 1..50.
+`device`, `register` or `command`; empty, all. `key`: the number as printed, or a range.
+`text`: words in names, aliases, rows (all, else most); `*` ends a prefix. `device`: all of
+it. `scope`: the system, cpu or device, alone for all it has; empty, the live session's.
+`limit` 1..50.
 
 Examples: `key=0x3C8`; `kind=vector key=0xFFF8 scope=<scope>`; `kind=call key=0x21/0x4C`,
 a variant `kind=call key=0x10/0x12/BL=0x36`;
@@ -289,7 +290,7 @@ lacks (`unknown_ref`); a kind it holds none of (`no_channel`); a tag or live kin
 session (`no_session`).
 
 Reply: `query`, `scope`, `entries_total`, `entries`, `truncated`, `examined`, `served`,
-`held_back`; nothing matched: no entry, `nearest` and a `note`: it stays a number.
+`held_back`; nothing matched: no entry, `nearest` and a `note`.
 `unconfirmed` lists ids held back. `kinds` on `no_channel`.
 
 Scopes: acia6850, aica, am9517a, ay8910, c140, c219, c352, c6280, chip, es5505, es5506, hd44780, i8251, i8255, ins8250, k007232, k054539, m68000, m6809, mc146818, mc6845, mc68681, msm5205, nes_apu, okim6295, pia6821, pic8259, pit8253, pokey, ppu2c0x, qsound, rf5c68, saa1099, scsp, sega315_5124, sega315_5313, sn76496, tms9928a, upd1990a, upd7759, v30, v9938, x1010, ym2151, ym2203, ym2608, ym2610, ym2612, ym3526, ym3812, ymf262, ymf278b, z80, z80scc, z80sio.
