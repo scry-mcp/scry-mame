@@ -4,6 +4,9 @@ What a client of the server notices.
 
 ## Unreleased
 
+- Pins scry-core 0.135.0: `image_compare` `method=series` takes `limit`, and a method refused an
+  argument suggests the closest one.
+- An argument a tool does not take is refused naming the ones it takes, and the closest one.
 - `input` refused on an unknown port or field names the ones the machine has.
 - Pins scry-core 0.134.0: `knowledge_find` answers where it used to say the base held nothing.
   `scope` alone lists all a chip has, a word too many still answers the entries that hold most

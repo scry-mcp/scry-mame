@@ -32,7 +32,8 @@ from scry_mame.state import STATE
 def refusal(name: str, arguments: dict[str, Any], cause: ValidationError) -> dict[str, Any]:
     """The refusal's reply, built under the lock because it writes (`State.end_call`)."""
     def build() -> dict[str, Any]:
-        reply = menvelope.invalid("bad_argument", strict.schema_refusal(cause))
+        reply = menvelope.invalid("bad_argument", strict.schema_refusal(
+            cause, strict.takes(mcp, name)))
         STATE.end_call()
         return reply
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from pathlib import Path
 
 import pytest
@@ -147,3 +148,10 @@ def test_an_input_that_never_ran_is_pending(
     _channel(monkeypatch, tmp_path)
     monkeypatch.setattr(lua, "EVAL_WAIT_S", 0.05)
     assert s.input(port=":P1", field="Coin 1", frames=4)["pending"] is True
+
+
+def test_an_argument_the_tool_does_not_take_is_answered_with_the_ones_it_takes() -> None:
+    reply = asyncio.run(s.mcp.call_tool("input", {"port": ":P1", "field": "x", "frame": 2}))
+    assert reply.structured_content["message"].endswith(
+        ". `input` takes `port`, `field`, `value`, `frames`, `seconds`; for `frame`, did you "
+        "mean `frames`?"), reply.structured_content
