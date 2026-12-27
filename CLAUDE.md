@@ -52,8 +52,8 @@ rules.
 
 The board is the scry-mcp organization's "SCRY MCP" project, shared by scry-core, scry-mame and
 scry-dosbox-x; read it through `opt-board` or the `board` MCP. Work that spans several sessions
-is coordinated from `.claude/plans/` here when that folder exists. The one pending list is
-`PENDIENTE.md` in scry-core's `.claude/plans/`.
+is coordinated from `.claude/plans/` here when that folder exists. The board is the one list of
+what is pending.
 
 ## Rules
 
