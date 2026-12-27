@@ -52,14 +52,11 @@ workflow installs both.
 ### Running part of the tests
 
 Every `pytest` run checks the coverage floor, which belongs to the whole repository, so a
-partial run fails on it. Two traps follow from how `addopts` is written:
+partial run fails on it. Narrow a run with the test files or `-k <module name>`, and
+`--no-cov`. Read it as a run that checked no floor.
 
-- `addopts` ends in a bare `--cov`, which takes the next argument as its source. So
-  `uv run pytest tests/test_x.py` runs every test while looking like a one-file run.
-- Narrow a run with `-o addopts=""` and the test files, or with `-k <module name> --no-cov`.
-  Read it as a run that checked no floor.
-- `-o addopts=` also drops the `not live` and `not window` deselections. Name test files with
-  it, never a directory: `tests` would start a real emulator.
+`-o addopts=` drops the `not live` and `not window` deselections. Name test files with it, never
+a directory: `tests` would start a real emulator.
 
 ### The Lua the server sends
 
