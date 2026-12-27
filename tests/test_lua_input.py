@@ -13,8 +13,9 @@ from lua_support import (  # noqa: E402
 )
 from session_doubles import refused  # noqa: E402
 
-from scry_mame import lua  # noqa: E402
+from scry_mame import lua, machine  # noqa: E402
 from scry_mame import server as s  # noqa: E402
+from scry_mame.state import STATE  # noqa: E402
 
 
 def test_inputs_value_comes_back_as_the_32_bit_value_the_port_took(
@@ -60,9 +61,29 @@ def test_input_refuses_in_the_consoles_words_when_the_field_does_not_exist(
 ) -> None:
     ses = _channel(monkeypatch, tmp_path)
     ses.answers[1] = _captured(4)
+    monkeypatch.setitem(STATE.machine_map, machine.INPUTS, [{"port": ":P1", "field": "Coin 1"}])
     out = refused("has no field No Such Field",
                   s.input(port=":P1", field="No Such Field", frames=2))
     assert out["code"] == "unknown_ref", "a field the machine lacks is a name resolving to nothing"
+    assert out["message"].endswith(". The fields of :P1 are Coin 1"), out
+
+
+@pytest.mark.parametrize(("error", "said"), [
+    ("mcp:3: no port :P9", ". The ports with fields are :P1, :SYSTEM"),
+    ("mcp:5: port :P1 has no field Nope", ". The fields of :P1 are Coin 1, Start"),
+    ("mcp:3: boom", ""),
+])
+def test_an_input_refused_names_what_the_machine_has(
+    error: str, said: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """From the names `start` read, so nothing steps to answer."""
+    rows = [{"port": p, "field": f} for p, f in
+            ((":SYSTEM", "Test"), (":P1", "Start"), (":P1", "Coin 1"))]
+    monkeypatch.setitem(STATE.machine_map, machine.INPUTS, rows)
+    port = ":P9" if "no port" in error else ":P1"
+    assert lua.input_names(port, error) == said
+    monkeypatch.setitem(STATE.machine_map, machine.INPUTS, [])
+    assert lua.input_names(port, error) == "", "no names read, nothing claimed"
 
 
 def test_input_cut_short_says_the_field_is_still_held_and_a_later_call_ignores_its_mark(

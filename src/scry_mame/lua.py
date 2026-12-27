@@ -26,7 +26,7 @@ from scry_core import reply_contract as contract
 from scry_core import vocabulary as vocab
 from scry_core.reply_contract import unavailable
 
-from scry_mame import advance, files, inputs, lua_source, running, transport
+from scry_mame import advance, files, inputs, lua_source, machine, running, transport
 from scry_mame import envelope as menvelope
 from scry_mame import gdb_session as gs
 from scry_mame import state as st
@@ -353,12 +353,12 @@ def unsettled(ran: dict[str, Any], subject: str, effect: str, after: str, ahead:
 
 
 def refuse_if_raised(answer: transport.Answer, what: str, resent: int,
-                     code: contract.Code = "bad_argument",
+                     code: contract.Code = "bad_argument", then: str = "",
                      **fields: Any) -> None:
     """Refuse a script that raised, under `code`: `bad_argument` when the script is the caller's
     own (`lua`), another when it is this server's."""
     if not answer.ok:
-        raise st.Invalid(code, f"{what}: the script raised: {answer.error}",
+        raise st.Invalid(code, f"{what}: the script raised: {answer.error}{then}",
                          **transport.console_did(answer, resent), **fields)
 
 
@@ -366,6 +366,20 @@ def input_refusal_code(error: str) -> contract.Code:
     """`lua/input.lua` raises on its own only for a port or field the machine lacks."""
     return "unknown_ref" if ": no port " in error or " has no field " in error else (
         "unexpected_answer")
+
+
+def input_names(port: str, error: str) -> str:
+    """What the machine has in place of the port or field `error` says it lacks, from the names
+    `start` read; empty for another error or with no names."""
+    rows = STATE.machine_map.get(machine.INPUTS, [])
+    if ": no port " in error:
+        lead, names = "The ports with fields are", {r["port"] for r in rows}
+    elif " has no field " in error:
+        lead = f"The fields of {port} are"
+        names = {r["field"] for r in rows if r["port"] == port}
+    else:
+        return ""
+    return f". {lead} {', '.join(sorted(names))}" if names else ""
 
 
 def input_field(ses: gs.Session, scratch: Path, port: str, field: str, value: int,
@@ -390,7 +404,8 @@ def input_field(ses: gs.Session, scratch: Path, port: str, field: str, value: in
             return not_evaluated(ran, "input", ahead, resent, moved, drain_steps)
         with console_said(answer, resent):
             refuse_if_raised(answer, f"input {port} {field}", resent,
-                             input_refusal_code(answer.error or ""))
+                             input_refusal_code(answer.error or ""),
+                             input_names(port, answer.error or ""))
             ran = with_fields(ran, lines_ahead=ahead, drain_steps=drain_steps, reader_steps=0,
                               **transport.console_did(answer, resent))
             seen = marks_since(scratch, mark, tag)
