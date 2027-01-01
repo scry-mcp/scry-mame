@@ -386,7 +386,7 @@ RUNNING_SAYS: dict[str, Callable[[dict[str, Any]], bool]] = {
 def _served_nmi(r: dict[str, Any]) -> bool:
     """The Z80's NMI vector, which the base serves: one entry, whole with its sources."""
     return [e.get("id") for e in r.get("entries", [])] == ["z80:vector:0x66"] and all(
-        e.get("checked") is True and e.get("sources") for e in r["entries"])
+        e.get("rows") and e.get("sources") for e in r["entries"])
 
 
 def judge_a(tool: str, state: str, r: dict[str, Any]) -> tuple[bool, str]:
